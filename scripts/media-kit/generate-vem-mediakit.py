@@ -11,7 +11,8 @@ OUT = "public/downloads/VacilateElFutbol-MediaKit-2026.pdf"
 W, H = letter  # 612 x 792
 
 # Register Liberation Sans (Helvetica-compatible TTF with full latin coverage)
-LIB = "/nix/store/0hdgmcjy7q8zn7h3amz8nf96l9qh7wv0-liberation-fonts-2.1.5/share/fonts/truetype"
+# La ruta de la fuente se resuelve con fontconfig: la del sistema cambia entre entornos.
+LIB = __import__("os").path.dirname(__import__("subprocess").check_output(["fc-match", "-f", "%{file}", "Liberation Sans"], text=True).strip())
 pdfmetrics.registerFont(TTFont("Helvetica", f"{LIB}/LiberationSans-Regular.ttf"))
 pdfmetrics.registerFont(TTFont("Helvetica-Bold", f"{LIB}/LiberationSans-Bold.ttf"))
 pdfmetrics.registerFont(TTFont("Helvetica-Oblique", f"{LIB}/LiberationSans-Italic.ttf"))
@@ -551,6 +552,14 @@ def page_contact(c):
     footer(c, 9)
 
 # Build PDF
+# Las páginas anexas al final del PDF publicado se conservan al regenerar.
+PAGES = 9
+existing_annex = []
+if os.path.exists(OUT):
+    from io import BytesIO
+    from pypdf import PdfReader, PdfWriter
+    existing_annex = list(PdfReader(BytesIO(open(OUT, "rb").read())).pages[PAGES:])
+
 c = canvas.Canvas(OUT, pagesize=letter)
 c.setTitle(TITLE)
 c.setAuthor("Vacílate Esto")
@@ -565,4 +574,13 @@ page_route(c);   c.showPage()
 page_plans(c);   c.showPage()
 page_contact(c); c.showPage()
 c.save()
+if existing_annex:
+    writer = PdfWriter()
+    generated = PdfReader(OUT)
+    writer.append(generated)
+    for page in existing_annex:
+        writer.add_page(page)
+    writer.add_metadata(dict(generated.metadata or {}))
+    with open(OUT, "wb") as output:
+        writer.write(output)
 print("written", OUT)

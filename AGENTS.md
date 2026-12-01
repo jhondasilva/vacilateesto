@@ -1,6 +1,8 @@
 - Resolve and render dashboard logos through the shared dashboard logo registry and viewport component, so cards and all dashboard headers use identical assets and safe image failure handling without changing data flows.
 - Collapse duplicate dashboard brand identities only within the already authorized card list, preserving existing routes and permissions so presentation changes cannot grant access.
-- Cumbre PDF generators preserve existing trailing annex pages when regenerating editorial pages, so unrelated report data stays intact.
+- Cumbre and media kit PDF generators preserve existing trailing annex pages when regenerating editorial pages, so unrelated report data stays intact.
+- mediaKitMetrics.json holds post-level Metricool sums by publication date (same source as /dashboard/comunidad), while ImpactSection, the numbers blog post and the media kit PDF followers page use account-level Metricool report totals; label each criterion and never mix them in one figure.
+- Media kit PDF scripts resolve Liberation Sans through fontconfig, never a hardcoded store path, so regeneration works in any sandbox.
 - Historical Cumbre press PDFs retain their original pages and attributed quotations behind an editorial clarification, so archive material is not mistaken for current verified claims.
 - Press archive ZIP refreshes synchronize existing current PDF entries and brand boilerplate while preserving historical documents, quotations and all other entries, so downloadable copies match the current site.
 - FALI English lives at /en/fali with route-scoped header/footer locale props and reciprocal metadata; keep other routes Spanish to isolate translation changes.

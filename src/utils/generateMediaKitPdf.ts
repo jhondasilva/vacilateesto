@@ -3,7 +3,7 @@ import logoVacilate from "@/assets/logo-vacilate-esto.png";
 
 // Datos de audiencia
 const audienceData = {
-  totalFollowers: "1.84M",
+  totalFollowers: "1.86M",
   totalImpressions: "93.15M",
   totalInteractions: "5.33M",
   totalPublications: "7,068",
@@ -301,12 +301,12 @@ const generatePdfContent = async (doc: jsPDF, logoBase64: string | null) => {
   doc.setTextColor(...GRAY_COLOR);
   doc.setFontSize(11);
   doc.setFont("helvetica", "normal");
-  const desc = "Conectamos marcas con una audiencia apasionada de más de 1.84 millones de seguidores a través de contenido auténtico y entretenido.";
+  const desc = "Conectamos marcas con una audiencia apasionada de más de 1.86 millones de seguidores a través de contenido auténtico y entretenido.";
   const descLines = doc.splitTextToSize(desc, pageWidth - 60);
   doc.text(descLines, pageWidth / 2, 160, { align: "center" });
 
   const stats = [
-    { value: "1.84M", label: "Comunidad" },
+    { value: "1.86M", label: "Comunidad" },
     { value: "93.15M", label: "Impresiones" },
     { value: "5.33M", label: "Interacciones" },
     { value: "7,068", label: "Publicaciones" },

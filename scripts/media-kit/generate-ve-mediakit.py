@@ -17,7 +17,8 @@ FB = M["facebook"]
 OUT = "public/downloads/VacilateEsto-MediaKit-2026.pdf"
 W, H = letter
 
-LIB = "/nix/store/0hdgmcjy7q8zn7h3amz8nf96l9qh7wv0-liberation-fonts-2.1.5/share/fonts/truetype"
+# La ruta de la fuente se resuelve con fontconfig: la del sistema cambia entre entornos.
+LIB = __import__("os").path.dirname(__import__("subprocess").check_output(["fc-match", "-f", "%{file}", "Liberation Sans"], text=True).strip())
 pdfmetrics.registerFont(TTFont("Helvetica", f"{LIB}/LiberationSans-Regular.ttf"))
 pdfmetrics.registerFont(TTFont("Helvetica-Bold", f"{LIB}/LiberationSans-Bold.ttf"))
 pdfmetrics.registerFont(TTFont("Helvetica-Oblique", f"{LIB}/LiberationSans-Italic.ttf"))
@@ -148,7 +149,7 @@ def page_about(c):
         "Hablamos de fútbol, cultura pop, gastronomía, marcas y todo lo que pasa en la calle. Más de 2 millones de seguidores entre YouTube, TikTok, Instagram, Spotify y Twitch. También hacemos eventos en vivo y contenido para marcas que le quieren hablar a Venezuela.",
         36, H-200, W-72, fs=10, leading=14, color=MUT)
 
-    kpis = [("1.84M","COMUNIDAD"),("30+","PAÍSES"),("5","PLATAFORMAS"),("3","CIUDADES BASE")]
+    kpis = [("1.86M","COMUNIDAD"),("30+","PAÍSES"),("5","PLATAFORMAS"),("3","CIUDADES BASE")]
     cw = (W-72-30)/4; cy = H-330
     for i,(big,small) in enumerate(kpis):
         cx = 36 + i*(cw+10)
@@ -174,14 +175,14 @@ def page_about(c):
         wrap(c, d, cx+16, cy+38, cw-32, fs=8, leading=11, color=MUT)
     footer(c, 2)
 
-# ───────── PAGE 3: AUDIENCIA ENE–SEP 2026 ─────────
+# ───────── PAGE 3: AUDIENCIA ENE–NOV 2026 ─────────
 def page_audience(c):
     header(c, 3)
-    sticker_pill(c, 36, H-66, 170, 20, "AUDIENCIA · ENE — SEP 2026", fill=PINK, fg=white)
+    sticker_pill(c, 36, H-66, 170, 20, "AUDIENCIA · ENE — NOV 2026", fill=PINK, fg=white)
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 28)
     c.drawString(36, H-110, "LA COMUNIDAD EN NÚMEROS")
     wrap(c,
-        "Datos reales medidos en Metricool (fuente principal) entre el 1 de enero y el 30 de septiembre de 2026 — Instagram (Feed + Reels + Stories), TikTok, YouTube y Facebook de Vacílate Esto. Apify se usa solo como verificación complementaria.",
+        "Datos de Metricool (fuente principal) del 1 de enero al 30 de noviembre de 2026: Instagram (Feed, Reels y Stories), TikTok, YouTube y Facebook de Vacílate Esto. Apify solo como verificación complementaria.",
         36, H-130, W-72, fs=10, leading=13, color=MUT)
 
     kpis = [
@@ -202,10 +203,11 @@ def page_audience(c):
     sticker_pill(c, 36, H-275, 130, 18, "EVOLUCIÓN MENSUAL", fill=INK, fg=white, fs=7)
     months = [(row["label"], row["views"], f'{row["posts"]} posts', PINK if i % 2 == 0 else CYAN)
               for i, row in enumerate(M["monthly"])]
-    # Nueve meses en dos filas, sin encoger la tipografía.
-    cw = (W-72-40)/5
+    # Dos filas como máximo, para no invadir el bloque por plataforma.
+    per_row = max(5, -(-len(months)//2))
+    cw = (W-72-10*(per_row-1))/per_row
     for i,(m,big,sub,col) in enumerate(months):
-        row, col_index = divmod(i, 5)
+        row, col_index = divmod(i, per_row)
         cx = 36 + col_index*(cw+10)
         cy = H-359-row*87
         sticker_card(c, cx, cy, cw, 78, shadow=col)
@@ -238,7 +240,7 @@ def page_audience(c):
         wrap(c, foot, cx+10, cy+34, cw-20, fs=7, leading=9, color=MUT)
 
     c.setFillColor(MUT); c.setFont("Helvetica-Oblique", 7)
-    wrap(c, "Fuente principal: Metricool · Vacílate Esto · período 1 ene – 30 sep 2026. Vistas e impresiones se reportan por separado; TikTok y YouTube no aportan impresiones a este total. Interacciones = likes + comentarios + compartidos. " + FB["note"] + " Comunidad total 1.84M+ acumulada históricamente.",
+    wrap(c, "Fuente principal: Metricool · Vacílate Esto · período 1 ene – 30 nov 2026. Vistas e impresiones se reportan por separado; TikTok y YouTube no aportan impresiones a este total. Interacciones = likes + comentarios + compartidos. " + FB["note"] + " Comunidad total 1.86M+ acumulada históricamente.",
          36, 100, W-72, font="Helvetica-Oblique", fs=7, leading=10, color=MUT)
     footer(c, 3)
 
@@ -323,16 +325,16 @@ def page_platforms(c):
     header(c, 6)
     sticker_pill(c, 36, H-66, 150, 20, "PRESENCIA DIGITAL", fill=INK, fg=white)
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 28)
-    c.drawString(36, H-110, "COMUNIDAD 1.84M+")
+    c.drawString(36, H-110, "COMUNIDAD 1.86M+")
     c.setFillColor(MUT); c.setFont("Helvetica", 10)
-    c.drawString(36, H-128, "Seguidores acumulados al cierre de abril 2026 · 30+ países")
+    c.drawString(36, H-128, "Seguidores acumulados al cierre de noviembre 2026 · 30+ países")
 
     plats = [
-        ("TIKTOK",    "1.16M",  "+3.88%",  PINK),
-        ("INSTAGRAM", "285K",   "+23.59%", CYAN),
-        ("FACEBOOK",  "214K",   "+13.58%", INK),
-        ("YOUTUBE",   "119K",   "+7.21%",  PINK),
-        ("THREADS",   "61K",    "+19.88%", CYAN),
+        ("TIKTOK",    "1.16M",  "+0.32%",  PINK),
+        ("INSTAGRAM", "298K",   "+5.60%",  CYAN),
+        ("FACEBOOK",  "216K",   "+2.33%",  INK),
+        ("YOUTUBE",   "125K",   "+10.62%", PINK),
+        ("THREADS",   "63K",    "+5.88%",  CYAN),
     ]
     cw = (W-72-40)/5; cy = H-280
     for i,(name,big,grow,col) in enumerate(plats):
@@ -349,11 +351,11 @@ def page_platforms(c):
     bar_y = H-400
     sticker_card(c, 36, bar_y, W-72, 110, shadow=INK)
     c.setFillColor(PINK); c.setFont("Helvetica-Bold", 42)
-    c.drawString(56, bar_y+50, "+8.34%")
+    c.drawString(56, bar_y+50, "+2.19%")
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 10)
     c.drawString(56, bar_y+32, "vs. PERIODO ANTERIOR")
     c.setFillColor(MUT); c.setFont("Helvetica", 9)
-    c.drawString(56, bar_y+18, "Cierre: 30 abril 2026 · Fuente: Metricool")
+    c.drawString(56, bar_y+18, "Cierre: 30 noviembre 2026 · Fuente: Metricool")
 
     c.setFillColor(CYAN); c.setFont("Helvetica-Bold", 42)
     c.drawRightString(W-56, bar_y+50, "30+")
@@ -365,9 +367,9 @@ def page_platforms(c):
     # Bottom: impresiones + interacciones banda
     sticker_pill(c, 36, H-560, 140, 18, "ALCANCE E IMPACTO", fill=CYAN, fg=INK, fs=7)
     impact = [
-        ("89.6M",  "IMPRESIONES ANUALES",   "Acumulado 12 meses",  PINK),
-        ("5.2M",   "INTERACCIONES",          "Likes · Comments · Shares", CYAN),
-        ("6,705",  "PUBLICACIONES",          "Volumen histórico",   INK),
+        ("54.98M", "IMPRESIONES ENE–NOV",   "Total de cuentas · incluye Threads",  PINK),
+        ("1.29M",  "INTERACCIONES",          "Ene–nov 2026 · total de cuentas", CYAN),
+        ("4,047",  "PUBLICACIONES",          "Ene–nov 2026 · incluye Stories",   INK),
     ]
     cw = (W-72-20)/3; cy = H-690
     for i,(big,t,s,col) in enumerate(impact):
@@ -583,6 +585,14 @@ def page_contact(c):
 
     footer(c, 10)
 
+# Las páginas anexas al final del PDF publicado se conservan al regenerar.
+PAGES = 10
+existing_annex = []
+if os.path.exists(OUT):
+    from io import BytesIO
+    from pypdf import PdfReader, PdfWriter
+    existing_annex = list(PdfReader(BytesIO(open(OUT, "rb").read())).pages[PAGES:])
+
 c = canvas.Canvas(OUT, pagesize=letter)
 c.setTitle(TITLE)
 c.setAuthor("Vacílate Esto")
@@ -598,4 +608,13 @@ page_plan(c);      c.showPage()
 page_awards(c);    c.showPage()
 page_contact(c);   c.showPage()
 c.save()
+if existing_annex:
+    writer = PdfWriter()
+    generated = PdfReader(OUT)
+    writer.append(generated)
+    for page in existing_annex:
+        writer.add_page(page)
+    writer.add_metadata(dict(generated.metadata or {}))
+    with open(OUT, "wb") as output:
+        writer.write(output)
 print("written", OUT)

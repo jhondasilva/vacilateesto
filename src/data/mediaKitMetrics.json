@@ -1,42 +1,42 @@
 {
-  "version": "20261002",
+  "version": "20261201",
   "period": {
-    "label": "ene – sep 2026",
+    "label": "ene – nov 2026",
     "from": "2026-01-01",
-    "to": "2026-09-30"
+    "to": "2026-11-30"
   },
   "source": "Metricool (fuente principal) · Apify solo como verificación complementaria",
   "kpis": {
-    "totalViews": "21.90M",
-    "totalImpressions": "18.83M",
-    "totalInteractions": "1.04M",
-    "totalPublications": "2,619"
+    "totalViews": "25.89M",
+    "totalImpressions": "21.56M",
+    "totalInteractions": "1.26M",
+    "totalPublications": "3,386"
   },
   "views": {
-    "tiktok": "6.38M",
-    "facebook": "2.06M",
-    "instagram": "5.26M",
-    "youtube": "8.19M"
+    "tiktok": "7.39M",
+    "facebook": "2.30M",
+    "instagram": "6.47M",
+    "youtube": "9.74M"
   },
   "interactions": {
-    "tiktok": "508.2K",
-    "facebook": "79.4K",
-    "instagram": "382.2K",
-    "youtube": "70.8K"
+    "tiktok": "607.1K",
+    "facebook": "90.5K",
+    "instagram": "483.4K",
+    "youtube": "80.6K"
   },
   "publications": {
-    "tiktok": "456",
-    "facebook": "496",
-    "instagram": "1,139",
-    "youtube": "528"
+    "tiktok": "573",
+    "facebook": "654",
+    "instagram": "1,535",
+    "youtube": "624"
   },
   "facebook": {
-    "posts": "496",
-    "reactions": "72.9K",
-    "impressions": "388.2K",
+    "posts": "654",
+    "reactions": "82.9K",
+    "impressions": "395.4K",
     "note": "En Facebook, la API reporta las interacciones de Reels como reacciones (postVideoReactions) y no devuelve comentarios, por lo que las interacciones corresponden a reacciones verificadas."
   },
-  "generatedAt": "2026-10-02T00:00:00.000Z",
+  "generatedAt": "2026-12-01T22:28:27.256Z",
   "monthly": [
     {
       "label": "ENE",
@@ -45,7 +45,7 @@
     },
     {
       "label": "FEB",
-      "views": "3.05M",
+      "views": "3.06M",
       "posts": 276
     },
     {
@@ -55,39 +55,49 @@
     },
     {
       "label": "ABR",
-      "views": "2.54M",
+      "views": "2.55M",
       "posts": 340
     },
     {
       "label": "MAY",
-      "views": "8.53M",
+      "views": "9.99M",
       "posts": 449
     },
     {
       "label": "JUN",
-      "views": "1.62M",
+      "views": "1.63M",
       "posts": 369
     },
     {
       "label": "JUL",
-      "views": "956.1K",
+      "views": "960.0K",
       "posts": 137
     },
     {
       "label": "AGO",
-      "views": "800.3K",
-      "posts": 254
+      "views": "808.2K",
+      "posts": 253
     },
     {
       "label": "SEP",
-      "views": "1.39M",
-      "posts": 280
+      "views": "1.46M",
+      "posts": 281
+    },
+    {
+      "label": "OCT",
+      "views": "1.17M",
+      "posts": 236
+    },
+    {
+      "label": "NOV",
+      "views": "1.25M",
+      "posts": 531
     }
   ],
   "likes": {
-    "tiktok": "456.5K",
-    "facebook": "72.9K",
-    "instagram": "283.9K",
-    "youtube": "69.8K"
+    "tiktok": "547.0K",
+    "facebook": "82.9K",
+    "instagram": "351.1K",
+    "youtube": "79.4K"
   }
 }

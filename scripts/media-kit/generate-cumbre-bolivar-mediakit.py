@@ -13,7 +13,8 @@ from pypdf import PdfReader, PdfWriter
 
 OUT = "public/downloads/PodcastEnLaCumbre-PicoBolivar-MediaKit-2026.pdf"
 W, H = letter
-LIB = "/nix/store/0hdgmcjy7q8zn7h3amz8nf96l9qh7wv0-liberation-fonts-2.1.5/share/fonts/truetype"
+# La ruta de la fuente se resuelve con fontconfig: la del sistema cambia entre entornos.
+LIB = __import__("os").path.dirname(__import__("subprocess").check_output(["fc-match", "-f", "%{file}", "Liberation Sans"], text=True).strip())
 pdfmetrics.registerFont(TTFont("Helvetica", f"{LIB}/LiberationSans-Regular.ttf"))
 pdfmetrics.registerFont(TTFont("Helvetica-Bold", f"{LIB}/LiberationSans-Bold.ttf"))
 pdfmetrics.registerFont(TTFont("Helvetica-Oblique", f"{LIB}/LiberationSans-Italic.ttf"))
