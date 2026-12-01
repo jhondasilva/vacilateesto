@@ -1,9 +1,9 @@
-// Fuente: informes Metricool de Vacílate Esto (acumulado ene–sep 2026; mes y seguidores: nov 2026).
+// Fuente: informes Metricool de Vacílate Esto (ene–nov 2026 y nov 2026).
 const YEAR = [
-  { label: "Impresiones", value: "47,10M" },
-  { label: "Interacciones", value: "1,07M" },
-  { label: "Publicaciones", value: "3.121" },
-  { label: "Seguidores al 30 nov", value: "1,86M" },
+  { label: "Impresiones", value: "54,98M" },
+  { label: "Interacciones", value: "1,29M" },
+  { label: "Publicaciones", value: "4.047" },
+  { label: "Seguidores", value: "1,86M" },
 ];
 const MONTH = [
   { label: "Impresiones", value: "4,23M", change: "+19,3%" },
@@ -11,11 +11,11 @@ const MONTH = [
   { label: "Publicaciones", value: "666", change: "+157,1%" },
 ];
 const NETWORKS = [
-  ["Instagram", "15,22M"],
-  ["Facebook", "14,29M"],
-  ["TikTok", "8,50M"],
-  ["YouTube", "8,48M"],
-  ["Threads", "615K"],
+  ["Instagram", "18,12M"],
+  ["Facebook", "16,02M"],
+  ["TikTok", "10,16M"],
+  ["YouTube", "10,06M"],
+  ["Threads", "620K"],
 ];
 
 const ImpactSection = () => (
@@ -28,7 +28,7 @@ const ImpactSection = () => (
 
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 rounded-3xl border border-border bg-card p-6">
-          <p className="text-sm font-bold text-muted-foreground">Acumulado · ene – sep 2026</p>
+          <p className="text-sm font-bold text-muted-foreground">Acumulado · ene – nov 2026</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
             {YEAR.map((k) => (
               <div key={k.label}>

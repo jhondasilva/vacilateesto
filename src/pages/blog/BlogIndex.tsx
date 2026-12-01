@@ -9,9 +9,9 @@ import { supabase } from "@/integrations/supabase/client";
 const POSTS = [
   {
     slug: "numeros-vacilate-esto-2026",
-    title: "Los números de Vacílate Esto en 2026: 47M de impresiones y 1,86M de seguidores",
+    title: "Los números de Vacílate Esto en 2026: 55M de impresiones y 1,86M de seguidores",
     excerpt:
-      "El balance de enero a septiembre de 2026 según Metricool: impresiones, interacciones y comunidad red por red, con el cierre de noviembre y los seguidores al día.",
+      "El balance de enero a noviembre de 2026 según Metricool: impresiones, interacciones y comunidad red por red, con el detalle de septiembre y noviembre.",
     category: "Comunidad",
     minutes: 5,
     date: "2026-10-02",
