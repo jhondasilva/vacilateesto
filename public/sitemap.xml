@@ -235,10 +235,42 @@
   </url>
 
 
+  <!-- Blog: Pico Bolívar, crónica -->
+  <url>
+    <loc>https://www.vacilateesto.com/blog/podcast-en-la-cumbre-pico-bolivar-cronica</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog: Pico Bolívar, lives -->
+  <url>
+    <loc>https://www.vacilateesto.com/blog/pico-bolivar-en-vivo-numeros-lives</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog: Los Nevados -->
+  <url>
+    <loc>https://www.vacilateesto.com/blog/los-nevados-merida-historias</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog: Noviembre 2026 -->
+  <url>
+    <loc>https://www.vacilateesto.com/blog/lo-que-contamos-noviembre-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- Blog: Números 2026 -->
   <url>
     <loc>https://www.vacilateesto.com/blog/numeros-vacilate-esto-2026</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

@@ -66,6 +66,10 @@ const QueEsPeloticaDeGoma = lazyPage(() => import("./pages/blog/QueEsPeloticaDeG
 const FaliFrustracionLatencia = lazyPage(() => import("./pages/blog/FaliFrustracionLatencia"));
 const FiapPremios = lazyPage(() => import("./pages/blog/FiapPremios"));
 const NumerosVacilateEsto2026 = lazyPage(() => import("./pages/blog/NumerosVacilateEsto2026"));
+const PicoBolivarCronica = lazyPage(() => import("./pages/blog/PicoBolivarCronica"));
+const PicoBolivarLives = lazyPage(() => import("./pages/blog/PicoBolivarLives"));
+const LosNevadosHistorias = lazyPage(() => import("./pages/blog/LosNevadosHistorias"));
+const ContenidosNoviembre2026 = lazyPage(() => import("./pages/blog/ContenidosNoviembre2026"));
 const BlogPostDynamic = lazyPage(() => import("./pages/blog/BlogPostDynamic"));
 const EpisodePage = lazyPage(() => import("./pages/EpisodePage"));
 
@@ -149,6 +153,10 @@ const App = () => (
             <Route path="/blog/fali-frustracion-latencia-inutil" element={<FaliFrustracionLatencia />} />
             <Route path="/blog/fiap-2026-4-soles-de-bronce" element={<FiapPremios />} />
             <Route path="/blog/numeros-vacilate-esto-2026" element={<NumerosVacilateEsto2026 />} />
+            <Route path="/blog/podcast-en-la-cumbre-pico-bolivar-cronica" element={<PicoBolivarCronica />} />
+            <Route path="/blog/pico-bolivar-en-vivo-numeros-lives" element={<PicoBolivarLives />} />
+            <Route path="/blog/los-nevados-merida-historias" element={<LosNevadosHistorias />} />
+            <Route path="/blog/lo-que-contamos-noviembre-2026" element={<ContenidosNoviembre2026 />} />
             {/* Dynamic AI-generated blog posts (must be last among /blog/* routes) */}
             <Route path="/blog/:slug" element={<BlogPostDynamic />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

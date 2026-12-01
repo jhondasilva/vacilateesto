@@ -8,6 +8,42 @@ import { supabase } from "@/integrations/supabase/client";
 
 const POSTS = [
   {
+    slug: "podcast-en-la-cumbre-pico-bolivar-cronica",
+    title: "Podcast en la Cumbre llegó al Pico Bolívar: crónica de la ruta",
+    excerpt:
+      "La carretera hasta Mérida, el conversatorio en la ULA, Los Nevados, el Refugio Albornoz y la cumbre del 21 de noviembre de 2026.",
+    category: "Podcast en la Cumbre",
+    minutes: 6,
+    date: "2026-12-01",
+  },
+  {
+    slug: "pico-bolivar-en-vivo-numeros-lives",
+    title: "La subida al Pico Bolívar en vivo: los números de los lives",
+    excerpt:
+      "Nueve días en vivo, 28 lives y más de 384 mil visualizaciones en TikTok: así se siguió la ruta al Pico Bolívar.",
+    category: "Comunidad",
+    minutes: 4,
+    date: "2026-12-01",
+  },
+  {
+    slug: "los-nevados-merida-historias",
+    title: "Los Nevados, Mérida: las historias del pueblo camino al Pico Bolívar",
+    excerpt:
+      "La carretera de 59 km, el Camino Real entre Andes y Llanos, los hombres de hielo, el abasto del pueblo y los frailejones.",
+    category: "Cultura",
+    minutes: 6,
+    date: "2026-12-01",
+  },
+  {
+    slug: "lo-que-contamos-noviembre-2026",
+    title: "Lo que contamos en noviembre: del Akaatompo al marqués de Barinas",
+    excerpt:
+      "Las historias de Venezuela que más se vieron en noviembre de 2026: el Akaatompo, el marqués de Barinas, las frutas del país, el Bloque 8 y el episodio 208.",
+    category: "Cultura",
+    minutes: 5,
+    date: "2026-12-01",
+  },
+  {
     slug: "numeros-vacilate-esto-2026",
     title: "Los números de Vacílate Esto en 2026: 55M de impresiones y 1,86M de seguidores",
     excerpt:
