@@ -1,14 +1,14 @@
-// Fuente: informes Metricool de Vacílate Esto (ene–sep 2026 y sep 2026).
+// Fuente: informes Metricool de Vacílate Esto (acumulado ene–sep 2026; mes y seguidores: nov 2026).
 const YEAR = [
   { label: "Impresiones", value: "47,10M" },
   { label: "Interacciones", value: "1,07M" },
   { label: "Publicaciones", value: "3.121" },
-  { label: "Seguidores", value: "1,85M" },
+  { label: "Seguidores al 30 nov", value: "1,86M" },
 ];
-const SEPT = [
-  { label: "Impresiones", value: "7,64M", change: "+16,7%" },
-  { label: "Interacciones", value: "49.320", change: "+59,1%" },
-  { label: "Publicaciones", value: "317", change: "+0,3%" },
+const MONTH = [
+  { label: "Impresiones", value: "4,23M", change: "+19,3%" },
+  { label: "Interacciones", value: "106.740", change: "+5,0%" },
+  { label: "Publicaciones", value: "666", change: "+157,1%" },
 ];
 const NETWORKS = [
   ["Instagram", "15,22M"],
@@ -48,9 +48,9 @@ const ImpactSection = () => (
         </div>
 
         <div className="rounded-3xl bg-primary text-primary-foreground p-6">
-          <p className="text-sm font-bold opacity-80">Destacado · septiembre 2026</p>
+          <p className="text-sm font-bold opacity-80">Destacado · noviembre 2026</p>
           <div className="space-y-4 mt-4">
-            {SEPT.map((k) => (
+            {MONTH.map((k) => (
               <div key={k.label} className="flex items-end justify-between gap-2">
                 <div>
                   <p className="text-3xl font-black">{k.value}</p>
@@ -60,7 +60,7 @@ const ImpactSection = () => (
               </div>
             ))}
           </div>
-          <p className="text-xs opacity-80 mt-4">Cambio frente a agosto 2026.</p>
+          <p className="text-xs opacity-80 mt-4">Cambio frente a octubre 2026.</p>
         </div>
       </div>
     </div>

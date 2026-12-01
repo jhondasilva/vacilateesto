@@ -4,12 +4,12 @@ const NumerosVacilateEsto2026 = () => (
   <BlogArticleLayout
     slug="numeros-vacilate-esto-2026"
     canonicalPath="/blog/numeros-vacilate-esto-2026"
-    title="Los números de Vacílate Esto en 2026: 47M de impresiones y 1,85M de seguidores"
+    title="Los números de Vacílate Esto en 2026: 47M de impresiones y 1,86M de seguidores"
     h1="Los números de Vacílate Esto en 2026: impresiones, interacciones y comunidad de enero a septiembre"
-    description="47,10 millones de impresiones, 1,07 millones de interacciones, 3.121 publicaciones y 1,85 millones de seguidores: el balance de Vacílate Esto de enero a septiembre de 2026 según Metricool."
+    description="47,10 millones de impresiones, 1,07 millones de interacciones, 3.121 publicaciones de enero a septiembre de 2026, y 1,86 millones de seguidores al 30 de noviembre: el balance de Vacílate Esto según Metricool."
     keywords="Vacílate Esto números 2026, estadísticas podcast venezuela, audiencia Vacílate Esto, impresiones redes sociales podcast, Metricool, entretenimiento digital venezuela"
     datePublished="2026-10-02"
-    dateModified="2026-10-02"
+    dateModified="2026-12-01"
     readingMinutes={5}
     category="Comunidad"
     tags={["Vacílate Esto", "números 2026", "audiencia", "redes sociales", "Metricool", "entretenimiento digital"]}
@@ -17,7 +17,8 @@ const NumerosVacilateEsto2026 = () => (
       { id: "resumen", label: "El resumen del año" },
       { id: "redes", label: "Red por red" },
       { id: "septiembre", label: "Septiembre: el mes destacado" },
-      { id: "comunidad", label: "Una comunidad de 1,85 millones" },
+      { id: "noviembre", label: "Noviembre: lo más reciente" },
+      { id: "comunidad", label: "Una comunidad de 1,86 millones" },
       { id: "fuente", label: "De dónde salen estos números" },
     ]}
     faq={[
@@ -27,11 +28,15 @@ const NumerosVacilateEsto2026 = () => (
       },
       {
         question: "¿Cuántos seguidores tiene Vacílate Esto?",
-        answer: "Al 30 de septiembre de 2026, 1,85 millones de seguidores entre todas sus redes. TikTok es la más grande, con 1,16 millones.",
+        answer: "Al 30 de noviembre de 2026, 1,86 millones de seguidores entre todas sus redes. TikTok es la más grande, con 1,16 millones.",
       },
       {
         question: "¿Cómo le fue a Vacílate Esto en septiembre de 2026?",
         answer: "En septiembre tuvo 7,64 millones de impresiones (+16,7% frente a agosto) y 49.320 interacciones (+59,1%), con 317 publicaciones.",
+      },
+      {
+        question: "¿Cómo le fue a Vacílate Esto en noviembre de 2026?",
+        answer: "En noviembre tuvo 4,23 millones de impresiones (+19,3% frente a octubre) y 106.740 interacciones (+5,0%), con 666 publicaciones.",
       },
     ]}
   >
@@ -44,7 +49,7 @@ const NumerosVacilateEsto2026 = () => (
       <li><strong>47,10 millones de impresiones</strong>: las veces que nuestros contenidos aparecieron en pantalla.</li>
       <li><strong>1,07 millones de interacciones</strong>: me gusta, comentarios, compartidos y guardados.</li>
       <li><strong>3.121 publicaciones</strong>: unas 11 al día, entre episodios, cortos, reels y lives.</li>
-      <li><strong>1,85 millones de seguidores</strong> sumando todas las redes.</li>
+      <li><strong>1,85 millones de seguidores</strong> sumando todas las redes al 30 de septiembre, que ya son 1,86 millones al cierre de noviembre.</li>
     </ul>
 
     <h2 id="redes">Red por red</h2>
@@ -71,9 +76,20 @@ const NumerosVacilateEsto2026 = () => (
       En TikTok las impresiones del mes crecieron más del doble (+113,9%) y las interacciones, +158,8%. Instagram subió 40,9% en impresiones. Fue el mes del Split 4 de Pelotica de Goma y de los lives del 26 y 27 de septiembre.
     </p>
 
-    <h2 id="comunidad">Una comunidad de 1,85 millones</h2>
+    <h2 id="noviembre">Noviembre: lo más reciente</h2>
+    <p>Noviembre creció frente a octubre en impresiones, interacciones y publicaciones:</p>
+    <ul>
+      <li><strong>4,23 millones de impresiones</strong> (+19,3%).</li>
+      <li><strong>106.740 interacciones</strong> (+5,0%).</li>
+      <li><strong>666 publicaciones</strong> (+157,1%).</li>
+    </ul>
     <p>
-      Al 30 de septiembre somos <strong>1,16 millones en TikTok</strong>, 292.760 en Instagram, 216.490 en Facebook, 125.000 en YouTube y 62.920 en Threads. Detrás de cada número hay alguien que se ríe con JuanSofa y Jhon, que aprende un dato insólito o que se reencuentra con algo de Venezuela.
+      Instagram lideró el mes con 1,89M de impresiones (+87,6%), seguido de Facebook con 1,09M (+85,1%) y TikTok con 1,07M (+79,5%). YouTube bajó a 182.300 impresiones (−86,5%). Instagram y TikTok concentraron casi toda la conversación, con 49.740 y 49.590 interacciones. Fue el mes de las transmisiones desde el páramo merideño, entre el Pico El Águila y el camino a Los Nevados.
+    </p>
+
+    <h2 id="comunidad">Una comunidad de 1,86 millones</h2>
+    <p>
+      Al 30 de noviembre somos <strong>1,16 millones en TikTok</strong>, 297.950 en Instagram, 215.720 en Facebook, 125.000 en YouTube y 63.270 en Threads. Detrás de cada número hay alguien que se ríe con JuanSofa y Jhon, que aprende un dato insólito o que se reencuentra con algo de Venezuela.
     </p>
     <p>
       Por eso decimos que Vacílate Esto es un sistema de contenidos venezolano de Fun Educaitment: episodios largos, redes sociales y eventos en un mismo lugar.
@@ -81,7 +97,7 @@ const NumerosVacilateEsto2026 = () => (
 
     <h2 id="fuente">De dónde salen estos números</h2>
     <p>
-      Todos los datos vienen de los informes de <strong>Metricool</strong> de las cuentas oficiales de Vacílate Esto, del 1 de enero al 30 de septiembre de 2026, y del informe mensual de septiembre. Los porcentajes del año comparan con el mismo periodo anterior, y los de septiembre, con agosto. Si eres marca y quieres trabajar con nosotros, revisa nuestro <a href="/media-kit">media kit</a>.
+      Todos los datos vienen de los informes de <strong>Metricool</strong> de las cuentas oficiales de Vacílate Esto, del 1 de enero al 30 de septiembre de 2026, y de los informes mensuales de septiembre y noviembre. Los porcentajes del año comparan con el mismo periodo anterior; los de septiembre, con agosto, y los de noviembre, con octubre. El acumulado del año llega hasta septiembre. Si eres marca y quieres trabajar con nosotros, revisa nuestro <a href="/media-kit">media kit</a>.
     </p>
   </BlogArticleLayout>
 );
