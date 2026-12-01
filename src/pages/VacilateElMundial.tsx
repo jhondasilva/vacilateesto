@@ -722,7 +722,7 @@ const VacilateElMundial = () => {
                     >
                       <div className="relative w-28 h-28 md:w-32 md:h-32 mx-auto mb-5">
                         <div className="absolute inset-0 rounded-full border-2 border-foreground bg-background overflow-hidden shadow-[5px_5px_0_hsl(var(--foreground))]">
-                          <img src={host.image} alt={host.name} className="w-full h-full object-cover" />
+                          <img src={host.image} alt={host.name} className="w-full h-full object-cover object-top" />
                         </div>
                       </div>
                       <div
