@@ -169,7 +169,7 @@ const PressKit = () => (
           <div className="grid sm:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {FOTOS.map((f) => (
               <figure key={f.name} className="bg-card border-4 border-foreground rounded-2xl overflow-hidden shadow-[6px_6px_0_hsl(var(--foreground))]">
-                <img src={f.src} alt={`Foto oficial de ${f.name}`} loading="lazy" className="w-full aspect-[4/5] object-cover" />
+                <img src={f.src} alt={`Foto oficial de ${f.name}`} loading="lazy" className={`w-full aspect-[4/5] object-cover${f.src === fotoJhon ? " object-top" : ""}`} />
                 <figcaption className="p-4 flex items-center justify-between gap-3">
                   <div>
                     <p className="font-display font-black text-sm uppercase tracking-wide">{f.name}</p>
