@@ -2,9 +2,10 @@
  * Archivo de prensa revisado el 19 de diciembre de 2026 con fuentes públicas.
  * Los títulos, medios y URLs se conservan tal como figuran en cada fuente; no editar a mano.
  */
-export type PressTopic = "podcast-eterno" | "podcast-en-la-cumbre" | "radio-ia" | "television" | "pelotica-festivales";
-export type PressKind = "cobertura" | "entrevista" | "republicacion" | "version-idioma" | "emisora" | "ficha-festival";
+export type PressTopic = "podcast-eterno" | "podcast-en-la-cumbre" | "radio-ia" | "television" | "pelotica-festivales" | "radio-television";
+export type PressKind = "cobertura" | "entrevista" | "republicacion" | "version-idioma" | "emisora" | "programacion" | "emision" | "ficha-festival";
 export type PressStage = "anuncio" | "resultado" | "retrospectiva";
+export type PressCircuit = "union-radio" | "venevision" | "televen" | "fm-center-ivc";
 export type PressLink = {
   topic: PressTopic;
   outlet: string;
@@ -13,6 +14,10 @@ export type PressLink = {
   url: string;
   stage?: PressStage;
   syndication?: "EFE";
+  circuit?: PressCircuit;
+  channel?: string;
+  context?: string;
+  broadcasters?: string[];
 };
 
 export const PRESS_REVIEW_DATE = "2026-12-19";
@@ -23,16 +28,26 @@ export const PRESS_TOPICS: { id: PressTopic; label: string }[] = [
   { id: "radio-ia", label: "Radio e inteligencia artificial" },
   { id: "television", label: "Televisión" },
   { id: "pelotica-festivales", label: "Pelotica de Goma y festivales" },
+  { id: "radio-television", label: "Radio y televisión" },
 ];
 
-/** Tipos de enlace: el archivo distingue cobertura propia de cada medio, republicaciones y fichas. */
+/** Tipos de enlace: notas, entrevistas, programación y emisiones no son intercambiables. */
 export const PRESS_KINDS: { id: PressKind; label: string; plural: string }[] = [
-  { id: "cobertura", label: "Cobertura", plural: "coberturas" },
-  { id: "entrevista", label: "Entrevista", plural: "entrevista" },
+  { id: "cobertura", label: "Nota o cobertura", plural: "notas o coberturas" },
+  { id: "entrevista", label: "Entrevista", plural: "entrevistas" },
   { id: "republicacion", label: "Nota o republicación indicada en la página", plural: "notas o republicaciones" },
   { id: "version-idioma", label: "Versión en portugués", plural: "versión en portugués" },
   { id: "emisora", label: "Emisora", plural: "página de emisora" },
+  { id: "programacion", label: "Programación de emisora", plural: "programación de emisora" },
+  { id: "emision", label: "Emisión de episodio en canal oficial", plural: "emisiones de episodios en canal oficial" },
   { id: "ficha-festival", label: "Ficha del festival", plural: "ficha de festival" },
+];
+
+export const PRESS_CIRCUITS: { id: PressCircuit; label: string; description: string }[] = [
+  { id: "union-radio", label: "Unión Radio / Mundo UR", description: "Programación de La Mega, notas y entrevistas de Mundo UR; incluye la referencia preexistente sobre El Podcast Eterno." },
+  { id: "venevision", label: "Venevisión", description: "Dos notas propias sobre el torneo y su transmisión." },
+  { id: "televen", label: "Televen", description: "La ficha existente y tres emisiones del canal oficial Televen Tv de YouTube; las emisiones no son prensa independiente." },
+  { id: "fm-center-ivc", label: "FM Center e IVC · crónicas de El Diario", description: "Siete crónicas de El Diario acreditan transmisiones del torneo por FM Center en radio e IVC en TV durante 2025. La autoría es de El Diario." },
 ];
 
 export const PRESS_STAGE_LABELS: Record<PressStage, string> = {
@@ -42,7 +57,7 @@ export const PRESS_STAGE_LABELS: Record<PressStage, string> = {
 };
 
 export const PRESS_LINKS: PressLink[] = [
-  { topic: "podcast-eterno", outlet: "mundour.com", kind: "cobertura", title: "Creadores venezolanos buscan romper el récord mundial del «podcast más largo» con 40 horas ininterrumpidas de transmisión | Mundo UR - Un mundo de información - Unión Radio - Noticias de Venezuela", url: "https://mundour.com/2022/07/06/creadores-venezolanos-buscan-romper-el-record-mundial-del-podcast-mas-largo-con-40-horas-ininterrumpidas-de-transmision/", stage: "anuncio" },
+  { topic: "podcast-eterno", outlet: "mundour.com", kind: "cobertura", title: "Creadores venezolanos buscan romper el récord mundial del «podcast más largo» con 40 horas ininterrumpidas de transmisión | Mundo UR - Un mundo de información - Unión Radio - Noticias de Venezuela", url: "https://mundour.com/2022/07/06/creadores-venezolanos-buscan-romper-el-record-mundial-del-podcast-mas-largo-con-40-horas-ininterrumpidas-de-transmision/", stage: "anuncio", circuit: "union-radio" },
   { topic: "podcast-eterno", outlet: "elestimulo.com", kind: "republicacion", title: "El podcast eterno: 40 horas de transmisión en vivo para romper el récord mundial", url: "https://elestimulo.com/eventos-bienmesabe/2022-07-06/el-podcast-eterno-40-horas-de-transmision-en-vivo-para-romper-el-record-mundial/", stage: "anuncio" },
   { topic: "podcast-eterno", outlet: "eldiario.com", kind: "cobertura", title: "El Podcast Eterno: el más largo del mundo", url: "https://eldiario.com/2022/07/30/podcast-eterno-mas-largo-del-mundo/", stage: "resultado" },
   { topic: "podcast-eterno", outlet: "noticiaalminuto.com", kind: "cobertura", title: "¡40 HORAS INITERRUMPIDAS! Venezuela suma nuevo Récord Guinness con «El Podcast Eterno» - Noticia al Minuto", url: "https://noticiaalminuto.com/40-horas-initerrumpidas-venezuela-suma-nuevo-record-guinness-con-el-podcast-eterno/", stage: "resultado" },
@@ -67,7 +82,7 @@ export const PRESS_LINKS: PressLink[] = [
   { topic: "radio-ia", outlet: "cg.com.ve", kind: "cobertura", title: "Vacílate esto IA: Primer programa de radio en Venezuela realizado 100% con Inteligencia Artificial | CG Latin Magazine", url: "https://cg.com.ve/vacilate-esto-ia-primer-programa-de-radio-en-venezuela-realizado-100-con-inteligencia-artificial/" },
   { topic: "radio-ia", outlet: "hispanopost.com", kind: "cobertura", title: "Debutó “Vacílate Esto IA”, el primer programa de radio en Venezuela realizado 100% con inteligencia artificial - HispanoPost", url: "https://hispanopost.com/debuto-vacilate-esto-ia-el-primer-programa-de-radio-en-venezuela-realizado-100-con-inteligencia-artificial/" },
   { topic: "radio-ia", outlet: "elperiodiquito.com", kind: "republicacion", title: "Primer programa de radio con IA en Venezuela | El Periodiquito", url: "https://elperiodiquito.com/mas/curiosidades/6215/primer-programa-de-radio-con-ia-en-venezuela/" },
-  { topic: "television", outlet: "televen.com", kind: "emisora", title: "Ficha de Vacílate Esto en Televen", url: "https://televen.com/vacilate-esto/" },
+  { topic: "television", outlet: "televen.com", kind: "emisora", title: "Ficha de Vacílate Esto en Televen", url: "https://televen.com/vacilate-esto/", circuit: "televen" },
   { topic: "pelotica-festivales", outlet: "elimpulso.com", kind: "cobertura", title: "▷ #PulsoEmpresarial Vacílate Esto, anuncia el primer torneo de Pelotica de Goma - El Impulso", url: "https://www.elimpulso.com/2023/12/28/pulsoempresarial-vacilate-esto-anuncia-el-primer-torneo-de-pelotica-de-goma/" },
   { topic: "pelotica-festivales", outlet: "ligiavelasquez.com", kind: "cobertura", title: "Pelotica de Goma: el rescate por los deportes tradicionales venezolanos — Ligia Velásquez", url: "https://www.ligiavelasquez.com/random/2023/12/13/pelotica-de-goma-el-rescate-por-los-deportes-tradicionales-venezolanos" },
   { topic: "pelotica-festivales", outlet: "con-cafe.com", kind: "cobertura", title: "Se viene el torneo de pelotica de goma \"Vacilate Esto\" con Movilnet E de patrocinante más grande - Con-cafe.com", url: "https://www.con-cafe.com/2024/01/15/se-viene-el-torneo-de-pelotica-de-goma-vacilate-esto-con-movilnet-e-de-patrocinante-mas-grande/" },
@@ -100,6 +115,23 @@ export const PRESS_LINKS: PressLink[] = [
   { topic: "podcast-eterno", outlet: "noticias24carabobo.com", kind: "cobertura", title: "¡Increíble! Venezolanos transmiten el pódcast más largo del mundo", url: "https://noticias24carabobo.com/venezolanos-transmiten-podcast-mas-largo-del-mundo-record-guinness/", stage: "resultado" },
   { topic: "podcast-eterno", outlet: "noticia058.com", kind: "cobertura", title: "40 HORAS ININTERRUMPIDAS | Dos venezolanos rompen récord al hacer el podcast más largo del mundo", url: "https://noticia058.com/40-horas-ininterrumpidas-dos-venezolanos-rompen-record-al-hacer-el-podcast-mas-largo-del-mundo/", stage: "resultado" },
   { topic: "podcast-eterno", outlet: "soynuevaprensadigital.com", kind: "cobertura", title: "Venezolanos rompen Récord Guinness del podcast más largo - Soy Nueva Prensa Digital", url: "https://soynuevaprensadigital.com/npd/venezolanos-rompen-record-guinness-del-podcast-mas-largo/", stage: "resultado" },
+  { topic: "radio-television", outlet: "mundour.com", kind: "programacion", title: "Conoce la programación de La Mega para este 2024 | Mundo UR - Un mundo de información - Unión Radio - Noticias de Venezuela", url: "https://mundour.com/2024/01/15/conoce-la-programacion-de-la-mega-para-este-2024/", circuit: "union-radio", context: "Programación de La Mega 2024 · Vacílate Esto, 19–20 h" },
+  { topic: "radio-television", outlet: "mundour.com", kind: "cobertura", title: "El Torneo “Pelotica de Goma Vacílate Esto” toma Caracas con su segundo split | Mundo UR - Un mundo de información - Unión Radio - Noticias de Venezuela", url: "https://mundour.com/2024/09/25/el-torneo-pelotica-de-goma-vacilate-esto-toma-caracas-con-su-segundo-split/", circuit: "union-radio" },
+  { topic: "radio-television", outlet: "mundour.com", kind: "entrevista", title: "Todo sobre el Torneo de Pelotica de Goma con Jhon Snacks | Mundo UR - Un mundo de información - Unión Radio - Noticias de Venezuela", url: "https://mundour.com/2024/02/16/todo-sobre-el-torneo-de-pelotica-de-goma-con-jhon-snacks/", circuit: "union-radio", context: "Partidazos · entrevista con JhonSnacks" },
+  { topic: "radio-television", outlet: "mundour.com", kind: "entrevista", title: "Liga Profesional de Pelotica de Goma se realizará a beneficio del béisbol infantil de La Guaira | Mundo UR - Un mundo de información - Unión Radio - Noticias de Venezuela", url: "https://mundour.com/2026/08/28/liga-profesional-de-pelotica-de-goma-se-realizara-a-beneficio-del-beisbol-infantil-de-la-guaira/", circuit: "union-radio", context: "Onda · entrevista con Juan Carlos Martínez" },
+  { topic: "radio-television", outlet: "mundour.com", kind: "cobertura", title: "La pelotica de goma consolida su regreso a las calles caraqueñas con la fase final de su torneo nacional - Mundo UR - Un mundo de información - Unión Radio - Noticias de Venezuela", url: "https://mundour.com/2026/09/16/la-pelotica-de-goma-consolida-su-regreso-a-las-calles-caraquenas-con-la-fase-final-de-su-torneo-nacional/", circuit: "union-radio" },
+  { topic: "radio-television", outlet: "venevision.com", kind: "cobertura", title: "VV | Nota: Venevision transmitirá el primer torneo de pelotica de goma de Venezuela", url: "https://www.venevision.com/nota/venevision-transmitira-el-primer-torneo-de-pelotica-de-goma-de-venezuela", circuit: "venevision" },
+  { topic: "radio-television", outlet: "venevision.com", kind: "cobertura", title: "VV | Nota: Torneo de pelotica de goma sigue en Venevision", url: "https://www.venevision.com/nota/torneo-de-pelotica-de-goma-sigue-en-venevision", circuit: "venevision" },
+  { topic: "radio-television", outlet: "youtube.com", kind: "emision", title: "Vacílate Esto 22 de diciembre de 2024 - YouTube", url: "https://www.youtube.com/watch?v=h6O5jYJjqJE", circuit: "televen", channel: "Televen Tv" },
+  { topic: "radio-television", outlet: "youtube.com", kind: "emision", title: "Vacílate Esto 10 de agosto de 2025 - YouTube", url: "https://www.youtube.com/watch?v=kajNxEYYIJ0", circuit: "televen", channel: "Televen Tv" },
+  { topic: "radio-television", outlet: "youtube.com", kind: "emision", title: "Vacílate Esto 09 de agosto de 2026 - YouTube", url: "https://www.youtube.com/watch?v=_vw88jUPiYc", circuit: "televen", channel: "Televen Tv" },
+  { topic: "radio-television", outlet: "eldiario.com", kind: "cobertura", title: "Torneo de Pelotica de Goma Vacílate Esto: los resultados de la jornada del 21 de septiembre", url: "https://eldiario.com/2025/09/21/torneo-de-pelotica-de-goma-vacilate-resultados-21-de-septiembre/", circuit: "fm-center-ivc", broadcasters: ["FM Center", "IVC"] },
+  { topic: "radio-television", outlet: "eldiario.com", kind: "cobertura", title: "Torneo de Pelotica de Goma: resultados del 27 de septiembre", url: "https://eldiario.com/2025/09/27/torneo-pelotica-goma-vacilate-esto-resultados-jornada-27-de-septiembre/", circuit: "fm-center-ivc", broadcasters: ["FM Center", "IVC"] },
+  { topic: "radio-television", outlet: "eldiario.com", kind: "cobertura", title: "Torneo de Pelotica de Goma Vacílate Esto: los resultados de la jornada del 20 de septiembre", url: "https://eldiario.com/2025/09/20/torneo-de-pelotica-de-goma-vacilate-resultados-20-de-septiembre/", circuit: "fm-center-ivc", broadcasters: ["FM Center", "IVC"] },
+  { topic: "radio-television", outlet: "eldiario.com", kind: "cobertura", title: "Torneo de Pelotica: los resultados del 28 de septiembre", url: "https://eldiario.com/2025/09/28/torneo-pelotica-de-goma-resultados-jornada-28-de-septiembre/", circuit: "fm-center-ivc", broadcasters: ["FM Center", "IVC"] },
+  { topic: "radio-television", outlet: "eldiario.com", kind: "cobertura", title: "Torneo de Pelotica de Goma Vacílate Esto: los resultados de la jornada del 4 de octubre", url: "https://eldiario.com/2025/10/04/torneo-de-pelotica-de-goma-vacilate-resultados-4-de-octubre/", circuit: "fm-center-ivc", broadcasters: ["FM Center", "IVC"] },
+  { topic: "radio-television", outlet: "eldiario.com", kind: "cobertura", title: "Torneo Pelotica de Goma Vacílate Esto: los mejores momentos de la segunda jornada", url: "https://eldiario.com/2025/09/14/torneo-pelotica-de-goma-vacilate-momentos-segunda-jornada-caracas/", circuit: "fm-center-ivc", broadcasters: ["FM Center", "IVC"] },
+  { topic: "radio-television", outlet: "eldiario.com", kind: "cobertura", title: "Torneo de Pelotica de Goma Vacílate Esto: los resultados de la jornada del 5 de octubre", url: "https://eldiario.com/2025/10/05/torneo-de-pelotica-de-goma-vacilate-resultados-5-de-octubre/", circuit: "fm-center-ivc", broadcasters: ["FM Center", "IVC"] },
 ];
 
 export const pressDomain = (url: string) => new URL(url).hostname.replace(/^www\./, "");
@@ -115,6 +147,6 @@ export const matchesPressFilter = (link: PressLink, { q = "", topic = "", kind =
   if (kind && link.kind !== kind) return false;
   const terms = fold(q).split(/\s+/).filter(Boolean);
   if (!terms.length) return true;
-  const hay = fold(`${link.title} ${link.outlet} ${link.url}`);
+  const hay = fold(`${link.title} ${link.outlet} ${link.channel ?? ""} ${link.context ?? ""} ${link.broadcasters?.join(" ") ?? ""} ${link.url}`);
   return terms.every((t) => hay.includes(t));
 };

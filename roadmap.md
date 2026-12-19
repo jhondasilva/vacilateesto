@@ -34,3 +34,5 @@
 - [x] Verificar build, pruebas, conteos y enlaces de las tres secciones en escritorio y móvil
 - [x] Ampliar el archivo a 58 enlaces y destacar las 22 referencias de El Podcast Eterno con fases y republicaciones EFE
 - [x] Actualizar /historia y las dos páginas dedicadas; probar conteos, enlaces internos, vistas y compilación sin desplegar
+- [x] Incorporar 17 fuentes de radio y televisión, llegar a 75 enlaces en 44 dominios y distinguir formatos y circuitos
+- [x] Conectar /historia con Radio y televisión; actualizar pruebas y verificar filtros, móvil y compilación sin desplegar

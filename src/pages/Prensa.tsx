@@ -9,6 +9,7 @@ import {
   PRESS_TOPICS,
   PRESS_KINDS,
   PRESS_STAGE_LABELS,
+  PRESS_CIRCUITS,
   PRESS_DOMAIN_COUNT,
   PRESS_REVIEW_DATE,
   matchesPressFilter,
@@ -17,7 +18,7 @@ import {
 import { Newspaper, Package, Send, Search, ExternalLink, FileText } from "lucide-react";
 
 const TITLE = "Sala de prensa de Vacílate Esto | Cobertura en medios";
-const DESCRIPTION = `Sala de prensa de Vacílate Esto: ${PRESS_LINKS.length} enlaces de cobertura en ${PRESS_DOMAIN_COUNT} dominios, con buscador y filtros por tema, press kit y solicitudes de entrevista.`;
+const DESCRIPTION = `Sala de prensa de Vacílate Esto: ${PRESS_LINKS.length} enlaces en ${PRESS_DOMAIN_COUNT} dominios, con notas, entrevistas, programación, emisiones, buscador y filtros por tema.`;
 const URL_PAGE = `${SITE}/prensa`;
 
 const kindCount = (id: string) => PRESS_LINKS.filter((l) => l.kind === id).length;
@@ -148,7 +149,7 @@ const Prensa = () => {
               {[
                 [String(PRESS_LINKS.length), "enlaces revisados"],
                 [String(PRESS_DOMAIN_COUNT), "dominios"],
-                [String(kindCount("cobertura") + kindCount("entrevista")), "coberturas y entrevistas"],
+                [String(kindCount("cobertura") + kindCount("entrevista")), "notas, coberturas y entrevistas"],
                 [String(kindCount("republicacion")), "notas o republicaciones"],
               ].map(([n, label]) => (
                 <div key={label} className="flex flex-col-reverse">
@@ -170,8 +171,8 @@ const Prensa = () => {
               <p className="font-body text-sm sm:text-base text-foreground/85 leading-relaxed mt-4">
                 Revisión de fuentes públicas al <time dateTime={PRESS_REVIEW_DATE}>19 de diciembre de 2026</time>. Los{" "}
                 {PRESS_LINKS.length} enlaces no equivalen a {PRESS_LINKS.length} reportajes independientes: el recuento
-                incluye versiones por idioma, páginas de emisoras y fichas de festivales, y varias publicaciones recogen
-                el mismo comunicado.
+                incluye versiones por idioma, programación de emisoras, emisiones de episodios y fichas de festivales; varias
+                publicaciones recogen el mismo comunicado.
               </p>
               <p className="font-body text-sm sm:text-base text-foreground/85 leading-relaxed mt-3">
                 Los títulos corresponden a cada fuente. Las {PODCAST_ETERNO_COUNT} referencias sobre El Podcast Eterno separan anuncios,
@@ -279,6 +280,52 @@ const Prensa = () => {
           </div>
         </section>
 
+        {/* Radio y televisión */}
+        <section id="radio-television" aria-labelledby="titulo-radio-television" className="py-12 sm:py-16 bg-muted/30 border-b-4 border-foreground scroll-mt-24">
+          <div className="container mx-auto px-4 max-w-5xl">
+            <p className="font-display font-black text-xs uppercase tracking-widest text-primary">Programación, notas, entrevistas y emisiones</p>
+            <h2 id="titulo-radio-television" className="font-display font-black text-3xl sm:text-5xl tracking-[-0.04em] mt-2">
+              Radio y televisión
+            </h2>
+            <p className="font-body text-base sm:text-lg text-foreground/85 leading-relaxed mt-4 max-w-3xl">
+              Enlaces directos agrupados por circuito. Las emisiones de episodios pertenecen al canal oficial Televen Tv de YouTube y no se presentan como prensa independiente; las crónicas sobre FM Center e IVC mantienen la autoría de El Diario.
+            </p>
+            <div className="grid gap-6 lg:grid-cols-2 mt-8">
+              {PRESS_CIRCUITS.map((circuit) => {
+                const links = PRESS_LINKS.filter((l) => l.circuit === circuit.id);
+                return (
+                  <article key={circuit.id} className="bg-background border-2 border-foreground rounded-2xl p-5 sm:p-6 shadow-[5px_5px_0_hsl(var(--foreground))]">
+                    <h3 className="font-display font-black text-xl sm:text-2xl tracking-[-0.03em] flex items-baseline justify-between gap-3">
+                      {circuit.label}
+                      <span className="font-body font-normal text-sm text-muted-foreground tabular-nums">{links.length} enlaces</span>
+                    </h3>
+                    <p className="font-body text-sm text-foreground/75 leading-relaxed mt-3">{circuit.description}</p>
+                    <ul className="mt-5 divide-y divide-border">
+                      {links.map((l) => (
+                        <li key={l.url} className="py-3 first:pt-0 last:pb-0">
+                          <a
+                            href={l.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-body text-sm sm:text-base font-semibold leading-snug underline decoration-primary decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm break-words"
+                          >
+                            {l.title}
+                            <ExternalLink className="inline w-3.5 h-3.5 ml-1.5 align-baseline" aria-hidden="true" />
+                            <span className="sr-only"> (pestaña nueva)</span>
+                          </a>
+                          <p className="font-body text-xs text-muted-foreground mt-1.5">
+                            {kindLabel(l.kind)}{l.context ? ` · ${l.context}` : ""}{l.broadcasters ? ` · transmisiones: ${l.broadcasters.join(" e ")}` : ""}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* Archivo */}
         <section aria-labelledby="archivo" className="py-12 sm:py-16">
           <div className="container mx-auto px-4 max-w-5xl">
@@ -367,7 +414,7 @@ const Prensa = () => {
               </p>
             )}
 
-            {/* Los 58 enlaces están siempre en el HTML; los filtros solo ocultan. */}
+            {/* Los 75 enlaces están siempre en el HTML; los filtros solo ocultan. */}
             <div className="mt-10 grid gap-12">
               {PRESS_TOPICS.map((t) => {
                 const links = PRESS_LINKS.filter((l) => l.topic === t.id);
@@ -387,7 +434,7 @@ const Prensa = () => {
                       {links.map((l) => (
                         <li key={l.url} hidden={!visible.has(l)} className="py-4">
                           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display font-black text-[11px] uppercase tracking-wider">
-                            <span>{l.outlet}</span>
+                            <span>{l.channel ? `${l.channel} · ${l.outlet}` : l.outlet}</span>
                             <span
                               className={`px-2 py-0.5 rounded-full border ${
                                 l.kind === "cobertura" || l.kind === "entrevista"
@@ -407,6 +454,11 @@ const Prensa = () => {
                                 Republicación de EFE
                               </span>
                             )}
+                            {l.broadcasters && (
+                              <span className="px-2 py-0.5 rounded-full border border-foreground/50 text-foreground/80">
+                                Transmisiones: {l.broadcasters.join(" e ")}
+                              </span>
+                            )}
                           </p>
                           <a
                             href={l.url}
@@ -418,6 +470,7 @@ const Prensa = () => {
                             <ExternalLink className="inline w-3.5 h-3.5 ml-1.5 align-baseline" aria-hidden="true" />
                             <span className="sr-only"> (abre en {pressDomain(l.url)}, pestaña nueva)</span>
                           </a>
+                          {l.context && <p className="font-body text-xs text-muted-foreground mt-1.5">{l.context}</p>}
                         </li>
                       ))}
                     </ul>

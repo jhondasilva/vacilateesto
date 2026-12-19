@@ -76,20 +76,23 @@ const TIMELINE: Entry[] = [
         "https://www.primerahora.com/noticias/ciencia-tecnologia/notas/un-podcast-de-40-horas-el-record-venezolano-en-honor-al-internet/",
         "Primera Hora · republicación de EFE",
       ),
+      { label: "Unión Radio / Mundo UR en Radio y televisión", href: "/prensa#radio-television" },
       { label: "Archivo filtrado: 22 referencias de El Podcast Eterno", href: "/prensa?tema=podcast-eterno" },
       { label: "Página de El Podcast Eterno", href: "/podcast-eterno" },
     ],
   },
   {
     id: "2023-2024",
-    date: "Diciembre de 2023 – enero de 2024",
+    date: "Diciembre de 2023 – septiembre de 2024",
     dateTime: "2023-12",
     title: "Primer Torneo de Pelotica de Goma",
     body: (
       <>
         El torneo se anuncia en diciembre de 2023. En enero de 2024 El Diario publica las reglas, los seleccionados del
-        draft, una entrevista a los creadores y una nota sobre el estadio. Vacílate Esto llevó el juego de calle a un
-        torneo con reglas, equipos y transmisiones; ese recorrido se resume en{" "}
+        draft, una entrevista a los creadores y una nota sobre el estadio. La programación de La Mega 2024 incluyó a
+        Vacílate Esto de 19 a 20 h; Mundo UR publicó después la entrevista de Partidazos con JhonSnacks y el segundo split.
+        Venevisión dedicó dos notas a la transmisión. El juego de calle se convirtió en un torneo con reglas, equipos y
+        transmisiones; ese recorrido se resume en{" "}
         <Link to="/premios#impacto-pelotica" className={a}>el impacto de Vacílate Esto en la Pelotica de Goma</Link>.
       </>
     ),
@@ -107,6 +110,23 @@ const TIMELINE: Entry[] = [
         "https://eldiario.com/2024/01/27/asi-es-el-estadio-del-torneo-pelotica-de-goma-vacilate/",
         "El Diario · el estadio · 27 de enero de 2024",
       ),
+      press(
+        "https://mundour.com/2024/01/15/conoce-la-programacion-de-la-mega-para-este-2024/",
+        "Mundo UR · programación de La Mega 2024 · 19–20 h",
+      ),
+      press(
+        "https://mundour.com/2024/02/16/todo-sobre-el-torneo-de-pelotica-de-goma-con-jhon-snacks/",
+        "Mundo UR · Partidazos con JhonSnacks · febrero de 2024",
+      ),
+      press(
+        "https://mundour.com/2024/09/25/el-torneo-pelotica-de-goma-vacilate-esto-toma-caracas-con-su-segundo-split/",
+        "Mundo UR · segundo split · septiembre de 2024",
+      ),
+      press(
+        "https://www.venevision.com/nota/venevision-transmitira-el-primer-torneo-de-pelotica-de-goma-de-venezuela",
+        "Venevisión · transmisión del primer torneo",
+      ),
+      { label: "Radio y televisión por circuito", href: "/prensa#radio-television" },
       { label: "Qué es Pelotica de Goma", href: "/blog/que-es-pelotica-de-goma" },
     ],
   },
@@ -165,6 +185,30 @@ const TIMELINE: Entry[] = [
     ],
   },
   {
+    id: "2025-pelotica-transmisiones",
+    date: "Septiembre – octubre de 2025",
+    dateTime: "2025-09",
+    title: "El torneo se transmite por FM Center e IVC",
+    body: (
+      <>
+        Siete crónicas de El Diario documentan jornadas del torneo y acreditan sus transmisiones por FM Center en radio
+        e IVC en TV. La autoría periodística es de El Diario; el bloque de Radio y televisión las reúne sin convertirlas
+        en entrevistas ni en cobertura de otros proyectos.
+      </>
+    ),
+    sources: [
+      press(
+        "https://eldiario.com/2025/09/14/torneo-pelotica-de-goma-vacilate-momentos-segunda-jornada-caracas/",
+        "El Diario · segunda jornada · 14 de septiembre de 2025",
+      ),
+      press(
+        "https://eldiario.com/2025/10/05/torneo-de-pelotica-de-goma-vacilate-resultados-5-de-octubre/",
+        "El Diario · jornada del 5 de octubre de 2025",
+      ),
+      { label: "Las siete crónicas en Radio y televisión", href: "/prensa#radio-television" },
+    ],
+  },
+  {
     id: "2025-roraima",
     date: "Noviembre de 2025",
     dateTime: "2025-11",
@@ -186,6 +230,29 @@ const TIMELINE: Entry[] = [
       ),
       { label: "Episodio Roraima en YouTube", href: "https://www.youtube.com/watch?v=NZWSKJvOdXg" },
       { label: "Streaming from the Lost World", href: "/streaming-from-the-lost-world" },
+    ],
+  },
+  {
+    id: "2026-pelotica",
+    date: "Agosto – septiembre de 2026",
+    dateTime: "2026-08",
+    title: "Liga Profesional y fase final del torneo nacional",
+    body: (
+      <>
+        Mundo UR publicó una entrevista de Onda con Juan Carlos Martínez sobre la Liga Profesional a beneficio del
+        béisbol infantil de La Guaira y, en septiembre, una nota sobre la fase final del torneo nacional.
+      </>
+    ),
+    sources: [
+      press(
+        "https://mundour.com/2026/08/28/liga-profesional-de-pelotica-de-goma-se-realizara-a-beneficio-del-beisbol-infantil-de-la-guaira/",
+        "Mundo UR · Onda con Juan Carlos Martínez · 28 de agosto de 2026",
+      ),
+      press(
+        "https://mundour.com/2026/09/16/la-pelotica-de-goma-consolida-su-regreso-a-las-calles-caraquenas-con-la-fase-final-de-su-torneo-nacional/",
+        "Mundo UR · fase final · 16 de septiembre de 2026",
+      ),
+      { label: "Unión Radio / Mundo UR en Radio y televisión", href: "/prensa#radio-television" },
     ],
   },
   {
