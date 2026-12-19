@@ -36,3 +36,5 @@
 - [x] Actualizar /historia y las dos páginas dedicadas; probar conteos, enlaces internos, vistas y compilación sin desplegar
 - [x] Incorporar 17 fuentes de radio y televisión, llegar a 75 enlaces en 44 dominios y distinguir formatos y circuitos
 - [x] Conectar /historia con Radio y televisión; actualizar pruebas y verificar filtros, móvil y compilación sin desplegar
+- [x] Publicar /observatorio edición 01 con dataset, CSV, lectura editorial, SEO y enlaces desde blog, footer y guías
+- [x] Verificar cálculos, descarga, tabla, JSON-LD, enlaces internos, móvil y compilación sin tocar BD ni desplegar

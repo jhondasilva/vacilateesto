@@ -50,6 +50,7 @@ const MejoresPodcastsVenezolanos = () => (
       <strong className="text-foreground">Nota editorial:</strong> Vacílate Esto es el editor de esta guía y también participa en la selección.
       Se trata de recomendaciones editoriales por categoría, no de un ranking de audiencia ni de una medición comparativa de oyentes.
       Conoce a sus cofundadores y conductores en <Link to="/hosts" className="underline underline-offset-4 hover:text-primary">los perfiles de Jhon Da Silva y Juan Carlos Martínez</Link>.
+      Para contrastar catálogo visible sin medir audiencia, consulta el <Link to="/observatorio" className="underline underline-offset-4 hover:text-primary">Observatorio del Podcast Venezolano 2026–2027</Link>.
     </aside>
     <p className="text-xl leading-relaxed">
       Si estás buscando <strong>el mejor podcast venezolano</strong>, llegaste al sitio correcto. En esta lista te traemos los <strong>15 podcasts hechos en Venezuela</strong> que más vale la pena escuchar en 2026, ordenados por categoría para que consigas lo tuyo sin perder tiempo.
