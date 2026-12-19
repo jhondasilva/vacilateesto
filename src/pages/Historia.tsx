@@ -9,7 +9,7 @@ import { History, ExternalLink } from "lucide-react";
 
 const TITLE = "Historia de Vacílate Esto: cronología documentada desde 2020";
 const DESCRIPTION =
-  "Cronología de Vacílate Esto desde su creación en Caracas en 2020: El Podcast Eterno, el torneo de Pelotica de Goma, Cannes Lions 2025 y Podcast en la Cumbre, con sus fuentes.";
+  "Cronología de Vacílate Esto desde Caracas en 2020: El Podcast Eterno de 40 horas, 16 minutos y 22 segundos, Pelotica de Goma, Cannes Lions 2025 y Podcast en la Cumbre, con sus fuentes.";
 const URL_PAGE = `${SITE}/historia`;
 
 type Source = { label: string; href: string };
@@ -52,25 +52,31 @@ const TIMELINE: Entry[] = [
     id: "2022",
     date: "Julio de 2022",
     dateTime: "2022-07",
-    title: "El Podcast Eterno: 40 horas de transmisión",
+    title: "El Podcast Eterno: 40 horas, 16 minutos y 22 segundos",
     body: (
       <>
-        Una transmisión en vivo de 40 horas ininterrumpidas. Mundo UR y El Estímulo la anunciaron el 6 de julio y El
-        Diario publicó su nota el 30 de julio. Algunos titulares de la época hablan de récord Guinness; esta cronología
-        no lo afirma. HispanoPost tituló con una cita del equipo: «Quisimos que viniera Guinness pero era sumamente
-        costoso».
+        En julio de 2022, Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) realizaron una transmisión en
+        vivo de 40 horas, 16 minutos y 22 segundos dedicada a la historia de internet. Mundo UR y El Estímulo publicaron
+        anuncios previos; las notas posteriores contaron el resultado como el récord del podcast más largo del mundo,
+        según la prensa de 2022. La cobertura internacional de EFE señaló que los protagonistas iban a solicitar la
+        certificación: esta cronología no afirma homologación Guinness ni vigencia actual.
       </>
     ),
     sources: [
       press(
         "https://mundour.com/2022/07/06/creadores-venezolanos-buscan-romper-el-record-mundial-del-podcast-mas-largo-con-40-horas-ininterrumpidas-de-transmision/",
-        "Mundo UR · 6 de julio de 2022",
+        "Mundo UR · anuncio · 6 de julio de 2022",
       ),
-      press("https://eldiario.com/2022/07/30/podcast-eterno-mas-largo-del-mundo/", "El Diario · 30 de julio de 2022"),
+      press("https://eldiario.com/2022/07/30/podcast-eterno-mas-largo-del-mundo/", "El Diario · resultado · 30 de julio de 2022"),
       press(
-        "https://hispanopost.com/el-podcast-mas-largo-del-mundo-es-venezolano-quisimos-que-viniera-guinness-pero-era-sumamente-costoso/",
-        "HispanoPost",
+        "https://www.elcomercio.com/tendencias/redes-sociales/podcast-venezolano-record-guinness-horas-transmision/",
+        "El Comercio · republicación de EFE",
       ),
+      press(
+        "https://www.primerahora.com/noticias/ciencia-tecnologia/notas/un-podcast-de-40-horas-el-record-venezolano-en-honor-al-internet/",
+        "Primera Hora · republicación de EFE",
+      ),
+      { label: "Archivo filtrado: 22 referencias de El Podcast Eterno", href: "/prensa?tema=podcast-eterno" },
       { label: "Página de El Podcast Eterno", href: "/podcast-eterno" },
     ],
   },

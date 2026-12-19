@@ -1,12 +1,16 @@
+import { Link } from "react-router-dom";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
+
+const EL_COMERCIO_EFE = "https://www.elcomercio.com/tendencias/redes-sociales/podcast-venezolano-record-guinness-horas-transmision/";
+const PRIMERA_HORA_EFE = "https://www.primerahora.com/noticias/ciencia-tecnologia/notas/un-podcast-de-40-horas-el-record-venezolano-en-honor-al-internet/";
 
 const PodcastMasLargo = () => (
   <BlogArticleLayout
     slug="podcast-mas-largo-historia"
     canonicalPath="/blog/podcast-mas-largo-historia"
     title="¿Cuál es el Podcast más Largo de la Historia? El Récord Mundial Explicado"
-    h1="El podcast más largo de la historia: récords, datos y el intento venezolano"
-    description="Cuántas horas dura el podcast más largo grabado, quién tiene el récord Guinness y cómo Vacílate Esto se prepara para romperlo desde Venezuela."
+    h1="El podcast más largo de la historia: récords, datos y El Podcast Eterno"
+    description="El Podcast Eterno duró 40 horas, 16 minutos y 22 segundos en julio de 2022: la hazaña de Juan Carlos Martínez y Jhon Da Silva según la prensa de ese año."
     keywords="podcast más largo del mundo, récord guinness podcast, podcast eterno venezuela, cuántas horas dura un podcast récord, podcast 24 horas, vacílate esto récord"
     datePublished="2026-04-26"
     readingMinutes={6}
@@ -16,7 +20,7 @@ const PodcastMasLargo = () => (
       { id: "record", label: "El récord actual" },
       { id: "intentos", label: "Otros intentos famosos" },
       { id: "como-funciona", label: "Cómo funciona el récord" },
-      { id: "venezuela", label: "El intento de Vacílate Esto" },
+      { id: "venezuela", label: "El Podcast Eterno" },
     ]}
     faq={[
       {
@@ -32,7 +36,7 @@ const PodcastMasLargo = () => (
     ]}
   >
     <p className="text-xl leading-relaxed">
-      Hacer un podcast es fácil. Hacer <strong>el podcast más largo del mundo</strong> es otra cosa: requiere meses de planificación, validación oficial, equipo médico y locura suficiente para no dormir varios días. Esto es lo que sabemos del récord — y de lo que estamos preparando desde Venezuela.
+      Hacer un podcast es fácil. Hacer <strong>el podcast más largo del mundo</strong> es otra cosa: requiere meses de planificación y un equipo capaz de sostener la transmisión. Así fue El Podcast Eterno de Vacílate Esto en julio de 2022.
     </p>
 
     <h2 id="record">El récord actual</h2>
@@ -52,9 +56,15 @@ const PodcastMasLargo = () => (
       Guinness exige reglas estrictas: transmisión continua verificable, máximo 5 minutos de descanso por hora (acumulables), cobertura por jueces independientes, dos testigos presenciales 24/7 y grabación íntegra. Si parás más de lo permitido, el cronómetro vuelve a cero.
     </p>
 
-    <h2 id="venezuela">El intento de Vacílate Esto: Podcast Eterno</h2>
+    <h2 id="venezuela">El Podcast Eterno de Vacílate Esto</h2>
     <p>
-      <a href="/podcast-eterno">Podcast Eterno</a> es el formato con el que Vacílate Esto se prepara para intentar el récord <strong>desde Venezuela</strong>. La idea: convertirlo en el primer Récord Guinness de podcast hecho en Latinoamérica. Si querés ser parte (audiencia, patrocinador, testigo oficial), seguinos en redes — falta poco.
+      En julio de 2022, <strong>Juan Carlos Martínez y Jhon Da Silva</strong> realizaron <Link to="/podcast-eterno">El Podcast Eterno</Link>: una transmisión en vivo de <strong>40 horas, 16 minutos y 22 segundos</strong> dedicada a la historia de internet. La prensa de ese año contó la hazaña como el récord del podcast más largo del mundo.
+    </p>
+    <p>
+      <a href={EL_COMERCIO_EFE} target="_blank" rel="noopener noreferrer">El Comercio</a> y <a href={PRIMERA_HORA_EFE} target="_blank" rel="noopener noreferrer">Primera Hora</a> publicaron cobertura internacional de EFE. La agencia señaló que los protagonistas iban a solicitar la certificación; esto no equivale a afirmar homologación Guinness ni vigencia actual.
+    </p>
+    <p>
+      <Link to="/prensa?tema=podcast-eterno">Consulta las 22 referencias de El Podcast Eterno en el archivo de prensa</Link>, separadas entre anuncios, resultado y retrospectiva.
     </p>
   </BlogArticleLayout>
 );

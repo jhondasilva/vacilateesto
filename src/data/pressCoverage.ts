@@ -4,7 +4,16 @@
  */
 export type PressTopic = "podcast-eterno" | "podcast-en-la-cumbre" | "radio-ia" | "television" | "pelotica-festivales";
 export type PressKind = "cobertura" | "entrevista" | "republicacion" | "version-idioma" | "emisora" | "ficha-festival";
-export type PressLink = { topic: PressTopic; outlet: string; kind: PressKind; title: string; url: string };
+export type PressStage = "anuncio" | "resultado" | "retrospectiva";
+export type PressLink = {
+  topic: PressTopic;
+  outlet: string;
+  kind: PressKind;
+  title: string;
+  url: string;
+  stage?: PressStage;
+  syndication?: "EFE";
+};
 
 export const PRESS_REVIEW_DATE = "2026-12-19";
 
@@ -26,14 +35,20 @@ export const PRESS_KINDS: { id: PressKind; label: string; plural: string }[] = [
   { id: "ficha-festival", label: "Ficha del festival", plural: "ficha de festival" },
 ];
 
+export const PRESS_STAGE_LABELS: Record<PressStage, string> = {
+  anuncio: "Anuncio o previa",
+  resultado: "Resultado",
+  retrospectiva: "Retrospectiva",
+};
+
 export const PRESS_LINKS: PressLink[] = [
-  { topic: "podcast-eterno", outlet: "mundour.com", kind: "cobertura", title: "Creadores venezolanos buscan romper el récord mundial del «podcast más largo» con 40 horas ininterrumpidas de transmisión | Mundo UR - Un mundo de información - Unión Radio - Noticias de Venezuela", url: "https://mundour.com/2022/07/06/creadores-venezolanos-buscan-romper-el-record-mundial-del-podcast-mas-largo-con-40-horas-ininterrumpidas-de-transmision/" },
-  { topic: "podcast-eterno", outlet: "elestimulo.com", kind: "republicacion", title: "El podcast eterno: 40 horas de transmisión en vivo para romper el récord mundial", url: "https://elestimulo.com/eventos-bienmesabe/2022-07-06/el-podcast-eterno-40-horas-de-transmision-en-vivo-para-romper-el-record-mundial/" },
-  { topic: "podcast-eterno", outlet: "eldiario.com", kind: "cobertura", title: "El Podcast Eterno: el más largo del mundo", url: "https://eldiario.com/2022/07/30/podcast-eterno-mas-largo-del-mundo/" },
-  { topic: "podcast-eterno", outlet: "noticiaalminuto.com", kind: "cobertura", title: "¡40 HORAS INITERRUMPIDAS! Venezuela suma nuevo Récord Guinness con «El Podcast Eterno» - Noticia al Minuto", url: "https://noticiaalminuto.com/40-horas-initerrumpidas-venezuela-suma-nuevo-record-guinness-con-el-podcast-eterno/" },
-  { topic: "podcast-eterno", outlet: "maduradas.com", kind: "republicacion", title: "Falta poco para que venezolanos finalicen el “podcast eterno” con el que esperan lograr un récord Guinness con 40 horas de transmisión ininterrumpidas", url: "https://maduradas.com/faltan-pocas-horas-venezolanos-finalicen-podcast-eterno-esperan-lograr-record-guinness-40-horas-transmision-ininterrumpidas/" },
-  { topic: "podcast-eterno", outlet: "agendaculturalccsblog.wordpress.com", kind: "cobertura", title: "En busca del récord del podcast más largo – Agenda Cultural CCS", url: "https://agendaculturalccsblog.wordpress.com/2022/07/10/en-busca-del-record-del-podcast-mas-largo/" },
-  { topic: "podcast-eterno", outlet: "hispanopost.com", kind: "cobertura", title: "El podcast más largo del mundo es venezolano: \"Quisimos que viniera Guinness pero era sumamente costoso\" - HispanoPost", url: "https://hispanopost.com/el-podcast-mas-largo-del-mundo-es-venezolano-quisimos-que-viniera-guinness-pero-era-sumamente-costoso/" },
+  { topic: "podcast-eterno", outlet: "mundour.com", kind: "cobertura", title: "Creadores venezolanos buscan romper el récord mundial del «podcast más largo» con 40 horas ininterrumpidas de transmisión | Mundo UR - Un mundo de información - Unión Radio - Noticias de Venezuela", url: "https://mundour.com/2022/07/06/creadores-venezolanos-buscan-romper-el-record-mundial-del-podcast-mas-largo-con-40-horas-ininterrumpidas-de-transmision/", stage: "anuncio" },
+  { topic: "podcast-eterno", outlet: "elestimulo.com", kind: "republicacion", title: "El podcast eterno: 40 horas de transmisión en vivo para romper el récord mundial", url: "https://elestimulo.com/eventos-bienmesabe/2022-07-06/el-podcast-eterno-40-horas-de-transmision-en-vivo-para-romper-el-record-mundial/", stage: "anuncio" },
+  { topic: "podcast-eterno", outlet: "eldiario.com", kind: "cobertura", title: "El Podcast Eterno: el más largo del mundo", url: "https://eldiario.com/2022/07/30/podcast-eterno-mas-largo-del-mundo/", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "noticiaalminuto.com", kind: "cobertura", title: "¡40 HORAS INITERRUMPIDAS! Venezuela suma nuevo Récord Guinness con «El Podcast Eterno» - Noticia al Minuto", url: "https://noticiaalminuto.com/40-horas-initerrumpidas-venezuela-suma-nuevo-record-guinness-con-el-podcast-eterno/", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "maduradas.com", kind: "republicacion", title: "Falta poco para que venezolanos finalicen el “podcast eterno” con el que esperan lograr un récord Guinness con 40 horas de transmisión ininterrumpidas", url: "https://maduradas.com/faltan-pocas-horas-venezolanos-finalicen-podcast-eterno-esperan-lograr-record-guinness-40-horas-transmision-ininterrumpidas/", stage: "anuncio" },
+  { topic: "podcast-eterno", outlet: "agendaculturalccsblog.wordpress.com", kind: "cobertura", title: "En busca del récord del podcast más largo – Agenda Cultural CCS", url: "https://agendaculturalccsblog.wordpress.com/2022/07/10/en-busca-del-record-del-podcast-mas-largo/", stage: "anuncio" },
+  { topic: "podcast-eterno", outlet: "hispanopost.com", kind: "cobertura", title: "El podcast más largo del mundo es venezolano: \"Quisimos que viniera Guinness pero era sumamente costoso\" - HispanoPost", url: "https://hispanopost.com/el-podcast-mas-largo-del-mundo-es-venezolano-quisimos-que-viniera-guinness-pero-era-sumamente-costoso/", stage: "resultado" },
   { topic: "podcast-en-la-cumbre", outlet: "acn.com.ve", kind: "cobertura", title: "Vacílate Esto graba el primer podcast desde la cima del Monte Roraima", url: "https://acn.com.ve/vacilate-esto-roraima/" },
   { topic: "podcast-en-la-cumbre", outlet: "contrapunto.com", kind: "republicacion", title: "El pódcast Vacílate Esto alcanza la cima del Pico Bolívar y documenta su ascenso en transmisiones en vivo - Contrapunto.com", url: "https://contrapunto.com/cultura/eventos/el-podcast-vacilate-esto-alcanza-la-cima-del-pico-bolivar-y-documenta-su-ascenso-en-transmisiones-en-vivo/" },
   { topic: "podcast-en-la-cumbre", outlet: "orquideadigital.com", kind: "cobertura", title: "Por primera vez un Podcast llega a las alturas del Monte Roraima: Vacílate Esto conquista la cima | Orquídea Digital", url: "https://orquideadigital.com/por-primera-vez-un-podcast-llega-a-las-alturas-del-monte-roraima-vacilate-esto-conquista-la-cima/" },
@@ -70,6 +85,21 @@ export const PRESS_LINKS: PressLink[] = [
   { topic: "pelotica-festivales", outlet: "produ.com", kind: "cobertura", title: "Joffre Carmona de Buentipo: “El sueño nace de la colaboración” - PRODU", url: "https://www.produ.com/especiales/festival-de-cannes-lions-2025/noticias/joffre-carmona-de-buentipo-el-desafio-fue-inmenso-no-solo-era-rescatar-el-juego-sino-crear-toda-la-infraestructura-para-que-volviera-a-jugarse/" },
   { topic: "pelotica-festivales", outlet: "publicidadymercadeo.net", kind: "cobertura", title: "Primer Cannes Lion para el país | Publicidad y Mercadeo", url: "https://www.publicidadymercadeo.net/primer-cannes-lion-para-el-pais/" },
   { topic: "pelotica-festivales", outlet: "produ.com", kind: "cobertura", title: "Venezuela, Colombia, Argentina y México destacan con fútbol, legado y cultura de hinchas en Entertainment Lions for Sport - PRODU", url: "https://www.produ.com/especiales/festival-de-cannes-lions-2025/noticias/latinoamerica-se-impone-en-entertainment-lions-for-sport/?newsletter=910320" },
+  { topic: "podcast-eterno", outlet: "elcomercio.com", kind: "republicacion", title: "Podcast venezolano rompe récord Guinness con 40 horas de transmisión - El Comercio", url: "https://www.elcomercio.com/tendencias/redes-sociales/podcast-venezolano-record-guinness-horas-transmision/", stage: "resultado", syndication: "EFE" },
+  { topic: "podcast-eterno", outlet: "digital58.com.ve", kind: "cobertura", title: "Venezuela suma nuevo récord mundial con «el podcast eterno»", url: "https://digital58.com.ve/site/2022/07/31/venezuela-suma-nuevo-record-mundial-con-el-podcast-eterno/", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "notitarde.com.ve", kind: "cobertura", title: "Dos venezolanos rompen el récord de hacer el podcast más largo del mundo", url: "https://www.notitarde.com.ve/espectaculos/8642/dos-venezolanos-lograron-la-hazana-de-hacer-el-podcast-mas-largo-del-mundo", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "eldiario.com", kind: "cobertura", title: "Venezuela y sus récord Guinness", url: "https://eldiario.com/2023/08/27/venezuela-y-sus-record-guinness-recientes/", stage: "retrospectiva" },
+  { topic: "podcast-eterno", outlet: "lajornadamaya.mx", kind: "republicacion", title: "La Jornada Maya | Internacional | Efe | Venezolanos buscan romper el récord del pódcast más largo del mundo", url: "https://www.lajornadamaya.mx/internacional/199923/venezolanos-buscan-romper-el-record-del-podcast-mas-largo-del-mundo", stage: "anuncio", syndication: "EFE" },
+  { topic: "podcast-eterno", outlet: "primeraedicioncol.com", kind: "cobertura", title: "Dos venezolanos lograron el podcast más largo", url: "https://primeraedicioncol.com/dos-venezolanos-lograron-el-podcast-mas-largo/", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "el-carabobeno.com", kind: "republicacion", title: "Venezolanos buscan romper el récord del pódcast más largo del mundo", url: "https://www.el-carabobeno.com/venezolanos-buscan-romper-record-podcast-mas-largo-mundo/", stage: "anuncio", syndication: "EFE" },
+  { topic: "podcast-eterno", outlet: "contrapunto.com", kind: "cobertura", title: "Dos venezolanos logran la hazaña de hacer el Pódcast más largo del mundo - Contrapunto.com", url: "https://contrapunto.com/actualidad/podcast-venezolano-rompe-record-guinness-de-40-horas-transmision/", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "prensaoriente.com.ve", kind: "cobertura", title: "Nuevo récord para Venezuela por el podcast más largo del mundo  | Prensa Oriente", url: "https://prensaoriente.com.ve/2022/08/01/nuevo-record-para-venezuela-por-el-podcast-mas-largo-del-mundo", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "primerahora.com", kind: "republicacion", title: "Un podcast de 40 horas: el récord venezolano en honor al internet - Primera Hora", url: "https://www.primerahora.com/noticias/ciencia-tecnologia/notas/un-podcast-de-40-horas-el-record-venezolano-en-honor-al-internet/", stage: "resultado", syndication: "EFE" },
+  { topic: "podcast-eterno", outlet: "laverdaddevargas.com", kind: "cobertura", title: "Podcast de 2 venezolanos rompe récord mundial - Diario La Verdad de Vargas", url: "https://laverdaddevargas.com/un-podcast-de-40-horas-de-2-venezolanos-rompe-record-mundial/", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "noticias251.com", kind: "cobertura", title: "El podcast más largo del mundo - Noticias251", url: "https://noticias251.com/2022/08/01/el-podcast-mas-largo-del-mundo/", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "noticias24carabobo.com", kind: "cobertura", title: "¡Increíble! Venezolanos transmiten el pódcast más largo del mundo", url: "https://noticias24carabobo.com/venezolanos-transmiten-podcast-mas-largo-del-mundo-record-guinness/", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "noticia058.com", kind: "cobertura", title: "40 HORAS ININTERRUMPIDAS | Dos venezolanos rompen récord al hacer el podcast más largo del mundo", url: "https://noticia058.com/40-horas-ininterrumpidas-dos-venezolanos-rompen-record-al-hacer-el-podcast-mas-largo-del-mundo/", stage: "resultado" },
+  { topic: "podcast-eterno", outlet: "soynuevaprensadigital.com", kind: "cobertura", title: "Venezolanos rompen Récord Guinness del podcast más largo - Soy Nueva Prensa Digital", url: "https://soynuevaprensadigital.com/npd/venezolanos-rompen-record-guinness-del-podcast-mas-largo/", stage: "resultado" },
 ];
 
 export const pressDomain = (url: string) => new URL(url).hostname.replace(/^www\./, "");

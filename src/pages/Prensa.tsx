@@ -8,6 +8,7 @@ import {
   PRESS_LINKS,
   PRESS_TOPICS,
   PRESS_KINDS,
+  PRESS_STAGE_LABELS,
   PRESS_DOMAIN_COUNT,
   PRESS_REVIEW_DATE,
   matchesPressFilter,
@@ -16,11 +17,11 @@ import {
 import { Newspaper, Package, Send, Search, ExternalLink, FileText } from "lucide-react";
 
 const TITLE = "Sala de prensa de Vacílate Esto | Cobertura en medios";
-const DESCRIPTION =
-  "Sala de prensa de Vacílate Esto: 43 enlaces de cobertura en 29 dominios, con buscador y filtros por tema, press kit y solicitudes de entrevista.";
+const DESCRIPTION = `Sala de prensa de Vacílate Esto: ${PRESS_LINKS.length} enlaces de cobertura en ${PRESS_DOMAIN_COUNT} dominios, con buscador y filtros por tema, press kit y solicitudes de entrevista.`;
 const URL_PAGE = `${SITE}/prensa`;
 
 const kindCount = (id: string) => PRESS_LINKS.filter((l) => l.kind === id).length;
+const PODCAST_ETERNO_COUNT = PRESS_LINKS.filter((l) => l.topic === "podcast-eterno").length;
 const kindLabel = (id: string) => PRESS_KINDS.find((k) => k.id === id)?.label ?? id;
 const find = (url: string) => PRESS_LINKS.find((l) => l.url === url)!;
 
@@ -31,6 +32,8 @@ const FIRST = {
   ),
   clios: find("https://clios.com/winners-gallery/details/198505"),
   televen: find("https://televen.com/vacilate-esto/"),
+  elComercio: find("https://www.elcomercio.com/tendencias/redes-sociales/podcast-venezolano-record-guinness-horas-transmision/"),
+  primeraHora: find("https://www.primerahora.com/noticias/ciencia-tecnologia/notas/un-podcast-de-40-horas-el-record-venezolano-en-honor-al-internet/"),
 };
 
 const ext = "underline decoration-2 underline-offset-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
@@ -171,8 +174,10 @@ const Prensa = () => {
                 el mismo comunicado.
               </p>
               <p className="font-body text-sm sm:text-base text-foreground/85 leading-relaxed mt-3">
-                Los títulos corresponden a cada fuente. Las afirmaciones de récord que aparecen en algunos titulares
-                requieren comprobación aparte y esta página no las hace suyas.
+                Los títulos corresponden a cada fuente. Las {PODCAST_ETERNO_COUNT} referencias sobre El Podcast Eterno separan anuncios,
+                resultado y una retrospectiva; cuatro son republicaciones de EFE. No equivalen a {PODCAST_ETERNO_COUNT} investigaciones
+                independientes. El récord se presenta según la prensa de 2022, sin afirmar homologación Guinness ni
+                vigencia actual.
               </p>
               <ul className="mt-5 grid gap-2 font-body text-sm">
                 {PRESS_KINDS.map((k) => (
@@ -231,6 +236,45 @@ const Prensa = () => {
                   </dd>
                 </div>
               </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* El Podcast Eterno */}
+        <section aria-labelledby="destacado-podcast-eterno" className="py-12 sm:py-16 bg-primary border-b-4 border-foreground">
+          <div className="container mx-auto px-4 max-w-5xl grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div>
+              <p className="font-display font-black text-xs uppercase tracking-widest text-primary-foreground/70">{PODCAST_ETERNO_COUNT} de los {PRESS_LINKS.length} enlaces</p>
+              <h2 id="destacado-podcast-eterno" className="font-display font-black text-3xl sm:text-5xl tracking-[-0.04em] text-primary-foreground mt-2">
+                El Podcast Eterno
+              </h2>
+              <p className="font-body text-base sm:text-lg text-primary-foreground/90 leading-relaxed mt-4">
+                Juan Carlos Martínez y Jhon Da Silva transmitieron durante <strong>40 horas, 16 minutos y 22 segundos</strong> en julio de 2022, dedicando la hazaña a la historia de internet. La prensa de ese año la contó como el récord del podcast más largo del mundo.
+              </p>
+              <p className="font-body text-sm text-primary-foreground/80 leading-relaxed mt-3">
+                EFE señaló que los protagonistas iban a solicitar la certificación. El archivo distingue anuncios y resultado, y no afirma homologación Guinness ni vigencia actual.
+              </p>
+            </div>
+            <div className="bg-background text-foreground border-4 border-foreground rounded-2xl p-6 shadow-[6px_6px_0_hsl(var(--foreground))]">
+              <h3 className="font-display font-black text-xl tracking-[-0.03em]">Cobertura internacional de EFE</h3>
+              <ul className="mt-4 grid gap-3 font-body text-sm sm:text-base">
+                <li>
+                  <a href={FIRST.elComercio.url} target="_blank" rel="noopener noreferrer" className={ext}>
+                    El Comercio · «{FIRST.elComercio.title}»
+                  </a>
+                </li>
+                <li>
+                  <a href={FIRST.primeraHora.url} target="_blank" rel="noopener noreferrer" className={ext}>
+                    Primera Hora · «{FIRST.primeraHora.title}»
+                  </a>
+                </li>
+              </ul>
+              <Link
+                to="/prensa?tema=podcast-eterno"
+                className="mt-6 inline-flex items-center gap-2 px-5 py-3 bg-foreground text-background border-2 border-foreground rounded-full font-display font-black text-xs uppercase tracking-widest hover:-translate-y-0.5 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <Search className="w-4 h-4" aria-hidden="true" /> Filtrar las {PODCAST_ETERNO_COUNT} referencias
+              </Link>
             </div>
           </div>
         </section>
@@ -323,7 +367,7 @@ const Prensa = () => {
               </p>
             )}
 
-            {/* Los 43 enlaces están siempre en el HTML; los filtros solo ocultan. */}
+            {/* Los 58 enlaces están siempre en el HTML; los filtros solo ocultan. */}
             <div className="mt-10 grid gap-12">
               {PRESS_TOPICS.map((t) => {
                 const links = PRESS_LINKS.filter((l) => l.topic === t.id);
@@ -353,6 +397,16 @@ const Prensa = () => {
                             >
                               {kindLabel(l.kind)}
                             </span>
+                            {l.stage && (
+                              <span className="px-2 py-0.5 rounded-full border border-foreground/50 text-foreground/80">
+                                {PRESS_STAGE_LABELS[l.stage]}
+                              </span>
+                            )}
+                            {l.syndication === "EFE" && (
+                              <span className="px-2 py-0.5 rounded-full border-2 border-primary text-foreground">
+                                Republicación de EFE
+                              </span>
+                            )}
                           </p>
                           <a
                             href={l.url}

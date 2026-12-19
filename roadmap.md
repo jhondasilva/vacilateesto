@@ -32,3 +32,5 @@
 
 - [x] Sala de prensa /prensa con los 43 enlaces, cronología /historia y /premios ampliado; navegación, footer, sitemap y datos estructurados, sin desplegar
 - [x] Verificar build, pruebas, conteos y enlaces de las tres secciones en escritorio y móvil
+- [x] Ampliar el archivo a 58 enlaces y destacar las 22 referencias de El Podcast Eterno con fases y republicaciones EFE
+- [x] Actualizar /historia y las dos páginas dedicadas; probar conteos, enlaces internos, vistas y compilación sin desplegar

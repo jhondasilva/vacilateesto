@@ -1,9 +1,13 @@
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickerHeader from "@/components/StickerHeader";
 import StickerMarquee from "@/components/StickerMarquee";
 import { Clock, Users, Trophy, Mic, Play, Calendar, Quote } from "lucide-react";
+
+const EL_COMERCIO_EFE = "https://www.elcomercio.com/tendencias/redes-sociales/podcast-venezolano-record-guinness-horas-transmision/";
+const PRIMERA_HORA_EFE = "https://www.primerahora.com/noticias/ciencia-tecnologia/notas/un-podcast-de-40-horas-el-record-venezolano-en-honor-al-internet/";
 
 const PodcastEterno = () => {
   const episodes = [
@@ -25,7 +29,7 @@ const PodcastEterno = () => {
     {
       id: "_zzvpXLJryE",
       title: "El Podcast Eterno - Parte 4",
-      description: "El cierre épico: superamos las 40 horas y logramos el récord mundial.",
+      description: "El cierre de la transmisión que la prensa de 2022 contó como récord mundial.",
     },
   ];
 
@@ -33,7 +37,7 @@ const PodcastEterno = () => {
     { icon: Clock, value: "40", label: "Horas de transmisión", suffix: "hrs" },
     { icon: Users, value: "35", label: "Invitados especiales", suffix: "+" },
     { icon: Mic, value: "100", label: "Personas en el equipo", suffix: "+" },
-    { icon: Trophy, value: "1", label: "Récord mundial", suffix: "º" },
+    { icon: Trophy, value: "2022", label: "Récord según la prensa", suffix: "" },
   ];
 
 
@@ -45,7 +49,7 @@ const PodcastEterno = () => {
         "@id": "https://www.vacilateesto.com/podcast-eterno#podcast",
         "name": "El Podcast Eterno",
         "alternateName": ["Podcast Eterno", "El Podcast Más Largo del Mundo", "40 Horas de Podcast", "Récord Mundial Podcast Venezuela"],
-        "description": "El Podcast Eterno es una hazaña histórica de 40 horas de transmisión en vivo que rompió el récord mundial del podcast más largo del mundo el 30 de julio de 2022, superando las 36 horas del británico Mike Russel. Conducido por los creadores digitales venezolanos Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) de Vacílate Esto, con 35 invitados y un equipo de más de 100 personas.",
+        "description": "El Podcast Eterno fue una transmisión en vivo de 40 horas, 16 minutos y 22 segundos realizada en julio de 2022 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), dedicada a la historia de internet. La prensa de 2022 la contó como el récord del podcast más largo del mundo; no se afirma homologación Guinness ni vigencia actual.",
         "url": "https://www.vacilateesto.com/podcast-eterno",
         "image": "https://img.youtube.com/vi/w03pnnz_IM4/maxresdefault.jpg",
         "inLanguage": "es-VE",
@@ -81,8 +85,7 @@ const PodcastEterno = () => {
         },
         "datePublished": "2022-07-28",
         "dateCreated": "2022-07-28",
-        "duration": "PT40H",
-        "award": "Récord Mundial - Podcast más largo del mundo (40 horas continuas)",
+        "duration": "PT40H16M22S",
         "recordedAt": {
           "@type": "Place",
           "name": "Caracas, Venezuela",
@@ -96,11 +99,11 @@ const PodcastEterno = () => {
       {
         "@type": "Event",
         "@id": "https://www.vacilateesto.com/podcast-eterno#event",
-        "name": "El Podcast Eterno - Récord Mundial",
-        "description": "Transmisión en vivo de 40 horas continuas para romper el récord mundial del podcast más largo del mundo",
+        "name": "El Podcast Eterno - Julio de 2022",
+        "description": "Transmisión en vivo de 40 horas, 16 minutos y 22 segundos, contada por la prensa de 2022 como el récord del podcast más largo del mundo",
         "startDate": "2022-07-28T08:00:00-04:00",
-        "endDate": "2022-07-30T00:01:00-04:00",
-        "eventStatus": "https://schema.org/EventScheduled",
+        "endDate": "2022-07-30T00:16:22-04:00",
+        "eventStatus": "https://schema.org/EventCompleted",
         "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
         "location": {
           "@type": "VirtualLocation",
@@ -124,8 +127,8 @@ const PodcastEterno = () => {
         "@type": "WebPage",
         "@id": "https://www.vacilateesto.com/podcast-eterno",
         "url": "https://www.vacilateesto.com/podcast-eterno",
-        "name": "El Podcast Eterno | Récord Mundial del Podcast Más Largo del Mundo",
-        "description": "Revive la hazaña de 40 horas de transmisión en vivo que rompieron el récord mundial del podcast más largo del mundo, conducido por Juan Carlos Martínez y Jhon Da Silva.",
+        "name": "El Podcast Eterno | 40:16:22 según la prensa de 2022",
+        "description": "Revive la transmisión de 40 horas, 16 minutos y 22 segundos realizada por Juan Carlos Martínez y Jhon Da Silva en julio de 2022, contada como récord por la prensa de ese año.",
         "inLanguage": "es-VE",
         "isPartOf": {
           "@type": "WebSite",
@@ -196,7 +199,7 @@ const PodcastEterno = () => {
             "name": "¿Qué es El Podcast Eterno?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El Podcast Eterno fue una transmisión en vivo de 40 horas continuas realizada el 28-30 de julio de 2022, que rompió el récord mundial del podcast más largo del mundo, superando las 36 horas del británico Mike Russel. Fue conducido por Juan Carlos Martínez y Jhon Da Silva de Vacílate Esto."
+              "text": "El Podcast Eterno fue una transmisión en vivo de 40 horas, 16 minutos y 22 segundos realizada en julio de 2022 por Juan Carlos Martínez y Jhon Da Silva de Vacílate Esto. La prensa de ese año la contó como el récord del podcast más largo del mundo."
             }
           },
           {
@@ -236,7 +239,7 @@ const PodcastEterno = () => {
             "name": "¿El Podcast Eterno tiene certificación Guinness?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El Podcast Eterno superó el récord existente del británico Mike Russel de 36 horas. La transmisión completa de 40 horas quedó grabada como evidencia para la certificación formal del Récord Guinness."
+              "text": "EFE señaló en 2022 que Juan Carlos Martínez y Jhon Da Silva iban a solicitar la certificación. Esta página no afirma homologación Guinness ni vigencia actual del récord."
             }
           }
         ]
@@ -244,10 +247,10 @@ const PodcastEterno = () => {
       {
         "@type": "Article",
         "headline": "El Podcast Eterno: Dos venezolanos lograron la hazaña de hacer el podcast más largo del mundo",
-        "description": "40 horas de transmisión en vivo que rompieron el récord mundial del podcast más largo del mundo",
+        "description": "40 horas, 16 minutos y 22 segundos de transmisión en vivo, contadas como récord por la prensa de 2022",
         "image": "https://img.youtube.com/vi/w03pnnz_IM4/maxresdefault.jpg",
         "datePublished": "2022-07-30",
-        "dateModified": "2022-07-30",
+        "dateModified": "2026-12-19",
         "author": [
           { "@type": "Person", "name": "Juan Carlos Martínez" },
           { "@type": "Person", "name": "Jhon Da Silva" }
@@ -265,9 +268,9 @@ const PodcastEterno = () => {
   return (
     <>
       <Helmet>
-        <title>El Podcast Eterno | Récord Mundial del Podcast Más Largo del Mundo 🏆</title>
-        <meta name="title" content="El Podcast Eterno | Récord Mundial del Podcast Más Largo del Mundo" />
-        <meta name="description" content="El Podcast Eterno: 40 horas de transmisión en vivo que rompieron el récord mundial del podcast más largo del mundo el 30 de julio de 2022. Conducido por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) de Vacílate Esto, con 35 invitados y más de 100 personas en el equipo." />
+        <title>El Podcast Eterno | 40:16:22 según la prensa de 2022</title>
+        <meta name="title" content="El Podcast Eterno | 40:16:22 según la prensa de 2022" />
+        <meta name="description" content="El Podcast Eterno duró 40 horas, 16 minutos y 22 segundos en julio de 2022. Juan Carlos Martínez y Jhon Da Silva celebraron la historia de internet; la prensa de ese año contó la hazaña como récord del podcast más largo del mundo." />
         <meta name="keywords" content="podcast eterno, podcast más largo del mundo, récord mundial podcast, 40 horas podcast, Juan Carlos Martínez, JuanSofa, Jhon Da Silva, JhonSnacks, Vacílate Esto, récord guinness podcast, venezuela podcast, streaming venezuela, podcast latinoamerica, Danny Ocean, Luis Carlos Díaz, Leonardo Padrón, El Patio Content Studio" />
         <meta name="author" content="Vacílate Esto - Juan Carlos Martínez y Jhon Da Silva" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -281,13 +284,13 @@ const PodcastEterno = () => {
         {/* Open Graph */}
         <meta property="og:type" content="video.other" />
         <meta property="og:site_name" content="Vacílate Esto" />
-        <meta property="og:title" content="El Podcast Eterno | 40 Horas de Récord Mundial 🏆" />
-        <meta property="og:description" content="Dos venezolanos lograron la hazaña de hacer el podcast más largo del mundo: 40 horas de transmisión continua con 35 invitados y más de 100 personas en el equipo." />
+        <meta property="og:title" content="El Podcast Eterno | 40:16:22 según la prensa de 2022" />
+        <meta property="og:description" content="Juan Carlos Martínez y Jhon Da Silva transmitieron 40 horas, 16 minutos y 22 segundos en julio de 2022. La hazaña como la contó la prensa de ese año." />
         <meta property="og:url" content="https://www.vacilateesto.com/podcast-eterno" />
         <meta property="og:image" content="https://img.youtube.com/vi/w03pnnz_IM4/maxresdefault.jpg" />
         <meta property="og:image:width" content="1280" />
         <meta property="og:image:height" content="720" />
-        <meta property="og:image:alt" content="El Podcast Eterno - Récord Mundial del Podcast Más Largo del Mundo" />
+        <meta property="og:image:alt" content="El Podcast Eterno, transmisión de julio de 2022" />
         <meta property="og:locale" content="es_VE" />
         <meta property="og:locale:alternate" content="es_ES" />
         <meta property="og:video" content="https://www.youtube.com/watch?v=w03pnnz_IM4" />
@@ -296,8 +299,8 @@ const PodcastEterno = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@vacilateesto" />
         <meta name="twitter:creator" content="@vacilateesto" />
-        <meta name="twitter:title" content="El Podcast Eterno | 40 Horas de Récord Mundial 🏆" />
-        <meta name="twitter:description" content="Dos venezolanos lograron la hazaña de hacer el podcast más largo del mundo: 40 horas de transmisión continua." />
+        <meta name="twitter:title" content="El Podcast Eterno | 40:16:22 según la prensa de 2022" />
+        <meta name="twitter:description" content="40 horas, 16 minutos y 22 segundos en julio de 2022, según la cobertura de prensa de ese año." />
         <meta property="twitter:image" content="https://img.youtube.com/vi/w03pnnz_IM4/maxresdefault.jpg" />
         <meta name="twitter:player" content="https://www.youtube.com/embed/w03pnnz_IM4" />
         <meta name="twitter:player:width" content="1280" />
@@ -319,14 +322,14 @@ const PodcastEterno = () => {
               ★ 40 horas
             </div>
             <div aria-hidden className="absolute top-32 right-10 hidden md:block rotate-[8deg] bg-accent text-accent-foreground border-2 border-background px-3 py-1 font-display font-black text-xs uppercase tracking-widest shadow-[6px_6px_0_hsl(var(--background))]">
-              ▲ Récord Mundial 2022-2025
+              ▲ Julio de 2022
             </div>
 
             <div className="container mx-auto px-4 relative z-10">
               <div className="max-w-5xl mx-auto text-center">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground border-2 border-background rounded-full mb-6 shadow-[4px_4px_0_hsl(var(--background))] rotate-[-2deg]">
                   <Trophy className="w-4 h-4" />
-                  <span className="font-display font-black text-xs uppercase tracking-widest">Récord Mundial · 2022 — Jun 2025</span>
+                  <span className="font-display font-black text-xs uppercase tracking-widest">Según la prensa de 2022</span>
                 </div>
                 
                 <h1 className="font-display font-black tracking-[-0.05em] leading-[0.85] text-[18vw] sm:text-[12vw] md:text-[10rem] lg:text-[12rem] mb-8">
@@ -335,31 +338,18 @@ const PodcastEterno = () => {
                 </h1>
                 
                 <p className="text-xl md:text-2xl text-background/80 mb-8 max-w-2xl mx-auto">
-                  40 horas de transmisión en vivo que rompieron el récord mundial del podcast más largo del mundo en 2022.
+                  40 horas, 16 minutos y 22 segundos de transmisión en vivo. La prensa de 2022 contó la hazaña como el récord del podcast más largo del mundo.
                 </p>
 
-                {/* Récord destronado por Juancito en Miami — Junio 2025 */}
+                {/* Contexto editorial de la cobertura de 2022 */}
                 <div className="max-w-2xl mx-auto mb-6 bg-background/10 border-2 border-background/40 rounded-2xl p-5 sm:p-6 backdrop-blur-sm rotate-[-1deg] shadow-[6px_6px_0_hsl(var(--primary))]">
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <span className="inline-block bg-accent text-accent-foreground border-2 border-background px-2.5 py-0.5 rounded-full font-display font-black text-[10px] uppercase tracking-widest">
-                      Actualización · Junio 2025
+                      Contexto editorial
                     </span>
                   </div>
                   <p className="text-base sm:text-lg text-background/90 leading-relaxed">
-                    Fuimos récord mundial hasta que el comediante venezolano{" "}
-                    <a
-                      href="https://www.instagram.com/byjuancito/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-bold text-primary underline-offset-4 hover:underline"
-                    >
-                      Juancito (@byjuancito)
-                    </a>{" "}
-                    nos lo tumbó desde Miami con{" "}
-                    <strong className="text-background">43 horas continuas</strong>{" "}
-                    de transmisión desde <em>La Industria Bakery &amp; Café</em>, con más de{" "}
-                    <strong className="text-background">50 invitados</strong> y aprobación para Récord Guinness.{" "}
-                    <span className="italic text-background/70">¡Salud, hermano! 🇻🇪🏆</span>
+                    EFE señaló que los protagonistas iban a solicitar la certificación. Esta página recoge el récord como lo contó la prensa de 2022; no afirma homologación Guinness ni vigencia actual.
                   </p>
                 </div>
                 
@@ -372,7 +362,7 @@ const PodcastEterno = () => {
           </section>
 
           {/* Stats Section */}
-          <StickerMarquee items={["★ 40 horas continuas", "▲ 35 invitados", "● 100+ producción", "✦ Récord mundial"]} variant="primary" />
+          <StickerMarquee items={["★ 40:16:22 de transmisión", "▲ 35 invitados", "● 100+ producción", "✦ Julio de 2022"]} variant="primary" />
           <section className="py-16 sm:py-20 bg-background border-b-4 border-foreground">
             <div className="container mx-auto px-4">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 max-w-5xl mx-auto">
@@ -418,15 +408,25 @@ const PodcastEterno = () => {
                 />
                 <div className="bg-background border-2 border-foreground rounded-2xl p-6 sm:p-10 sticker-shadow-primary space-y-5 text-foreground/80 text-base sm:text-lg leading-relaxed">
                   <p>
-                    Los creadores digitales venezolanos <strong className="text-foreground">Juan Carlos Martínez</strong> y <strong className="text-foreground">Jhon Da Silva</strong> se propusieron transmitir en vivo el podcast más largo del mundo, y lo lograron pasadas las 12:01 am del 30 de julio de 2022.
+                    Los creadores digitales venezolanos <strong className="text-foreground">Juan Carlos Martínez</strong> y <strong className="text-foreground">Jhon Da Silva</strong> realizaron El Podcast Eterno en julio de 2022.
                   </p>
-                  
+
                   <p>
-                    Con <strong className="text-primary">40 horas de streaming continuas</strong>, superaron el récord existente del británico Mike Russel (36 horas). Se eligieron 40 horas para conmemorar los 40 años de la creación del Internet.
+                    La transmisión duró <strong className="text-primary">40 horas, 16 minutos y 22 segundos</strong> y estuvo dedicada a la historia de internet. La prensa de ese año contó la hazaña como el récord del podcast más largo del mundo.
                   </p>
-                  
+
                   <p>
                     Participaron <strong className="text-foreground">35 invitados</strong> y un equipo de más de <strong className="text-foreground">100 personas</strong>, hablando sobre tecnología, tendencias de consumo, redes sociales, cultura pop, música y datos curiosos.
+                  </p>
+
+                  <p>
+                    La cobertura internacional de EFE apareció en <a href={EL_COMERCIO_EFE} target="_blank" rel="noopener noreferrer" className="text-foreground font-bold underline decoration-primary decoration-2 underline-offset-4 hover:text-primary">El Comercio</a> y <a href={PRIMERA_HORA_EFE} target="_blank" rel="noopener noreferrer" className="text-foreground font-bold underline decoration-primary decoration-2 underline-offset-4 hover:text-primary">Primera Hora</a>. La agencia señaló que los protagonistas iban a solicitar la certificación; no afirmamos homologación Guinness ni vigencia actual.
+                  </p>
+
+                  <p>
+                    <Link to="/prensa?tema=podcast-eterno" className="inline-flex items-center gap-2 px-5 py-3 bg-foreground text-background border-2 border-foreground rounded-full font-display font-black text-xs uppercase tracking-widest hover:-translate-y-0.5 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      Ver las 22 referencias en el archivo de prensa
+                    </Link>
                   </p>
                 </div>
               </div>
@@ -514,7 +514,7 @@ const PodcastEterno = () => {
                 </p>
                   <div className="inline-flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground border-2 border-background rounded-full rotate-[-2deg]">
                     <Trophy className="w-5 h-5" />
-                    <span className="font-display font-black text-xs uppercase tracking-widest">Récord Mundial del Podcast Más Largo</span>
+                    <span className="font-display font-black text-xs uppercase tracking-widest">Récord según la prensa de 2022</span>
                   </div>
                 </div>
               </div>
