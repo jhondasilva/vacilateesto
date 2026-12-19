@@ -38,3 +38,11 @@
 - [x] Conectar /historia con Radio y televisión; actualizar pruebas y verificar filtros, móvil y compilación sin desplegar
 - [x] Publicar /observatorio edición 01 con dataset, CSV, lectura editorial, SEO y enlaces desde blog, footer y guías
 - [x] Verificar cálculos, descarga, tabla, JSON-LD, enlaces internos, móvil y compilación sin tocar BD ni desplegar
+
+- [x] Auditoría SEO técnica: quitar canonical global de index.html, alinear Person estático, revisar robots, sitemaps, enlaces y JSON-LD
+- [x] Directorio /invitados con 23 fichas, búsqueda y enlaces cruzados con episodios; acceso desde footer
+- [x] Transcripciones estáticas de 298 episodios en /episodios/:videoId, archivo /episodios, HTML inicial estático en build, sitemap y pruebas
+- [ ] Tras publicar: confirmar que el hosting sirve el HTML estático de /episodios/:videoId y /invitados/:slug sin redirección — espera la publicación del usuario
+- [ ] Decidir si se restringe la lectura anónima de yt_transcript_chunks (hoy pública, incluida la columna embedding) — espera decisión del usuario
+- [ ] Regenerar transcripciones cuando haya episodios nuevos (node scripts/transcripts/build-transcripts.mjs) — espera nuevos episodios
+

@@ -18,7 +18,8 @@ export const PUBLIC_ROUTES = [
   "/media-kit-vem", "/privacidad", "/terminos", "/instalar", "/buscador", "/hosts",
   "/mejores-podcasts-venezuela", "/podcasts-venezolanos-comedia", "/podcasts-venezolanos-futbol",
   "/podcasts-venezolanos-spotify", "/hecho-en-venezuela", "/fali", "/en/fali", "/walking-ads",
-  "/streaming-from-the-lost-world", "/cannes", "/blog", "/blog/:slug", "/episodios/:videoId",
+  "/streaming-from-the-lost-world", "/cannes", "/blog", "/blog/:slug", "/episodios", "/episodios/:videoId",
+  "/invitados", "/invitados/:slug",
 ];
 
 export const normalizePath = (pathname: string) => {

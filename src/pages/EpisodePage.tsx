@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
 import Header from "@/components/Header";
@@ -6,12 +6,13 @@ import Footer from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
 import { supabase } from "@/integrations/supabase/client";
 import { SITE } from "@/lib/seo";
+import { useQuery } from "@tanstack/react-query";
 import { episodeJsonLd, isValidVideoId, type PublicEpisode } from "@/lib/episodes";
+import EpisodeTranscript from "@/components/EpisodeTranscript";
+import { formatDuration, hasTranscript, parseTranscript, transcriptUrl, type TranscriptSegment } from "@/lib/transcripts";
+import { guestPath, guestsForEpisode } from "@/data/guests";
 
-const formatDuration = (s: number) => {
-  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
-  return h ? `${h} h ${String(m).padStart(2, "0")} min` : `${m} min`;
-};
+const NO_SEGMENTS: TranscriptSegment[] = [];
 
 const EpisodePage = () => {
   const { videoId = "" } = useParams();
@@ -24,7 +25,8 @@ const EpisodePage = () => {
     if (!isValidVideoId(videoId)) { setState("missing"); return; }
     let alive = true;
     setState("loading");
-    // Solo columnas ya públicas del catálogo; nunca transcripciones.
+    // Solo columnas ya públicas del catálogo. La transcripción no se lee de la base:
+    // llega como archivo estático generado (solo texto y tiempos).
     supabase
       .from("yt_videos")
       .select("video_id, title, description, thumbnail_url, published_at, duration_seconds, kind")
@@ -40,6 +42,22 @@ const EpisodePage = () => {
       });
     return () => { alive = false; };
   }, [videoId]);
+
+  // Archivo estático por episodio; solo existe para episodios largos públicos con transcripción.
+  const withTranscript = isValidVideoId(videoId) && hasTranscript(videoId);
+  const transcript = useQuery({
+    queryKey: ["transcripcion", videoId],
+    enabled: withTranscript,
+    staleTime: Infinity,
+    queryFn: async () => {
+      const res = await fetch(transcriptUrl(videoId));
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return parseTranscript(await res.json(), videoId);
+    },
+  });
+  const segments = transcript.data ?? NO_SEGMENTS;
+  const transcriptText = useMemo(() => segments.map(([, t]) => t).join(" "), [segments]);
+  const guests = guestsForEpisode(videoId);
 
   if (state === "missing") return <NotFound />;
 
@@ -67,7 +85,7 @@ const EpisodePage = () => {
           <meta name="twitter:description" content={(shown.description || shown.title).slice(0, 200)} />
           {shown.thumbnail_url && <meta property="og:image" content={shown.thumbnail_url} />}
           {shown.thumbnail_url && <meta name="twitter:image" content={shown.thumbnail_url} />}
-          <script type="application/ld+json">{JSON.stringify(episodeJsonLd(shown))}</script>
+          <script type="application/ld+json">{JSON.stringify(episodeJsonLd(shown, transcriptText || undefined))}</script>
         </Helmet>
       )}
       <Header />
@@ -75,7 +93,7 @@ const EpisodePage = () => {
         <nav aria-label="Ruta de navegación" className="mb-6 text-sm text-muted-foreground">
           <Link to="/" className="hover:text-primary">Inicio</Link>
           <span aria-hidden="true"> / </span>
-          <Link to="/buscador" className="hover:text-primary">Episodios</Link>
+          <Link to="/episodios" className="hover:text-primary">Episodios</Link>
         </nav>
         {state === "error" ? (
           <div role="alert" className="space-y-4">
@@ -108,10 +126,28 @@ const EpisodePage = () => {
             {shown.description && (
               <p className="mb-8 whitespace-pre-line text-foreground/90">{shown.description}</p>
             )}
+            {guests.length > 0 && (
+              <p className="mb-6 font-body text-foreground/90" data-testid="invitados-episodio">
+                <span className="font-display font-black">{guests.length === 1 ? "Invitado en este episodio: " : "Invitados en este episodio: "}</span>
+                {guests.map((g, i) => (
+                  <span key={g.slug}>
+                    {i > 0 && (i === guests.length - 1 ? " y " : ", ")}
+                    <Link to={guestPath(g.slug)} className="font-semibold text-primary underline underline-offset-4 hover:text-foreground">{g.name}</Link>
+                  </span>
+                ))}
+              </p>
+            )}
             <div className="flex flex-wrap gap-4 text-sm">
               <a href={`https://www.youtube.com/watch?v=${shown.video_id}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">Ver en YouTube</a>
+              <Link to="/episodios" className="font-semibold text-primary hover:underline">Todos los episodios con transcripción</Link>
               <Link to="/buscador" className="font-semibold text-primary hover:underline">Buscar en otros episodios</Link>
+              <Link to="/invitados" className="font-semibold text-primary hover:underline">Directorio de invitados</Link>
             </div>
+            <EpisodeTranscript
+              videoId={shown.video_id}
+              segments={segments}
+              state={!withTranscript ? "none" : transcript.isError ? "error" : transcript.isSuccess ? "ok" : "loading"}
+            />
           </article>
         )}
       </main>

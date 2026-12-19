@@ -75,6 +75,9 @@ const LosNevadosHistorias = lazyPage(() => import("./pages/blog/LosNevadosHistor
 const ContenidosNoviembre2026 = lazyPage(() => import("./pages/blog/ContenidosNoviembre2026"));
 const BlogPostDynamic = lazyPage(() => import("./pages/blog/BlogPostDynamic"));
 const EpisodePage = lazyPage(() => import("./pages/EpisodePage"));
+const Episodios = lazyPage(() => import("./pages/Episodios"));
+const Invitados = lazyPage(() => import("./pages/Invitados"));
+const InvitadoPage = lazyPage(() => import("./pages/InvitadoPage"));
 
 const queryClient = new QueryClient();
 
@@ -117,7 +120,10 @@ const App = () => (
             <Route path="/gira" element={<DashboardSessionBoundary><Gira /></DashboardSessionBoundary>} />
             <Route path="/gira/politicas" element={<GiraPoliticas />} />
             <Route path="/buscador" element={<Buscador />} />
+            <Route path="/episodios" element={<Episodios />} />
             <Route path="/episodios/:videoId" element={<EpisodePage />} />
+            <Route path="/invitados" element={<Invitados />} />
+            <Route path="/invitados/:slug" element={<InvitadoPage />} />
             <Route path="/hosts" element={<Hosts />} />
             <Route path="/lab/hosts" element={<Navigate to="/hosts" replace />} />
             <Route path="/lab/host" element={<Navigate to="/hosts" replace />} />

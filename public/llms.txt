@@ -202,6 +202,8 @@ sistema de contenidos venezolano, vacilate esto, podcast en español, entretenim
 - [Walking Ads](/walking-ads): Formato publicitario en movimiento.
 - [Cannes](/cannes): Presencia en Cannes Lions.
 - [Blog](/blog): Artículos sobre podcasts, cultura, gastronomía e historia venezolana.
+- [Episodios con transcripción](/episodios): Archivo de 298 episodios largos con transcripción automática completa y marcas de tiempo; cada episodio vive en /episodios/{videoId}. Las transcripciones pueden contener errores y no identifican quién habla.
+- [Invitados](/invitados): Directorio inicial de 23 invitados con ficha en /invitados/{slug}, basado solo en los títulos de los episodios, sin biografías ni citas.
 
 ## Optional
 
