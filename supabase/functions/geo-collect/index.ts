@@ -5,13 +5,14 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
-import { analyzeGeoResponse, GEO_PLATFORMS, type GeoCitation, type GeoPlatform } from "../_shared/geoAnalysis.ts";
+import { analyzeGeoResponse, type GeoCitation, type GeoPlatform } from "../_shared/geoAnalysis.ts";
 
-const PROVIDERS: Record<GeoPlatform, { keyName: string; modelEnv: string; defaultModel: string }> = {
-  chatgpt: { keyName: "OPENAI_API_KEY", modelEnv: "GEO_OPENAI_MODEL", defaultModel: "gpt-4.1" },
-  gemini: { keyName: "GEMINI_API_KEY", modelEnv: "GEO_GEMINI_MODEL", defaultModel: "gemini-2.5-flash" },
-  claude: { keyName: "ANTHROPIC_API_KEY", modelEnv: "GEO_ANTHROPIC_MODEL", defaultModel: "claude-sonnet-4-5" },
-  perplexity: { keyName: "PERPLEXITY_API_KEY", modelEnv: "GEO_PERPLEXITY_MODEL", defaultModel: "sonar" },
+type CollectedPlatform = Exclude<GeoPlatform, "perplexity">;
+const COLLECT_PLATFORMS: CollectedPlatform[] = ["chatgpt", "gemini", "claude"];
+const PROVIDERS: Record<CollectedPlatform, { keyNames: string[]; modelEnv: string; defaultModel: string }> = {
+  chatgpt: { keyNames: ["Vacilate_Esto_GEO_CHATGPT", "OPENAI_API_KEY"], modelEnv: "GEO_OPENAI_MODEL", defaultModel: "gpt-4.1" },
+  gemini: { keyNames: ["Vacilate_Esto_GEO_GEMINI", "GEMINI_API_KEY"], modelEnv: "GEO_GEMINI_MODEL", defaultModel: "gemini-2.5-flash" },
+  claude: { keyNames: ["Vacilate_Esto_GEO_CLAUDE", "ANTHROPIC_API_KEY"], modelEnv: "GEO_ANTHROPIC_MODEL", defaultModel: "claude-sonnet-4-5" },
 };
 const MAX_ATTEMPTS = 5;
 const BUDGET_MS = 100_000;
@@ -28,16 +29,65 @@ const json = (body: unknown, status = 200) =>
 
 type Answer = { text: string; citations: GeoCitation[]; model: string };
 
+type SafeError = { code: string; category: string; permanent: boolean };
+
+class ProviderError extends Error {
+  constructor(readonly safe: SafeError) {
+    super(`${safe.code} · ${safe.category}`);
+    this.name = "ProviderError";
+  }
+}
+
+function providerFailure(status: number, raw: string): ProviderError {
+  // El cuerpo solo se inspecciona para clasificar; nunca se devuelve, persiste ni registra.
+  const detail = raw.toLowerCase();
+  let category = "solicitud";
+  if (status === 429 || /quota|rate_limit|too many requests/.test(detail)) category = "cuota";
+  else if (status === 402 || /insufficient_(?:funds|balance|credits)|balance|billing|payment_required|credit_balance/.test(detail)) category = "saldo";
+  else if (status === 401 || status === 403 || /authentication|unauthorized|invalid_api_key|permission_denied/.test(detail)) category = "autenticación";
+  else if (status === 404 || /model.*(?:not|unknown|invalid|does not exist)|model_not_found/.test(detail)) category = "modelo";
+  else if (status >= 500) category = "servidor";
+  const permanent = status === 429 || (status >= 400 && status < 500 && status !== 408 && status !== 425);
+  return new ProviderError({ code: `HTTP_${status}`, category, permanent });
+}
+
+function safeError(error: unknown): SafeError {
+  if (error instanceof ProviderError) return error.safe;
+  if (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")) {
+    return { code: "TIMEOUT", category: "tiempo", permanent: false };
+  }
+  return { code: "PROVIDER_ERROR", category: "red o procesamiento", permanent: false };
+}
+
+function readProviderKey(platform: CollectedPlatform) {
+  for (const name of PROVIDERS[platform].keyNames) {
+    const value = Deno.env.get(name);
+    if (value) return { name, value };
+  }
+  return null;
+}
+
 async function post(url: string, headers: Record<string, string>, body: unknown) {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...headers },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
+    });
+  } catch (error) {
+    if (error instanceof ProviderError) throw error;
+    const safe = safeError(error);
+    throw new ProviderError(safe.code === "PROVIDER_ERROR" ? { code: "FETCH_ERROR", category: "red", permanent: false } : safe);
+  }
   const raw = await res.text();
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${raw.slice(0, 300)}`);
-  return JSON.parse(raw);
+  if (!res.ok) throw providerFailure(res.status, raw);
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new ProviderError({ code: "INVALID_RESPONSE", category: "respuesta", permanent: true });
+  }
 }
 
 function cleanCitations(list: GeoCitation[]): GeoCitation[] {
@@ -64,7 +114,7 @@ async function resolveRedirect(url: string): Promise<string> {
   } catch { return url; }
 }
 
-const CALLERS: Record<GeoPlatform, (key: string, model: string, prompt: string) => Promise<Answer>> = {
+const CALLERS: Record<CollectedPlatform, (key: string, model: string, prompt: string) => Promise<Answer>> = {
   async chatgpt(key, model, prompt) {
     const data = await post("https://api.openai.com/v1/responses", { Authorization: `Bearer ${key}` },
       { model, input: prompt, tools: [{ type: "web_search" }] });
@@ -105,15 +155,6 @@ const CALLERS: Record<GeoPlatform, (key: string, model: string, prompt: string) 
     }
     return { text, citations, model: data.modelVersion ?? model };
   },
-  async perplexity(key, model, prompt) {
-    const data = await post("https://api.perplexity.ai/chat/completions", { Authorization: `Bearer ${key}` },
-      { model, messages: [{ role: "user", content: prompt }] });
-    const text = data.choices?.[0]?.message?.content ?? "";
-    const citations: GeoCitation[] = Array.isArray(data.search_results) && data.search_results.length
-      ? data.search_results.map((r: { url: string; title?: string }) => ({ url: r.url, title: r.title }))
-      : (data.citations ?? []).map((url: string) => ({ url }));
-    return { text, citations, model: data.model ?? model };
-  },
 };
 
 Deno.serve(async (req) => {
@@ -143,9 +184,10 @@ Deno.serve(async (req) => {
     if (adminError || isAdmin !== true) return json({ error: "forbidden: admin only" }, 403);
   }
 
-  const keys = Object.fromEntries(GEO_PLATFORMS.map((p) => [p, Boolean(Deno.env.get(PROVIDERS[p].keyName))])) as Record<GeoPlatform, boolean>;
-  const models = Object.fromEntries(GEO_PLATFORMS.map((p) => [p, Deno.env.get(PROVIDERS[p].modelEnv) || PROVIDERS[p].defaultModel])) as Record<GeoPlatform, string>;
-  const keyNames = Object.fromEntries(GEO_PLATFORMS.map((p) => [p, PROVIDERS[p].keyName]));
+  const credentials = Object.fromEntries(COLLECT_PLATFORMS.map((p) => [p, readProviderKey(p)])) as Record<CollectedPlatform, { name: string; value: string } | null>;
+  const keys = Object.fromEntries(COLLECT_PLATFORMS.map((p) => [p, Boolean(credentials[p])])) as Record<CollectedPlatform, boolean>;
+  const models = Object.fromEntries(COLLECT_PLATFORMS.map((p) => [p, Deno.env.get(PROVIDERS[p].modelEnv) || PROVIDERS[p].defaultModel])) as Record<CollectedPlatform, string>;
+  const keyNames = Object.fromEntries(COLLECT_PLATFORMS.map((p) => [p, credentials[p]?.name ?? PROVIDERS[p].keyNames[0]]));
   const { data: month, error: monthError } = await admin.rpc("geo_caracas_month");
   if (monthError || !month) return json({ error: "month unavailable" }, 500);
 
@@ -157,8 +199,8 @@ Deno.serve(async (req) => {
     await admin.from("geo_cells").update({ status: "error", error_message: "Recolección interrumpida antes de recibir respuesta" })
       .eq("status", "collecting").lt("claimed_at", new Date(Date.now() - 15 * 60_000).toISOString());
 
-    const active = GEO_PLATFORMS.filter((p) => keys[p]);
-    const missingKeys = GEO_PLATFORMS.filter((p) => !keys[p]);
+    const active = COLLECT_PLATFORMS.filter((p) => keys[p]);
+    const missingKeys = COLLECT_PLATFORMS.filter((p) => !keys[p]);
     const summary = { month, missingKeys, attempted: 0, answered: 0, errors: 0, skipped: 0 };
     if (!active.length) return summary;
 
@@ -183,9 +225,9 @@ Deno.serve(async (req) => {
         summary.attempted++;
         try {
           const prompt = (cell.question as unknown as { prompt: string }).prompt;
-          const answer = await CALLERS[platform](Deno.env.get(PROVIDERS[platform].keyName)!, models[platform], prompt);
+          const answer = await CALLERS[platform](credentials[platform]!.value, models[platform], prompt);
           const text = answer.text.trim();
-          if (!text) throw new Error("La API devolvió una respuesta vacía");
+          if (!text) throw new ProviderError({ code: "EMPTY_RESPONSE", category: "respuesta", permanent: true });
           const analysis = analyzeGeoResponse(text);
           const { data: saved } = await admin.from("geo_cells").update({
             status: "answered", source: "api", model: answer.model, response_text: text,
@@ -197,9 +239,11 @@ Deno.serve(async (req) => {
           if (saved) summary.answered++; else summary.skipped++;
         } catch (e) {
           summary.errors++;
-          const message = (e instanceof Error ? e.message : String(e)).slice(0, 500);
-          await admin.from("geo_cells").update({ status: "error", error_message: message })
+          const safe = safeError(e);
+          await admin.from("geo_cells").update({ status: "error", error_message: `${safe.code} · ${safe.category}` })
             .eq("id", cell.id).eq("status", "collecting");
+          // Un 429 o un error permanente detiene este proveedor; los demás continúan.
+          if (safe.permanent) break;
         }
       }
     }));
@@ -210,12 +254,12 @@ Deno.serve(async (req) => {
     if (scheduled) {
       // El programador no espera la respuesta: se trabaja en segundo plano.
       // deno-lint-ignore no-explicit-any
-      (globalThis as any).EdgeRuntime?.waitUntil(run().catch((e) => console.error("geo-collect", e instanceof Error ? e.message : e)));
+      (globalThis as any).EdgeRuntime?.waitUntil(run().catch(() => console.error("geo-collect · COLLECT_ERROR")));
       return json({ accepted: true, month }, 202);
     }
     return json(await run());
-  } catch (e) {
-    console.error("geo-collect", e instanceof Error ? e.message : e);
+  } catch {
+    console.error("geo-collect · COLLECT_ERROR");
     return json({ error: "collect failed" }, 500);
   }
 });
