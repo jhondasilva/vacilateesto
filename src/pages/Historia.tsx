@@ -82,7 +82,9 @@ const TIMELINE: Entry[] = [
     body: (
       <>
         El torneo se anuncia en diciembre de 2023. En enero de 2024 El Diario publica las reglas, los seleccionados del
-        draft, una entrevista a los creadores y una nota sobre el estadio.
+        draft, una entrevista a los creadores y una nota sobre el estadio. Vacílate Esto llevó el juego de calle a un
+        torneo con reglas, equipos y transmisiones; ese recorrido se resume en{" "}
+        <Link to="/premios#impacto-pelotica" className={a}>el impacto de Vacílate Esto en la Pelotica de Goma</Link>.
       </>
     ),
     sources: [

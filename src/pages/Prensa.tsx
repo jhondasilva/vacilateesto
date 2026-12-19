@@ -194,7 +194,8 @@ const Prensa = () => {
                     <a href={FIRST.entrevista.url} target="_blank" rel="noopener noreferrer" className={ext}>
                       {FIRST.entrevista.title}
                     </a>
-                    .
+                    . Vacílate Esto llevó el juego de calle a un torneo con reglas, equipos y transmisiones:{" "}
+                    <Link to="/premios#impacto-pelotica" className={ext}>ver el impacto del proyecto en premios</Link>.
                   </dd>
                 </div>
                 <div>

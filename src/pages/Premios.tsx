@@ -66,7 +66,18 @@ const CANNES_PRESS = [
     href: "https://www.produ.com/especiales/festival-de-cannes-lions-2025/noticias/latinoamerica-se-impone-en-entertainment-lions-for-sport/?newsletter=910320",
   },
 ];
-const CLIOS = "https://clios.com/winners-gallery/details/198505";
+const CLIO_RESULTS = [
+  {
+    medal: "Oro",
+    category: "Branded Entertainment/Content, Partnerships & Sponsorships",
+    href: "https://clios.com/winners-gallery/details/198505",
+  },
+  {
+    medal: "Bronce",
+    category: "Saving Pelotica de Goma",
+    href: "https://clios.com/winners-gallery/details?id=198502",
+  },
+];
 const extLink = "underline decoration-2 underline-offset-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
 
 const CONTACTS = [
@@ -190,6 +201,97 @@ const Premios = () => {
                 Más notas en la <Link to="/prensa?tema=pelotica-festivales" className={extLink}>sala de prensa</Link>.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Impacto editorial del proyecto */}
+        <section
+          id="impacto-pelotica"
+          aria-labelledby="impacto-pelotica-titulo"
+          className="py-14 sm:py-20 bg-muted/30 border-b-4 border-foreground scroll-mt-24"
+        >
+          <div className="container mx-auto px-4 max-w-5xl grid gap-10 lg:grid-cols-[1.15fr_1fr]">
+            <div>
+              <p className="font-display font-black text-xs uppercase tracking-widest text-primary">Del juego de calle al torneo</p>
+              <h2 id="impacto-pelotica-titulo" className="font-display font-black text-3xl sm:text-5xl tracking-[-0.04em] leading-[0.95] mt-4">
+                El impacto de Vacílate Esto en la Pelotica de Goma
+              </h2>
+              <p className="font-body text-base sm:text-lg text-foreground/85 leading-relaxed mt-6">
+                Vacílate Esto convirtió la pelotica de goma, un juego de calle venezolano, en un torneo con reglas públicas,
+                equipos seleccionados en un draft y transmisiones para seguir la competencia. <strong>Saving Pelotica de Goma</strong> documenta ese paso del juego espontáneo a una experiencia organizada.
+              </p>
+              <ul className="mt-6 grid gap-3 font-body text-sm sm:text-base">
+                <li>
+                  <a
+                    href="https://eldiario.com/2024/01/25/creadores-torneo-pelotica-de-goma-vacilate-esto/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={extLink}
+                  >
+                    El Diario · Entrevista a los creadores del Torneo de Pelotica de Goma
+                    <ExternalLink className="inline w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
+                    <span className="sr-only"> (pestaña nueva)</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://peloticadegoma.com/por-que-la-pelotica"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={extLink}
+                  >
+                    Proyecto Pelotica de Goma · Por qué la pelotica
+                    <ExternalLink className="inline w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
+                    <span className="sr-only"> (pestaña nueva)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <aside className="bg-card border-4 border-foreground rounded-2xl p-6 shadow-[6px_6px_0_hsl(var(--foreground))]">
+              <h3 className="font-display font-black text-xl tracking-[-0.02em]">Fuentes verificadas de Saving Pelotica de Goma</h3>
+              <p className="font-body text-sm text-muted-foreground leading-relaxed mt-3">
+                Estas fuentes documentan el caso y acreditan la participación de Vacílate Esto, La Web y Buentipo.
+              </p>
+              <ul className="mt-5 grid gap-4 font-body text-sm sm:text-base">
+                <li>
+                  <a
+                    href="https://www.canneslions.com/awards/winners-spotlight/winners-interviews"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={extLink}
+                  >
+                    Cannes Lions · Winners Spotlight, entrevistas a ganadores
+                    <ExternalLink className="inline w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
+                    <span className="sr-only"> (pestaña nueva)</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.canneslions.com/awards/jury/jhon-da-silva-229074"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={extLink}
+                  >
+                    Cannes Lions · Perfil oficial de Jhon Da Silva
+                    <ExternalLink className="inline w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
+                    <span className="sr-only"> (pestaña nueva)</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.adlatina.com/publicidad/nota-ganadores"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={extLink}
+                  >
+                    Adlatina · Nota de ganadores
+                    <ExternalLink className="inline w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
+                    <span className="sr-only"> (pestaña nueva)</span>
+                  </a>
+                </li>
+              </ul>
+            </aside>
           </div>
         </section>
 
@@ -337,16 +439,23 @@ const Premios = () => {
               </div>
             </div>
 
-            <h2 id="fichas" className="font-display font-black text-2xl sm:text-3xl text-foreground mt-14 mb-3">Fichas de festival</h2>
-            <div className="border-2 border-dashed border-foreground bg-card p-6 rounded-md max-w-2xl">
-              <h3 className="font-display font-black text-xl mb-3">The Clios</h3>
-              <p className="font-body text-sm leading-relaxed">
-                El caso tiene ficha en la galería del festival:{" "}
-                <a href={CLIOS} target="_blank" rel="noopener noreferrer" className={extLink}>
-                  Vacílate Esto: Saving Pelotica de Goma, en The Clios
-                </a>
-                . Esta página enlaza la ficha y no atribuye una distinción que no esté confirmada.
-              </p>
+            <h2 id="fichas" className="font-display font-black text-2xl sm:text-3xl text-foreground mt-14 mb-3">Clio Sports 2025</h2>
+            <p className="font-body text-sm sm:text-base text-muted-foreground mb-5 max-w-3xl">
+              Resultados oficiales comprobados para <strong>Saving Pelotica de Goma</strong>, con un enlace a cada ficha de The Clios.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-4 max-w-4xl">
+              {CLIO_RESULTS.map((result) => (
+                <article key={result.href} className="border-2 border-foreground bg-card p-6 rounded-md">
+                  <p className="font-display font-black text-[10px] uppercase tracking-widest text-primary mb-2">Premio · Clio Sports 2025</p>
+                  <h3 className="font-display font-black text-2xl mb-2">{result.medal}</h3>
+                  <p className="font-body text-sm leading-relaxed mb-4">{result.category}</p>
+                  <a href={result.href} target="_blank" rel="noopener noreferrer" className={extLink}>
+                    Ver resultado oficial · {result.medal}
+                    <ExternalLink className="inline w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
+                    <span className="sr-only"> (pestaña nueva)</span>
+                  </a>
+                </article>
+              ))}
             </div>
             <p className="mt-7 text-sm text-muted-foreground">Los casos mencionados son de Vacílate Esto. El premio CIMA 2026 de Experiencia Figital corresponde a Movilnet, en el Torneo de Pelotica de Goma de Vacílate Esto, como se detalla arriba.</p>
           </div>
