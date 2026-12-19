@@ -45,3 +45,6 @@ verify_jwt = true
 
 [functions.pan-qa-fixture]
 verify_jwt = true
+
+[functions.geo-collect]
+verify_jwt = false

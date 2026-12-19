@@ -442,6 +442,167 @@ export type Database = {
         }
         Relationships: []
       }
+      geo_cell_events: {
+        Row: {
+          actor_email: string | null
+          actor_id: string | null
+          cell_id: string
+          changes: string[]
+          created_at: string
+          id: string
+          origin: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_email?: string | null
+          actor_id?: string | null
+          cell_id: string
+          changes: string[]
+          created_at?: string
+          id?: string
+          origin: string
+        }
+        Update: {
+          actor_email?: string | null
+          actor_id?: string | null
+          cell_id?: string
+          changes?: string[]
+          created_at?: string
+          id?: string
+          origin?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "geo_cell_events_cell_id_fkey"
+            columns: ["cell_id"]
+            isOneToOne: false
+            referencedRelation: "geo_cells"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      geo_cells: {
+        Row: {
+          analysis_edited: boolean
+          analysis_notes: string | null
+          attempts: number
+          brand_mentioned: boolean | null
+          brand_position: number | null
+          citations: NonNullable<Json>
+          claimed_at: string | null
+          collected_at: string | null
+          competitors: NonNullable<Json>
+          created_at: string
+          error_message: string | null
+          has_order: boolean | null
+          id: string
+          is_valid: boolean
+          model: string | null
+          month: string
+          platform: string
+          question_id: number
+          response_text: string | null
+          source: string | null
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_edited?: boolean
+          analysis_notes?: string | null
+          attempts?: number
+          brand_mentioned?: boolean | null
+          brand_position?: number | null
+          citations?: NonNullable<Json>
+          claimed_at?: string | null
+          collected_at?: string | null
+          competitors?: NonNullable<Json>
+          created_at?: string
+          error_message?: string | null
+          has_order?: boolean | null
+          id?: string
+          is_valid?: boolean
+          model?: string | null
+          month: string
+          platform: string
+          question_id: number
+          response_text?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          analysis_edited?: boolean
+          analysis_notes?: string | null
+          attempts?: number
+          brand_mentioned?: boolean | null
+          brand_position?: number | null
+          citations?: NonNullable<Json>
+          claimed_at?: string | null
+          collected_at?: string | null
+          competitors?: NonNullable<Json>
+          created_at?: string
+          error_message?: string | null
+          has_order?: boolean | null
+          id?: string
+          is_valid?: boolean
+          model?: string | null
+          month?: string
+          platform?: string
+          question_id?: number
+          response_text?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "geo_cells_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "geo_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      geo_collect_tickets: {
+        Row: {
+          created_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      geo_questions: {
+        Row: {
+          id: number
+          prompt: string
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: number
+          prompt: string
+          topic: string
+        }
+        Update: {
+          id?: number
+          prompt?: string
+          topic?: string
+        }
+        Relationships: []
+      }
       host_stats: {
         Row: {
           avg_turn_length_seconds: number
@@ -1086,6 +1247,34 @@ export type Database = {
           deleted_count: number
         }[]
       }
+      geo_admin_open_month: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      geo_caracas_month: { Args: Record<PropertyKey, never>; Returns: string }
+      geo_consume_collect_ticket: {
+        Args: { p_ticket: string }
+        Returns: boolean
+      }
+      geo_issue_collect_ticket: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      geo_monthly_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          answered: number
+          cells: number
+          first_place: number
+          mentions: number
+          month: string
+          ordered: number
+          platform: string
+          top3: number
+          valid: number
+        }[]
+      }
+      geo_open_month: { Args: Record<PropertyKey, never>; Returns: number }
       get_cron_refresh_digests: {
         Args: { p_target: string }
         Returns: string[]

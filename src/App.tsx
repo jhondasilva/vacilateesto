@@ -41,6 +41,7 @@ const DashboardAdmin = lazyPage(() => import("./pages/DashboardAdmin"));
 const AdminMediaKitVEM = lazyPage(() => import("./pages/AdminMediaKitVEM"));
 const DashboardComunidad = lazyPage(() => import("./pages/DashboardComunidad"));
 const IngestHealth = lazyPage(() => import("./pages/IngestHealth"));
+const AdminGeo = lazyPage(() => import("./pages/AdminGeo"));
 const ResetPassword = lazyPage(() => import("./pages/ResetPassword"));
 const MejoresPodcastsVenezuela = lazyPage(() => import("./pages/MejoresPodcastsVenezuela"));
 const PodcastsVenezolanosComedia = lazyPage(() => import("./pages/PodcastsVenezolanosComedia"));
@@ -135,6 +136,7 @@ const App = () => (
             <Route path="/dashboard/admin" element={<DashboardSessionBoundary><DashboardAdmin /></DashboardSessionBoundary>} />
             <Route path="/dashboard/admin/ingest-health" element={<DashboardSessionBoundary><IngestHealth /></DashboardSessionBoundary>} />
             <Route path="/dashboard/admin/mediakit-vem" element={<DashboardSessionBoundary><AdminMediaKitVEM /></DashboardSessionBoundary>} />
+            <Route path="/admin/geo" element={<DashboardSessionBoundary><AdminGeo /></DashboardSessionBoundary>} />
             <Route path="/dashboard/comunidad" element={<DashboardSessionBoundary><DashboardComunidad /></DashboardSessionBoundary>} />
             <Route path="/dashboard/:slug" element={<DashboardSessionBoundary><DashboardBrand /></DashboardSessionBoundary>} />
             <Route path="/mejores-podcasts-venezuela" element={<MejoresPodcastsVenezuela />} />
