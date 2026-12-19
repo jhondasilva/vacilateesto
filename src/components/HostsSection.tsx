@@ -1,4 +1,4 @@
-import { Instagram, Youtube, Facebook, Sparkles } from "lucide-react";
+import { Instagram, Youtube, Facebook, Sparkles, Globe } from "lucide-react";
 import jhonDaSilva from "@/assets/jhon-da-silva.jpg";
 import juanCarlosMartinez from "@/assets/juan-carlos-martinez.jpg";
 import StickerMarquee from "@/components/StickerMarquee";
@@ -14,11 +14,8 @@ const hosts = [
     sticker: "★ La Chispa",
     accent: "primary" as const,
     rotate: -1.5,
-    socials: {
-      instagram: "https://www.instagram.com/vacilateestopodcast/",
-      youtube: "https://www.youtube.com/@Vacilateestopodcast",
-      facebook: "https://www.facebook.com/vacilatestopodcast/",
-    },
+    website: "https://jhonsnacks.com/",
+    biography: "Jhon Da Silva, conocido como JhonSnacks, es estratega creativo venezolano y socio director de El Patio Content Studio. Cofundó Vacílate Esto junto a Juan Carlos Martínez en Caracas en 2020 y conduce sus conversaciones sobre cultura, entretenimiento e historias venezolanas. Su trabajo reúne estrategia, creatividad y producción de contenidos; también participa en Pelotica de Goma y conduce Podcast en la Cumbre junto a JuanSofa.",
   },
   {
     name: "Juan Carlos Martínez",
@@ -29,17 +26,14 @@ const hosts = [
     sticker: "★ El Estratega",
     accent: "accent" as const,
     rotate: 1.5,
-    socials: {
-      instagram: "https://www.instagram.com/vacilateestopodcast/",
-      youtube: "https://www.youtube.com/@Vacilateestopodcast",
-      facebook: "https://www.facebook.com/vacilatestopodcast/",
-    },
+    website: "https://juansofa.com/",
+    biography: "Juan Carlos Martínez, conocido como JuanSofa, es publicista y creador de contenido venezolano. Cofundó El Sofá Agencia Interactiva en 2007 y El Patio Content Studio en 2018 junto a Jhon Da Silva. En 2020 ambos crearon Vacílate Esto en Caracas. Es cocreador y conductor del proyecto, participa en Pelotica de Goma y conduce Podcast en la Cumbre. En su trabajo personal aborda cine, tecnología, innovación y cultura pop.",
   },
 ];
 
 const TICKER = ["LOS HOSTS", "★", "JUANSOFA + JHONSNACKS", "✦", "DESDE 2020", "★", "FUN EDUCAITMENT", "✦"];
 
-const HostsSection = () => {
+const HostsSection = ({ expanded = false }: { expanded?: boolean }) => {
   return (
     <section id="hosts" className="relative overflow-hidden bg-background pt-0 pb-20 md:pb-28" aria-labelledby="hosts-title" itemScope itemType="https://schema.org/WebPageElement">
       <meta itemProp="name" content="Hosts: JuanSofa y JhonSnacks" />
@@ -98,31 +92,38 @@ const HostsSection = () => {
 
               <div className="p-5 sm:p-6 md:p-8">
                 <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-6">
-                  {host.description}
+                  {expanded ? host.biography : host.description}
                 </p>
 
                 <div className="flex items-center gap-2 pt-5 border-t-2 border-dashed border-border">
-                  <span className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground mr-1">Sigue:</span>
-                  {[
-                    { Icon: Instagram, href: host.socials.instagram, label: "Instagram" },
-                    { Icon: Youtube, href: host.socials.youtube, label: "YouTube" },
-                    { Icon: Facebook, href: host.socials.facebook, label: "Facebook" },
+                  <a href={host.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4 hover:text-primary">
+                    <Globe className="w-4 h-4" aria-hidden="true" />
+                    {host.website.replace("https://", "").replace(/\/$/, "")}
+                    <span className="sr-only"> — web personal de {host.name} (abre en otra pestaña)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
+          <span className="text-sm font-semibold">Redes de Vacílate Esto:</span>
+          {[
+                    { Icon: Instagram, href: "https://www.instagram.com/vacilateestopodcast/", label: "Instagram" },
+                    { Icon: Youtube, href: "https://www.youtube.com/@Vacilateestopodcast", label: "YouTube" },
+                    { Icon: Facebook, href: "https://www.facebook.com/vacilatestopodcast/", label: "Facebook" },
                   ].map(({ Icon, href, label }) => (
                     <a
                       key={label}
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={label}
+                      aria-label={`${label} de Vacílate Esto (abre en otra pestaña)`}
                       className="w-10 h-10 rounded-full bg-background border-2 border-foreground flex items-center justify-center text-foreground hover:bg-foreground hover:text-background hover:-translate-y-0.5 transition-all shadow-[3px_3px_0_hsl(var(--foreground))] hover:shadow-[4px_4px_0_hsl(var(--primary))]"
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-4 h-4" aria-hidden="true" />
                     </a>
                   ))}
-                </div>
-              </div>
-            </article>
-          ))}
         </div>
       </div>
     </section>

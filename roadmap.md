@@ -26,3 +26,6 @@
 - [x] Corregir criterio P.A.N. a #PeloticaDeGoma o @peloticadegomave exactos; comprobar regresiones y auditar archivo automático sin revertir cambios ajenos
 - [x] Ajustar únicamente P.A.N.: preset confirmado, fechas independientes, tokens Unicode, ocho revisiones Cumbres, universo/redes explícitos; probar y auditar SELECT sin publicar
 - [x] Corregir exclusivamente coherencia de fechas Caracas/redes/anexos PDF y cobertura General; probar y descargar evidencia sin publicar
+
+- [x] Ampliar biografías y enlaces personales, conectar identidades JSON-LD y añadir notas editoriales en las dos guías, sin desplegar
+- [x] Comprobar páginas públicas, enlaces, móvil y build del cambio editorial; YouTube limita la comprobación externa del video (HTTP 429)

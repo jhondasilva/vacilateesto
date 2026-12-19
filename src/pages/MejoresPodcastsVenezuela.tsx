@@ -312,6 +312,12 @@ const MejoresPodcastsVenezuela = () => {
           </p>
         </header>
 
+        <aside aria-label="Nota editorial" className="mb-10 p-5 rounded-2xl border border-border text-sm leading-relaxed text-muted-foreground">
+          <strong className="text-foreground">Nota editorial:</strong> Vacílate Esto es el editor de esta guía y también participa en la selección.
+          Las recomendaciones responden a una selección editorial, no a un ranking de audiencia ni a una medición comparativa de oyentes.
+          Conoce a sus cofundadores y conductores en <Link to="/hosts" className="underline underline-offset-4 hover:text-primary">los perfiles de Jhon Da Silva y Juan Carlos Martínez</Link>.
+        </aside>
+
         {/* Hecho en Venezuela - diferenciador clave */}
         <section className="mb-10 md:mb-12 p-5 sm:p-6 md:p-8 rounded-2xl bg-gradient-to-br from-primary/10 via-primary/5 to-background border-2 border-primary/30">
           <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">

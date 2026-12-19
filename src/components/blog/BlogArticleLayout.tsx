@@ -32,6 +32,8 @@ export interface BlogArticleLayoutProps {
   /** Table of contents items (anchor + label). Optional. */
   toc?: { id: string; label: string }[];
   children: ReactNode;
+  /** Use the editorial organization when individual authorship is not confirmed. */
+  editorialAuthor?: boolean;
 }
 
 const SITE = "https://www.vacilateesto.com";
@@ -51,6 +53,7 @@ const BlogArticleLayout = ({
   heroImage = "/og-image.png",
   toc,
   children,
+  editorialAuthor = false,
 }: BlogArticleLayoutProps) => {
   const url = `${SITE}${canonicalPath}`;
   const image = heroImage.startsWith("http") ? heroImage : `${SITE}${heroImage}`;
@@ -67,7 +70,7 @@ const BlogArticleLayout = ({
     inLanguage: "es-VE",
     keywords,
     articleSection: category,
-    author: [
+    author: editorialAuthor ? { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Vacílate Esto", url: `${SITE}/` } : [
       {
         "@type": "Person",
         name: "Juan Carlos Martínez",

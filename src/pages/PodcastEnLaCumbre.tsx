@@ -5,6 +5,8 @@ import StickerHeader from "@/components/StickerHeader";
 import StickerMarquee from "@/components/StickerMarquee";
 import { Mountain, Users, MapPin, Newspaper, TrendingUp, Eye, Heart, Instagram, Youtube, Facebook, Quote, Sparkles, Trophy, ArrowRight, CalendarDays, CheckCircle2, Handshake, Download } from "lucide-react";
 import logoCumbre from "@/assets/logo-podcast-cumbre.avif";
+import { Link } from "react-router-dom";
+import { HOST_PEOPLE, HOST_REFERENCES, HOST_ORGANIZATIONS } from "@/lib/hostIdentity";
 
 // Custom TikTok icon
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -46,6 +48,8 @@ const PodcastEnLaCumbre = () => {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
+      ...HOST_PEOPLE,
+      ...HOST_ORGANIZATIONS,
       {
         "@type": "PodcastSeries",
         "@id": "https://www.vacilateesto.com/podcast-en-la-cumbre#podcast",
@@ -57,34 +61,12 @@ const PodcastEnLaCumbre = () => {
         "inLanguage": "es-VE",
         "genre": ["Aventura", "Documental", "Entretenimiento", "Viajes", "Montañismo", "Cultura Venezolana"],
         "keywords": "podcast venezuela, podcast montaña, pico naiguata, monte roraima, pico bolivar, aventura venezuela, montañismo venezuela, podcast latinoamerica, mejor podcast venezuela",
-        "author": [
-          {
-            "@type": "Person",
-            "name": "Juan Carlos Martínez",
-            "alternateName": "JuanSofa",
-            "url": "https://www.instagram.com/juansofa/",
-            "jobTitle": "Co-Host y Creador de Contenido"
-          },
-          {
-            "@type": "Person",
-            "name": "Jhon Da Silva",
-            "alternateName": "JhonSnacks",
-            "url": "https://www.instagram.com/jhonsnacks/",
-            "jobTitle": "Co-Host y Creador de Contenido"
-          }
-        ],
+        "creator": HOST_REFERENCES,
         "publisher": {
-          "@type": "Organization",
-          "name": "Vacílate Esto",
-          "url": "https://www.vacilateesto.com",
-          "parentOrganization": {
-            "@type": "Organization",
-            "name": "El Patio Content Studio"
-          }
+          "@id": "https://www.vacilateesto.com/#organization"
         },
         "producer": {
-          "@type": "Organization",
-          "name": "El Patio Content Studio"
+          "@id": "https://elpatiocontent.com/#organization"
         },
         "contentLocation": [
           {
@@ -1038,8 +1020,11 @@ const PodcastEnLaCumbre = () => {
                     humor y reflexión.
                   </p>
                   <p className="text-foreground/70 font-body leading-relaxed mb-4">
-                    Liderado por <strong>JuanSofa</strong> y <strong>JhonSnacks</strong>, el proyecto documenta 
+                    Liderado por <a href="https://juansofa.com/" className="underline underline-offset-4">Juan Carlos Martínez (JuanSofa)</a> y <a href="https://jhonsnacks.com/" className="underline underline-offset-4">Jhon Da Silva (JhonSnacks)</a>, el proyecto documenta
                     cada paso con streaming en vivo, podcast, reels, microdocumentales y fotografía editorial.
+                  </p>
+                  <p className="text-foreground/70 font-body leading-relaxed mb-4">
+                    Conoce a los cofundadores y conductores de Vacílate Esto en sus <Link to="/hosts" className="underline underline-offset-4">biografías y perfiles</Link>.
                   </p>
                   <p className="text-foreground/70 font-body leading-relaxed">
                     <strong className="text-foreground">Tres cumbres, tres historias, un mismo mensaje:</strong> 

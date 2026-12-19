@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import HostsSection from "@/components/HostsSection";
 import HostLinguisticInsights from "@/components/HostLinguisticInsights";
 import LabHosts from "./LabHosts";
+import { Link } from "react-router-dom";
+import { hostsIdentitySchema } from "@/lib/hostIdentity";
 
 type Section = "perfiles" | "insights" | "explorar";
 
@@ -22,16 +24,17 @@ const Hosts = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Hosts de Vacílate Esto: Conoce, Explora e Interactúa con su Contenido</title>
+        <title>Jhon Da Silva y Juan Carlos Martínez | Hosts de Vacílate Esto</title>
         <meta
           name="description"
-          content="Perfiles de Jhon y Juan, insights lingüísticos de sus episodios largos, buscador por hablante e IA que conoce todo el contenido diarizado de YouTube."
+          content="Biografías y webs de Jhon Da Silva (JhonSnacks) y Juan Carlos Martínez (JuanSofa), cofundadores y conductores de Vacílate Esto, creado en Caracas en 2020."
         />
         <link rel="canonical" href={url} />
         <meta property="og:title" content="Hosts de Vacílate Esto" />
-        <meta property="og:description" content="Conoce a Jhon y Juan, explora qué dice cada uno y pregúntale a la IA sobre sus episodios largos y shorts." />
+        <meta property="og:description" content="Conoce a Jhon Da Silva (JhonSnacks) y Juan Carlos Martínez (JuanSofa), cofundadores y conductores de Vacílate Esto, y visita sus webs personales." />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(hostsIdentitySchema)}</script>
       </Helmet>
       <Header />
       <main className="pt-24 pb-20">
@@ -51,6 +54,17 @@ const Hosts = () => {
             <strong className="text-foreground">JuanSofa</strong>, explora qué ha dicho cada uno en
             los episodios largos y shorts de YouTube, y pregúntale a la IA cualquier cosa sobre el
             contenido diarizado.
+          </p>
+          <p className="text-base text-muted-foreground max-w-2xl mt-4 leading-relaxed">
+            Jhon Da Silva y Juan Carlos Martínez son los cofundadores y conductores de Vacílate Esto,
+            que nació como podcast venezolano en Caracas en 2020, producido por{" "}
+            <a href="https://elpatiocontent.com" className="underline underline-offset-4 hover:text-primary">El Patio Content Studio</a>.
+            Hoy desarrolla un sistema de contenidos de Fun Educaitment.
+          </p>
+          <p className="text-base text-muted-foreground max-w-2xl mt-4 leading-relaxed">
+            Lee <Link to="/blog/que-es-vacilate-esto-guia-canal-youtube" className="underline underline-offset-4 hover:text-primary">qué es Vacílate Esto y cómo explorar su canal de YouTube</Link>,
+            conoce <Link to="/podcast-en-la-cumbre" className="underline underline-offset-4 hover:text-primary">Podcast en la Cumbre</Link> o mira{" "}
+            <a href="https://www.youtube.com/watch?v=O1MNft72Ono" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">Marketing Edition en YouTube<span className="sr-only"> (abre en otra pestaña)</span></a>.
           </p>
         </section>
 
@@ -91,7 +105,7 @@ const Hosts = () => {
         <div className="mt-2">
           {section === "perfiles" && (
             <div className="pt-8">
-              <HostsSection />
+              <HostsSection expanded />
             </div>
           )}
 

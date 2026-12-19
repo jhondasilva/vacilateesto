@@ -19,6 +19,7 @@ import NewsletterSection from "@/components/NewsletterSection";
 import BlogSection from "@/components/BlogSection";
 import FaliHomeSection from "@/components/FaliHomeSection";
 import Footer from "@/components/Footer";
+import { HOST_PEOPLE, HOST_REFERENCES } from "@/lib/hostIdentity";
 
 const Index = () => {
   return (
@@ -73,20 +74,7 @@ const Index = () => {
               "name": "Venezuela"
             },
             "inLanguage": "es-VE",
-            "founder": [
-              {
-                "@type": "Person",
-                "name": "Juan Carlos Martínez",
-                "alternateName": "JuanSofa",
-                "sameAs": "https://www.instagram.com/juansofa"
-              },
-              {
-                "@type": "Person", 
-                "name": "Jhon Da Silva",
-                "alternateName": "JhonSnacks",
-                "sameAs": "https://www.instagram.com/jhonsnacks"
-              }
-            ],
+            "founder": HOST_PEOPLE,
             "sameAs": [
               "https://www.youtube.com/@Vacilateestopodcast",
               "https://www.instagram.com/vacilateestopodcast",
@@ -102,13 +90,14 @@ const Index = () => {
           })}
         </script>
 
-        {/* JSON-LD Structured Data - CreativeWorkSeries */}
+        {/* JSON-LD Structured Data - PodcastSeries */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "CreativeWorkSeries",
+            "@type": "PodcastSeries",
             "@id": "https://www.vacilateesto.com/#podcast",
             "name": "Vacílate Esto",
+            "creator": HOST_REFERENCES,
             "description": "Vacílate Esto es un sistema de contenidos venezolano de Fun Educaitment: fútbol, gastronomía, historia, leyendas, datos insólitos y mitos urbanos contados con calle y con data. Lo crearon JuanSofa y JhonSnacks en 2020 y lo produce El Patio Content Studio en Caracas. Episodios largos, shorts diarios, lives, docuseries y experiencias como Cumbres, la Ruta del Ramen y Pelotica de Goma. Más de 2 millones de seguidores entre YouTube, TikTok, Instagram, Spotify y Twitch. También hacemos eventos en vivo y contenido para marcas que le quieren hablar a Venezuela.",
             "url": "https://www.vacilateesto.com",
             "webFeed": "https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1",

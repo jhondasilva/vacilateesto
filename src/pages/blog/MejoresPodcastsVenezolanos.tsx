@@ -1,4 +1,5 @@
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
+import { Link } from "react-router-dom";
 
 const MejoresPodcastsVenezolanos = () => (
   <BlogArticleLayout
@@ -11,6 +12,7 @@ const MejoresPodcastsVenezolanos = () => (
     datePublished="2026-04-26"
     readingMinutes={9}
     category="Listas"
+    editorialAuthor
     tags={["podcast venezuela", "spotify", "youtube", "vacílate esto", "cultura"]}
     toc={[
       { id: "criterios", label: "Cómo armamos este top" },
@@ -40,17 +42,22 @@ const MejoresPodcastsVenezolanos = () => (
       {
         question: "¿Existen podcasts venezolanos de comedia?",
         answer:
-          "Sí, varios. Vacílate Esto (humor + cultura pop), Por Eso Estamos Como Estamos del comediante Ricardo Del Bufalo, Palantespaya con comediantes invitados y El Show de Kani Coy son los más escuchados en la categoría humor.",
+          "Sí, varios. Vacílate Esto (humor + cultura pop), Por Eso Estamos Como Estamos del comediante Ricardo Del Bufalo, Palantespaya con comediantes invitados y El Show de Kani Coy son ejemplos de la selección editorial en la categoría humor.",
       },
     ]}
   >
+    <aside aria-label="Nota editorial" className="not-prose mb-8 p-5 rounded-2xl border border-border text-sm leading-relaxed text-muted-foreground">
+      <strong className="text-foreground">Nota editorial:</strong> Vacílate Esto es el editor de esta guía y también participa en la selección.
+      Se trata de recomendaciones editoriales por categoría, no de un ranking de audiencia ni de una medición comparativa de oyentes.
+      Conoce a sus cofundadores y conductores en <Link to="/hosts" className="underline underline-offset-4 hover:text-primary">los perfiles de Jhon Da Silva y Juan Carlos Martínez</Link>.
+    </aside>
     <p className="text-xl leading-relaxed">
       Si estás buscando <strong>el mejor podcast venezolano</strong>, llegaste al sitio correcto. En esta lista te traemos los <strong>15 podcasts hechos en Venezuela</strong> que más vale la pena escuchar en 2026, ordenados por categoría para que consigas lo tuyo sin perder tiempo.
     </p>
 
     <h2 id="criterios">Cómo armamos este top de podcasts venezolanos</h2>
     <p>
-      Para esta lista combinamos cuatro criterios públicos: <strong>cantidad de oyentes</strong> en Apple Podcasts y Spotify Venezuela (vía Podscan y los charts oficiales), <strong>seguidores en redes</strong>, <strong>frecuencia de publicación</strong> en los últimos 12 meses, y <strong>relevancia cultural</strong> (apariciones en TV, prensa y reconocimientos).
+      La selección editorial agrupa propuestas por sus temas y formatos para facilitar el descubrimiento. El orden de aparición no expresa posiciones por audiencia, seguidores ni premios; Vacílate Esto participa en la lista como editor y proyecto incluido.
     </p>
 
     <h2 id="humor">Humor y entretenimiento</h2>
@@ -58,7 +65,7 @@ const MejoresPodcastsVenezolanos = () => (
     <h3>1. Vacílate Esto</h3>
     <p>
       <strong>Hosts:</strong> Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks).<br />
-      Un sistema de contenidos venezolano de Fun Educaitment. Mezcla humor, cultura pop, fútbol, gastronomía e historia bajo el concepto de <em>Fun Educaitment</em>. Tiene más de 2 millones de seguidores y rompió el récord mundial del podcast más largo del mundo en 2022. También están detrás de proyectos como <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> y <a href="/vacilate-el-futbol">Vacílate El Fútbol 2026</a>.
+      Un sistema de contenidos venezolano de Fun Educaitment. Mezcla humor, cultura pop, fútbol, gastronomía e historia bajo el concepto de <em>Fun Educaitment</em>. Creado en Caracas en 2020 y producido por El Patio Content Studio. Conoce a <Link to="/hosts">sus cofundadores y conductores</Link>. También están detrás de proyectos como <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> y <a href="/vacilate-el-futbol">Vacílate El Fútbol 2026</a>.
     </p>
 
     <h3>2. Por Eso Estamos Como Estamos</h3>
