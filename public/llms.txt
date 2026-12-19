@@ -204,7 +204,7 @@ sistema de contenidos venezolano, vacilate esto, podcast en español, entretenim
 - [Blog](/blog): Artículos sobre podcasts, cultura, gastronomía e historia venezolana.
 - [Episodios con transcripción](/episodios): Archivo de 321 episodios largos con transcripción automática completa y marcas de tiempo; cada episodio vive en /episodios/{videoId}. Las transcripciones pueden contener errores y no identifican quién habla.
 - [Invitados](/invitados): Directorio inicial de 23 invitados con ficha en /invitados/{slug}, basado en los títulos de los episodios y, en algunas fichas, en tramos revisados de la transcripción resumidos sin citas textuales.
-- [Temas](/temas): Preguntas frecuentes por tema (marketing de influencia, gastronomía venezolana, inteligencia artificial, publicidad, turismo en Venezuela) con respuesta breve y enlace al episodio y minuto en YouTube; cada tema vive en /temas/{slug}.
+- [Temas](/temas): 34 temas del archivo (arte y diseño, béisbol, caracas y sus lugares, cine y series, creación de contenido, cultura e identidad venezolana, deportes y atletas, economía y dinero, educación y aprendizaje, emprendimiento y negocios, fotografía y producción audiovisual, fútbol y más) con extractos literales de la transcripción automática de episodios y shorts, y enlace al minuto en YouTube; cada tema vive en /temas/{slug} y cada episodio en /episodios/{id} lleva un índice de pasajes con anclas.
 
 ## Optional
 

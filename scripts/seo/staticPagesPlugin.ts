@@ -170,7 +170,7 @@ export const buildStaticPages = (root: string): StaticPage[] => {
     pages.push({
       path: `/episodios/${e.id}`,
       title: `${e.title} | Vacílate Esto`,
-      description: `«${e.title.length > 90 ? `${e.title.slice(0, 89).trimEnd()}…` : e.title}»: transcripción automática con marcas de tiempo.${about}`,
+      description: `«${e.title.length > 80 ? `${e.title.slice(0, 79).trimEnd()}…` : e.title}»: transcripción automática con marcas de tiempo.${about}`,
       canonical: url,
       ogType: "video.other",
       jsonLd: {

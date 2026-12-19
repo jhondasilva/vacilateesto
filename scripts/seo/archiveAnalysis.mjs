@@ -207,13 +207,15 @@ function analyzeEpisode(ep, topics, stats, boilerplate) {
 
 function episodePassages(a, published, stats) {
   const used = new Set();
+  const usedTimes = new Set();
   const headings = new Set();
   const passages = [];
   const memberships = [...a.byTopic].filter(([slug]) => published.has(slug))
     .sort((x, y) => y[1].strength - x[1].strength || x[0].localeCompare(y[0])).slice(0, LIMITS.episodeMaxTopics);
   for (const [slug, info] of memberships) {
     const topic = published.get(slug);
-    const pick = [...info.hits].filter((h) => !used.has(h.i)).sort((x, y) => y.score - x.score || x.i - y.i)[0];
+    // Un ancla por segundo: dos tramos con la misma marca de tiempo no pueden ser pasajes distintos.
+    const pick = [...info.hits].filter((h) => !used.has(h.i) && !usedTimes.has(a.segs[h.i].t)).sort((x, y) => y.score - x.score || x.i - y.i)[0];
     if (!pick) continue;
     const seg = a.segs[pick.i];
     const nameFold = foldSame(topic.name);
@@ -229,7 +231,7 @@ function episodePassages(a, published, stats) {
     let h = labels.length ? `${topic.name}: ${joinList([...new Set(labels)])}` : topic.name;
     if (headings.has(h)) h = topic.name;
     if (headings.has(h)) continue;
-    used.add(pick.i); headings.add(h);
+    used.add(pick.i); usedTimes.add(seg.t); headings.add(h);
     passages.push({ t: seg.t, h, x: excerptAround(seg.text, pick.positions.map((p) => p[0])), topic: slug });
   }
   // Completa con tramos donde se concentran los términos propios del episodio.
@@ -243,6 +245,7 @@ function episodePassages(a, published, stats) {
     if (passages.length >= LIMITS.episodeTargetPassages) break;
     if ([...used].some((u) => Math.abs(u - c.i) < 3)) continue;
     const seg = a.segs[c.i];
+    if (usedTimes.has(seg.t)) continue;
     // Cada término propio titula un solo pasaje, para que los titulares no se repitan.
     const fresh = c.found.filter((w) => !usedTerms.has(w));
     if (fresh.length < 2) continue;
@@ -251,7 +254,7 @@ function episodePassages(a, published, stats) {
     if (headings.has(h)) continue;
     for (const w of c.found.slice(0, 3)) usedTerms.add(w);
     const starts = c.found.map((w) => seg.folded.search(new RegExp(`(?<![a-z])${w}(?![a-z])`)));
-    used.add(c.i); headings.add(h);
+    used.add(c.i); usedTimes.add(seg.t); headings.add(h);
     passages.push({ t: seg.t, h, x: excerptAround(seg.text, starts), topic: null });
   }
   passages.sort((x, y) => x.t - y.t);

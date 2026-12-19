@@ -106,8 +106,7 @@ describe("índice generado", () => {
       expect(Object.keys(data).sort()).toEqual(["id", "passages", "questions", "related", "topics"]);
       for (const p of data.passages) {
         expect(Object.keys(p).sort()).toEqual(["h", "t", "topic", "x"]);
-        const seg = segs.find(([t]) => t === p.t);
-        expect(seg ? seg[1].includes(bare(p.x)) : false).toBe(true);
+        expect(segs.some(([t, x]) => t === p.t && x.includes(bare(p.x)))).toBe(true);
         expect(wordCount(p.x)).toBeLessThanOrEqual(LIMITS.excerptMaxWords);
         expect(p.x.length).toBeGreaterThan(20);
       }

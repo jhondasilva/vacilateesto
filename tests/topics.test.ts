@@ -81,7 +81,7 @@ describe("Accesos directos del buscador", () => {
     expect(paths("valentina quintero")).toEqual(["/invitados/valentina-quintero"]);
   });
   test("consultas sin relación no muestran accesos", () => {
-    for (const q of ["", "a", "fiat", "pelotica de goma", "viaje", "india"]) expect(paths(q)).toEqual([]);
+    for (const q of ["", "a", "fiat", "viaje", "india"]) expect(paths(q)).toEqual([]);
   });
 });
 

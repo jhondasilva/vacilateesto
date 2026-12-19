@@ -67,3 +67,8 @@
 - [x] Importador administrativo de subtítulos VTT/SRT, worker local de respaldo, cobertura en el panel de salud y transcripciones nuevas visibles en /episodios.
 - [ ] Cargar subtítulos de los 2 episodios largos y 611 shorts pendientes — el servidor no puede leerlos de YouTube; espera archivos del usuario o corridas del worker local.
 
+## SEO/GEO automático de todo el archivo
+- [x] Generador reproducible: temas detectados en todas las transcripciones, pasajes con extractos literales y anclas por episodio, preguntas con continuación, relaciones en ambos sentidos y Shorts por tema.
+- [x] HTML inicial, schema, sitemap, buscador, invitados, comando único de regeneración, documentación y pruebas con muestra aleatoria.
+- [ ] Tras cargar subtítulos nuevos: correr `bun run archive:refresh` y publicar — espera nuevos textos y la publicación del usuario.
+
