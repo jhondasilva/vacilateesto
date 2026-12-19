@@ -5,14 +5,15 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
-import { analyzeGeoResponse, type GeoCitation, type GeoPlatform } from "../_shared/geoAnalysis.ts";
+import { analyzeGeoResponse, GEO_EXCLUDED_QUESTION_IDS, GEO_PLATFORMS, type GeoCitation, type GeoPlatform } from "../_shared/geoAnalysis.ts";
 
-type CollectedPlatform = Exclude<GeoPlatform, "perplexity">;
-const COLLECT_PLATFORMS: CollectedPlatform[] = ["chatgpt", "gemini", "claude"];
+type CollectedPlatform = GeoPlatform;
+const COLLECT_PLATFORMS: CollectedPlatform[] = [...GEO_PLATFORMS];
 const PROVIDERS: Record<CollectedPlatform, { keyNames: string[]; modelEnv: string; defaultModel: string }> = {
   chatgpt: { keyNames: ["Vacilate_Esto_GEO_CHATGPT", "OPENAI_API_KEY"], modelEnv: "GEO_OPENAI_MODEL", defaultModel: "gpt-4.1" },
   gemini: { keyNames: ["Vacilate_Esto_GEO_GEMINI", "GEMINI_API_KEY"], modelEnv: "GEO_GEMINI_MODEL", defaultModel: "gemini-3.5-flash-lite" },
   claude: { keyNames: ["Vacilate_Esto_GEO_CLAUDE", "ANTHROPIC_API_KEY"], modelEnv: "GEO_ANTHROPIC_MODEL", defaultModel: "claude-sonnet-4-6" },
+  perplexity: { keyNames: ["Vacilate_Esto_GEO_PLEXITY", "PERPLEXITY_API_KEY"], modelEnv: "GEO_PERPLEXITY_MODEL", defaultModel: "sonar" },
 };
 const MAX_ATTEMPTS = 5;
 const BUDGET_MS = 100_000;
@@ -23,6 +24,8 @@ const INSUFFICIENT_QUOTA = "INSUFFICIENT_QUOTA · saldo";
 const Body = z.object({
   action: z.enum(["status", "collect"]),
   cellId: z.string().uuid().optional(),
+  // Limita la corrida a una sola plataforma; sin él se recorren todas las que tengan clave.
+  platform: z.enum(GEO_PLATFORMS).optional(),
   ticket: z.string().uuid().optional(),
 });
 
@@ -71,7 +74,8 @@ function safeError(error: unknown): SafeError {
 function readProviderKey(platform: CollectedPlatform) {
   for (const name of PROVIDERS[platform].keyNames) {
     const value = Deno.env.get(name);
-    if (value) return { name, value };
+    // Una clave de conexión intermediada no sirve para la API directa del proveedor.
+    if (value && !value.startsWith("lovc_")) return { name, value };
   }
   return null;
 }
@@ -174,7 +178,29 @@ const CALLERS: Record<CollectedPlatform, (key: string, model: string, prompt: st
     }
     return { text, citations, model: data.modelVersion ?? model };
   },
+  async perplexity(key, model, prompt) {
+    // API Sonar: busca en la web en cada consulta y devuelve las fuentes usadas.
+    const data = await post("https://api.perplexity.ai/chat/completions", { Authorization: `Bearer ${key}` },
+      { model, messages: [{ role: "user", content: prompt }] });
+    return { text: data.choices?.[0]?.message?.content ?? "", citations: perplexityCitations(data), model: data.model ?? model };
+  },
 };
+
+/** Fuentes de Sonar: resultados con título cuando existen, más las URL sueltas de `citations`. */
+function perplexityCitations(data: { search_results?: unknown; citations?: unknown }): GeoCitation[] {
+  const out: GeoCitation[] = [];
+  for (const r of Array.isArray(data.search_results) ? data.search_results : []) {
+    if (r && typeof r.url === "string") out.push({ url: r.url, title: typeof r.title === "string" ? r.title : undefined });
+  }
+  for (const url of Array.isArray(data.citations) ? data.citations : []) if (typeof url === "string") out.push({ url });
+  return out;
+}
+
+/** Plataformas de una corrida: las que tienen clave y, si se pidió una, solo esa. */
+function selectPlatforms(keys: Record<CollectedPlatform, boolean>, only?: CollectedPlatform) {
+  const requested = COLLECT_PLATFORMS.filter((p) => !only || p === only);
+  return { active: requested.filter((p) => keys[p]), missingKeys: requested.filter((p) => !keys[p]) };
+}
 
 // Pruebas locales integradas para mantener el cambio limitado a este archivo.
 if (Deno.env.get("GEO_COLLECT_SELF_TEST") === "1") {
@@ -196,8 +222,31 @@ if (Deno.env.get("GEO_COLLECT_SELF_TEST") === "1") {
   Deno.test("defaults y plataformas conservan la selección solicitada", () => {
     check(PROVIDERS.claude.defaultModel === "claude-sonnet-4-6");
     check(PROVIDERS.gemini.defaultModel === "gemini-3.5-flash-lite");
-    check(COLLECT_PLATFORMS.join(",") === "chatgpt,gemini,claude");
+    check(COLLECT_PLATFORMS.join(",") === "chatgpt,gemini,claude,perplexity");
+    check(PROVIDERS.perplexity.keyNames.join(",") === "Vacilate_Esto_GEO_PLEXITY,PERPLEXITY_API_KEY");
+    check(PROVIDERS.perplexity.defaultModel === "sonar");
     check(QUOTA_COOLDOWN_MS === 1_800_000);
+  });
+  Deno.test("platform limita la corrida a ese proveedor; sin él van los cuatro", () => {
+    const all = { chatgpt: true, gemini: true, claude: true, perplexity: true };
+    check(selectPlatforms(all, "perplexity").active.join(",") === "perplexity");
+    check(selectPlatforms(all).active.join(",") === "chatgpt,gemini,claude,perplexity");
+    const none = selectPlatforms({ ...all, perplexity: false }, "perplexity");
+    check(none.active.length === 0 && none.missingKeys.join(",") === "perplexity");
+    check(Body.safeParse({ action: "collect", platform: "otra" }).success === false);
+  });
+  Deno.test("Sonar: citas reales con título y sin duplicados; 401 de saldo no expone el cuerpo", () => {
+    const list = cleanCitations(perplexityCitations({
+      search_results: [{ title: "Historia", url: "https://www.vacilateesto.com/historia" }, { url: 5 }],
+      citations: ["https://www.vacilateesto.com/historia", "https://example.com/a", "no es url"],
+    }));
+    check(JSON.stringify(list) === JSON.stringify([{ url: "https://www.vacilateesto.com/historia", title: "Historia" }, { url: "https://example.com/a" }]));
+    const failure = providerFailure(401, '{"error":{"type":"insufficient_quota","message":"private-token"}}');
+    check(failure.safe.code === "INSUFFICIENT_QUOTA" && !failure.message.includes("private-token"));
+    check(providerFailure(401, "private-token").safe.category === "autenticación");
+  });
+  Deno.test("las preguntas 8 y 9 quedan fuera de la recolección", () => {
+    check(GEO_EXCLUDED_QUESTION_IDS.join(",") === "8,9");
   });
   for (const scenario of [
     { name: "pausa al proveedor con saldo insuficiente reciente", age: 29 * 60_000, platform: "chatgpt", blocked: true },
@@ -224,7 +273,7 @@ if (Deno.env.get("GEO_COLLECT_SELF_TEST") === "1") {
 
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return json({ error: "invalid body", fields: parsed.error.flatten().fieldErrors }, 400);
-  const { action, cellId, ticket } = parsed.data;
+  const { action, cellId, ticket, platform: onlyPlatform } = parsed.data;
 
   const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
   const admin = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -260,15 +309,16 @@ if (Deno.env.get("GEO_COLLECT_SELF_TEST") === "1") {
     await admin.from("geo_cells").update({ status: "error", error_message: "Recolección interrumpida antes de recibir respuesta" })
       .eq("status", "collecting").lt("claimed_at", new Date(Date.now() - 15 * 60_000).toISOString());
 
-    const active = COLLECT_PLATFORMS.filter((p) => keys[p]);
-    const missingKeys = COLLECT_PLATFORMS.filter((p) => !keys[p]);
+    const { active, missingKeys } = selectPlatforms(keys, onlyPlatform);
     const summary = { month, missingKeys, attempted: 0, answered: 0, errors: 0, skipped: 0 };
     if (!active.length) return summary;
 
     let query = admin.from("geo_cells")
       .select("id, platform, attempts, question:geo_questions(prompt)")
       .eq("month", month).in("platform", active).in("status", ["pending", "error"])
-      .or("source.is.null,source.eq.api").order("question_id");
+      .or("source.is.null,source.eq.api")
+      // Preguntas retiradas del posicionamiento: se conservan, pero no se vuelven a consultar.
+      .not("question_id", "in", `(${GEO_EXCLUDED_QUESTION_IDS.join(",")})`).order("question_id");
     query = cellId ? query.eq("id", cellId) : query.lt("attempts", MAX_ATTEMPTS);
     const { data: cells, error } = await query;
     if (error) throw error;

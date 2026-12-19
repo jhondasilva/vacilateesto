@@ -1,7 +1,7 @@
 /** Monitor GEO: agregados puros sobre las celdas guardadas. Sin red ni datos ficticios. */
 import type { Database } from "@/integrations/supabase/types";
 import {
-  citationDomain, competitorKey, GEO_PLATFORM_LABELS, GEO_PLATFORMS, isOwnProperty,
+  citationDomain, competitorKey, GEO_PLATFORM_LABELS, GEO_PLATFORMS, isOwnProperty, isScoredQuestion,
   type GeoCitation, type GeoPlatform,
 } from "../../supabase/functions/_shared/geoAnalysis";
 
@@ -25,6 +25,15 @@ export const geoMonthLabel = (month: string) => {
 };
 
 export const isValidAnswer = (cell: Pick<GeoCell, "status" | "is_valid">) => cell.status === "answered" && cell.is_valid;
+
+/** Separa las celdas que puntúan de las de preguntas retiradas (8 y 9, comedia y humor).
+ * Todos los indicadores usan solo `scored`; `excluded` se muestra aparte con su respuesta cruda. */
+export function splitScoredCells<T extends Pick<GeoCell, "question_id">>(cells: readonly T[]): { scored: T[]; excluded: T[] } {
+  const scored: T[] = [];
+  const excluded: T[] = [];
+  for (const cell of cells) (isScoredQuestion(cell.question_id) ? scored : excluded).push(cell);
+  return { scored, excluded };
+}
 
 export type GeoTotals = { cells: number; answered: number; valid: number; mentions: number; ordered: number; first: number; top3: number };
 export const EMPTY_TOTALS: GeoTotals = { cells: 0, answered: 0, valid: 0, mentions: 0, ordered: 0, first: 0, top3: 0 };

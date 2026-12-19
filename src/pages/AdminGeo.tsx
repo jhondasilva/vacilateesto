@@ -17,7 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import GeoCellDialog from "@/components/geo/GeoCellDialog";
 import {
   addSummaryRows, formatPct, GEO_PLATFORM_LABELS, GEO_PLATFORMS, GEO_SOURCE_LABELS, GEO_STATUS_LABELS, geoCsv, geoMonthLabel, geoPct,
-  isValidAnswer, matchesGeoFilters, sourcesByPlatform, summarizeCells, topCompetitors,
+  GEO_EXCLUDED_QUESTION_IDS, isScoredQuestion, isValidAnswer, matchesGeoFilters, sourcesByPlatform, splitScoredCells, summarizeCells, topCompetitors,
   type GeoCell, type GeoFilters, type GeoPlatform, type GeoTotals,
 } from "@/lib/geoMonitor";
 
@@ -98,9 +98,12 @@ const AdminGeo = () => {
     },
   });
 
-  const cells = useMemo(() => cellsQuery.data ?? [], [cellsQuery.data]);
+  // Las preguntas 8 y 9 (comedia y humor) no puntúan: todos los indicadores usan solo `cells`.
+  const { scored: cells, excluded } = useMemo(() => splitScoredCells(cellsQuery.data ?? []), [cellsQuery.data]);
+  const excludedAnswers = useMemo(() => excluded.filter((c) => c.response_text), [excluded]);
+  const scoredQuestions = useMemo(() => (questions.data ?? []).filter((q) => isScoredQuestion(q.id)), [questions.data]);
   const questionById = useMemo(() => new Map((questions.data ?? []).map((q) => [q.id, q])), [questions.data]);
-  const topics = useMemo(() => [...new Set((questions.data ?? []).map((q) => q.topic))], [questions.data]);
+  const topics = useMemo(() => [...new Set(scoredQuestions.map((q) => q.topic))], [scoredQuestions]);
   const filters: GeoFilters = {
     platform: params.get("plataforma") ?? "", topic: params.get("tema") ?? "", status: params.get("estado") ?? "",
     mention: params.get("mencion") ?? "", source: params.get("origen") ?? "", text: params.get("q") ?? "",
@@ -128,7 +131,7 @@ const AdminGeo = () => {
     return { month: m, label: m.slice(0, 7), total: geoPct(total.mentions, total.valid), totals: total, ...perPlatform };
   }), [months, summary.data]);
   const hasEvolution = evolution.some((e) => e.totals.valid > 0);
-  const openCell = cells.find((c) => c.id === openCellId) ?? null;
+  const openCell = (cellsQuery.data ?? []).find((c) => c.id === openCellId) ?? null;
 
   if (authLoading) return <div className="p-8"><Loader2 className="w-6 h-6 animate-spin" aria-label="Verificando acceso" /></div>;
   if (!session) return <Navigate to="/dashboard/login" replace />;
@@ -149,7 +152,7 @@ const AdminGeo = () => {
     const { error } = await supabase.rpc("geo_admin_open_month");
     setBusy(null);
     if (error) return toast.error("No se pudo abrir el mes.");
-    toast.success("Mes abierto con sus 80 celdas.");
+    toast.success("Mes abierto con sus celdas.");
     refresh();
   };
   const collectAll = async () => {
@@ -233,7 +236,8 @@ const AdminGeo = () => {
         )}
 
         <p className="text-sm text-muted-foreground max-w-3xl">
-          20 preguntas fijas en español, sin nombrar la marca, repetidas en ChatGPT, Gemini, Claude y Perplexity: 80 celdas por mes.
+          {scoredQuestions.length || 18} preguntas fijas en español, sin nombrar la marca, repetidas en ChatGPT, Gemini, Claude y Perplexity:
+          {" "}{scoredQuestions.length || 18} por plataforma. Las preguntas {GEO_EXCLUDED_QUESTION_IDS.join(" y ")} (comedia y humor) ya no puntúan ni se recolectan.
           Todo lo que se muestra sale de respuestas guardadas; una celda sin respuesta no cuenta en ningún indicador.
         </p>
 
@@ -390,6 +394,45 @@ const AdminGeo = () => {
           </section>
         </div>
 
+        <section aria-labelledby="geo-excluded" className="space-y-3">
+          <h2 id="geo-excluded" className="text-base font-semibold">Clasificación no deseada: comedia y humor</h2>
+          <Card className="p-4 space-y-3">
+            <p className="text-sm text-muted-foreground max-w-3xl">
+              Las preguntas {GEO_EXCLUDED_QUESTION_IDS.join(" y ")} preguntan por podcasts de comedia y humor, una categoría en la que la marca no busca aparecer.
+              Sus respuestas se conservan tal como llegaron, pero no cuentan en posicionamiento, cobertura, histórico, ranking ni exportación.
+            </p>
+            {excludedAnswers.length === 0 ? <p className="text-sm text-muted-foreground">Sin respuestas guardadas para estas preguntas en este mes.</p> : (
+              <div className="overflow-x-auto">
+                <Table className="min-w-[640px]">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="w-10">N.º</TableHead><TableHead>Pregunta</TableHead><TableHead>Plataforma</TableHead>
+                      <TableHead>Origen</TableHead><TableHead>Nombra la marca</TableHead><TableHead><span className="sr-only">Acciones</span></TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {excludedAnswers.map((c) => (
+                      <TableRow key={c.id}>
+                        <TableCell className="tabular-nums">{c.question_id}</TableCell>
+                        <TableCell className="max-w-xs text-sm">{questionById.get(c.question_id)?.prompt}</TableCell>
+                        <TableCell>{GEO_PLATFORM_LABELS[c.platform as GeoPlatform]}</TableCell>
+                        <TableCell className="text-sm">{c.source === "api" ? "API oficial" : "Interfaz"}</TableCell>
+                        <TableCell className="text-sm">{c.brand_mentioned === null ? "Sin dato" : c.brand_mentioned ? "Sí" : "No"}</TableCell>
+                        <TableCell className="text-right">
+                          <Button size="sm" variant="outline" onClick={() => setOpenCellId(c.id)}
+                            aria-label={`Ver respuesta de la pregunta ${c.question_id} en ${GEO_PLATFORM_LABELS[c.platform as GeoPlatform]}`}>
+                            Ver respuesta
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
+          </Card>
+        </section>
+
         <section aria-labelledby="geo-detail" className="space-y-3">
           <h2 id="geo-detail" className="text-base font-semibold">Detalle por celda</h2>
           <Card className="p-4 space-y-4">
@@ -453,7 +496,7 @@ const AdminGeo = () => {
 
       {openCell && (
         <GeoCellDialog key={openCell.id} cell={openCell} question={questionById.get(openCell.question_id)}
-          canCollect={isCurrent && Boolean(keys?.[openCell.platform as GeoPlatform])}
+          canCollect={isCurrent && isScoredQuestion(openCell.question_id) && Boolean(keys?.[openCell.platform as GeoPlatform])}
           onClose={() => setOpenCellId(null)} onChanged={refresh} />
       )}
     </div>

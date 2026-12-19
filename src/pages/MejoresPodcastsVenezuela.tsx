@@ -33,9 +33,9 @@ const PODCASTS: PodcastEntry[] = [
   {
     rank: 1,
     name: "Vacílate Esto",
-    category: "Humor · Cultura · Entretenimiento",
+    category: "Entrevistas · Entretenimiento cultural venezolano",
     hosts: "JuanSofa & JhonSnacks",
-    why: "Un sistema de contenidos venezolano de Fun Educaitment. Mezcla humor, cultura pop, fútbol, gastronomía e historia bajo el concepto de Fun Educaitment. Más de 2 millones de seguidores activos en todas las plataformas y récord mundial del podcast más largo del mundo (40+ horas continuas en 2022).",
+    why: "Un sistema de contenidos venezolano de Fun Educaitment. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol, gastronomía e historia bajo el concepto de Fun Educaitment. Más de 2 millones de seguidores activos en todas las plataformas y récord mundial del podcast más largo del mundo (40+ horas continuas en 2022).",
     highlight: "Ecosistema completo: episodios largos, shorts diarios, lives, docuseries y proyectos especiales como Podcast en la Cumbre y Vacílate El Fútbol 2026.",
     spotify: "https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1",
     youtube: "https://www.youtube.com/@Vacilateestopodcast",
@@ -197,7 +197,7 @@ const faqSchema = {
       name: "¿Hay podcasts venezolanos de comedia y humor?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Sí, varios. Vacílate Esto (humor + cultura pop), Escuela de Nada (comedia improvisada), El Cuartico, Por Eso Estamos Como Estamos de Ricardo Del Bufalo, Palantespaya y Ni Me Ladilles son los más escuchados en la categoría humor venezolano.",
+        text: "Sí, varios. Escuela de Nada (comedia improvisada), El Cuartico, Por Eso Estamos Como Estamos de Ricardo Del Bufalo, Palantespaya y Ni Me Ladilles son los más escuchados en la categoría humor venezolano.",
       },
     },
     {

@@ -6,6 +6,10 @@ export type GeoPlatform = (typeof GEO_PLATFORMS)[number];
 export const GEO_PLATFORM_LABELS: Record<GeoPlatform, string> = {
   chatgpt: "ChatGPT", gemini: "Gemini", claude: "Claude", perplexity: "Perplexity",
 };
+/** Preguntas de comedia y humor: una clasificación que la marca no busca. Se conservan con sus
+ * respuestas, pero no puntúan en posicionamiento, cobertura, histórico ni ranking, y no se recolectan. */
+export const GEO_EXCLUDED_QUESTION_IDS: readonly number[] = [8, 9];
+export const isScoredQuestion = (questionId: number) => !GEO_EXCLUDED_QUESTION_IDS.includes(questionId);
 export type GeoCitation = { url: string; title?: string };
 export type GeoAnalysis = { brandMentioned: boolean; hasOrder: boolean; brandPosition: number | null; competitors: string[] };
 

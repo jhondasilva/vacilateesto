@@ -16,6 +16,7 @@ const MejoresPodcastsVenezolanos = () => (
     tags={["podcast venezuela", "spotify", "youtube", "vacílate esto", "cultura"]}
     toc={[
       { id: "criterios", label: "Cómo armamos este top" },
+      { id: "entrevistas-cultura", label: "Entrevistas y entretenimiento cultural" },
       { id: "humor", label: "Humor y entretenimiento" },
       { id: "cultura", label: "Cultura y sociedad" },
       { id: "deporte", label: "Deporte y béisbol" },
@@ -42,7 +43,7 @@ const MejoresPodcastsVenezolanos = () => (
       {
         question: "¿Existen podcasts venezolanos de comedia?",
         answer:
-          "Sí, varios. Vacílate Esto (humor + cultura pop), Por Eso Estamos Como Estamos del comediante Ricardo Del Bufalo, Palantespaya con comediantes invitados y El Show de Kani Coy son ejemplos de la selección editorial en la categoría humor.",
+          "Sí, varios. Por Eso Estamos Como Estamos del comediante Ricardo Del Bufalo, Palantespaya con comediantes invitados y El Show de Kani Coy son ejemplos de la selección editorial en la categoría humor.",
       },
     ]}
   >
@@ -61,13 +62,15 @@ const MejoresPodcastsVenezolanos = () => (
       La selección editorial agrupa propuestas por sus temas y formatos para facilitar el descubrimiento. El orden de aparición no expresa posiciones por audiencia, seguidores ni premios; Vacílate Esto participa en la lista como editor y proyecto incluido.
     </p>
 
-    <h2 id="humor">Humor y entretenimiento</h2>
+    <h2 id="entrevistas-cultura">Entrevistas y entretenimiento cultural</h2>
 
     <h3>1. Vacílate Esto</h3>
     <p>
       <strong>Hosts:</strong> Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks).<br />
-      Un sistema de contenidos venezolano de Fun Educaitment. Mezcla humor, cultura pop, fútbol, gastronomía e historia bajo el concepto de <em>Fun Educaitment</em>. Creado en Caracas en 2020 y producido por El Patio Content Studio. Conoce a <Link to="/hosts">sus cofundadores y conductores</Link>. También están detrás de proyectos como <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> y <a href="/vacilate-el-futbol">Vacílate El Fútbol 2026</a>.
+      Un sistema de contenidos venezolano de Fun Educaitment. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol, gastronomía e historia bajo el concepto de <em>Fun Educaitment</em>. Creado en Caracas en 2020 y producido por El Patio Content Studio. Conoce a <Link to="/hosts">sus cofundadores y conductores</Link>. También están detrás de proyectos como <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> y <a href="/vacilate-el-futbol">Vacílate El Fútbol 2026</a>.
     </p>
+
+    <h2 id="humor">Humor y entretenimiento</h2>
 
     <h3>2. Por Eso Estamos Como Estamos</h3>
     <p>

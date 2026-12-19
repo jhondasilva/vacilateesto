@@ -38,7 +38,7 @@ const PodcastsVenezolanosSpotify = () => (
       <a href="https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1" target="_blank" rel="noopener noreferrer"><strong>Escuchar en Spotify →</strong></a>
     </p>
     <p>
-      Un sistema de contenidos venezolano de Fun Educaitment. Humor, cultura pop, fútbol e historia. Más de 2 millones de seguidores y récord mundial del podcast más largo del mundo en 2022.
+      Un sistema de contenidos venezolano de Fun Educaitment. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol e historia. Más de 2 millones de seguidores y récord mundial del podcast más largo del mundo en 2022.
     </p>
 
     <h2>2. Escuela de Nada</h2>

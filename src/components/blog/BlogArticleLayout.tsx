@@ -290,7 +290,7 @@ const BlogArticleLayout = ({
                 Descubre Vacílate Esto, sistema de contenidos venezolano de Fun Educaitment
               </h3>
               <p className="text-foreground/75 mb-5">
-                Humor, cultura y entretenimiento todas las semanas con JuanSofa y JhonSnacks.
+                Entrevistas y entretenimiento cultural venezolano todas las semanas con JuanSofa y JhonSnacks.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a

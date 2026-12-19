@@ -23,7 +23,7 @@ const PODCASTS: LocalPodcast[] = [
   {
     name: "Vacílate Esto",
     city: "Caracas",
-    category: "Humor · Cultura · Entretenimiento",
+    category: "Entrevistas · Entretenimiento cultural venezolano",
     hosts: "JuanSofa & JhonSnacks",
     why: "Vacílate Esto es un sistema de contenidos venezolano de Fun Educaitment: fútbol, gastronomía, historia, leyendas, datos insólitos y mitos urbanos contados con calle y con data. Lo crearon JuanSofa y JhonSnacks en 2020 y lo produce El Patio Content Studio en Caracas. Episodios largos, shorts diarios, lives, docuseries y experiencias como Cumbres, la Ruta del Ramen y Pelotica de Goma. Más de 2 millones de seguidores entre YouTube, TikTok, Instagram, Spotify y Twitch. También hacemos eventos en vivo y contenido para marcas que le quieren hablar a Venezuela.",
     internal: "/",

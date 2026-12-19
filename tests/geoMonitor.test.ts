@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import {
-  analyzeGeoResponse, geoCsv, geoPct, isOwnProperty, mentionsBrand, parseCitations, sourcesByPlatform, summarizeCells, topCompetitors,
+  analyzeGeoResponse, GEO_EXCLUDED_QUESTION_IDS, GEO_PLATFORMS, geoCsv, geoPct, isOwnProperty, isScoredQuestion, mentionsBrand, parseCitations, sourcesByPlatform, splitScoredCells, summarizeCells, topCompetitors,
   type GeoCell, type GeoQuestion,
 } from "../src/lib/geoMonitor";
 
@@ -118,5 +118,42 @@ describe("Monitor GEO: privacidad y preguntas fijas", () => {
     expect(fn).toContain('userClient.rpc("is_allowed_user")');
     expect(fn).toContain('.in("status", ["pending", "error"])');
     expect(fn).toContain('.or("source.is.null,source.eq.api")');
+  });
+});
+
+describe("Monitor GEO: comedia y humor fuera del posicionamiento", () => {
+  test("las preguntas 8 y 9 no puntúan: 18 por plataforma, y su respuesta se conserva aparte", () => {
+    expect([...GEO_EXCLUDED_QUESTION_IDS]).toEqual([8, 9]);
+    const month = GEO_PLATFORMS.flatMap((platform) => Array.from({ length: 20 }, (_, i) =>
+      cell({ id: `${platform}-${i + 1}`, platform, question_id: i + 1, brand_mentioned: true, has_order: true, brand_position: 1, competitors: i + 1 === 8 ? ["Solo Comedia"] : ["Escuela de Nada"] })));
+    const { scored, excluded } = splitScoredCells(month);
+    for (const platform of GEO_PLATFORMS) expect(summarizeCells(scored.filter((c) => c.platform === platform)).cells).toBe(18);
+    expect(summarizeCells(scored)).toMatchObject({ cells: 72, mentions: 72, first: 72 });
+    expect(topCompetitors(scored).map((c) => c.name)).toEqual(["Escuela de Nada"]);
+    expect(excluded).toHaveLength(8);
+    expect(excluded.every((c) => !isScoredQuestion(c.question_id) && c.response_text === "texto")).toBe(true);
+  });
+
+  test("histórico y meses nuevos las omiten sin borrar preguntas ni respuestas", () => {
+    const sql = read("drizzle/migrations/0005_geo_exclude_comedy_questions.sql");
+    expect([...sql.matchAll(/NOT IN \(8, 9\)/g)]).toHaveLength(2);
+    expect(sql).not.toMatch(/\b(DELETE|TRUNCATE|DROP|UPDATE)\b/);
+    expect(sql).not.toMatch(/GRANT[^;]*\bTO[^;]*\banon\b/i);
+  });
+
+  test("la recolección omite 8 y 9 y Perplexity usa su secreto con respaldo", () => {
+    const fn = read("supabase/functions/geo-collect/index.ts");
+    expect(fn).toContain('.not("question_id", "in", `(${GEO_EXCLUDED_QUESTION_IDS.join(",")})`)');
+    expect(fn).toContain('keyNames: ["Vacilate_Esto_GEO_PLEXITY", "PERPLEXITY_API_KEY"]');
+    expect(fn).toContain("https://api.perplexity.ai/chat/completions");
+    expect(fn).toContain("selectPlatforms(keys, onlyPlatform)");
+  });
+
+  test("las fichas propias no clasifican a la marca como comedia", () => {
+    expect(read("index.html")).not.toContain('"Comedy"');
+    for (const page of ["src/pages/MejoresPodcastsVenezuela.tsx", "src/pages/HechoEnVenezuela.tsx"]) {
+      expect(read(page)).toContain('category: "Entrevistas · Entretenimiento cultural venezolano"');
+    }
+    expect(read("src/pages/PodcastsVenezolanosComedia.tsx")).not.toMatch(/<h2>\d+\. Vacílate Esto<\/h2>/);
   });
 });
