@@ -1,31 +1,52 @@
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
-import { Tags } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ExternalLink, Tags } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
 import PassageList from "@/components/PassageList";
 import { SITE } from "@/lib/seo";
 import { episodePath } from "@/lib/episodes";
-import { TRANSCRIPT_INDEX } from "@/lib/transcripts";
+import { TRANSCRIPT_INDEX, formatEpisodeDate } from "@/lib/transcripts";
+import { fetchTopicArchive } from "@/lib/archive";
 import { guestPath, guestsForEpisode } from "@/data/guests";
-import { passagesForTopic, passageYoutubeUrl, topicBySlug, topicPath, TOPICS } from "@/data/topics";
+import { passagesForTopic, passageYoutubeUrl, topicPath } from "@/data/topics";
+import { ARCHIVE_TOPICS, archiveTopicBySlug, clock, passageAnchor, youtubeAtSecond } from "@/data/archive";
 
 const link =
   "underline decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
+const h2 = "font-display font-black text-3xl sm:text-4xl tracking-[-0.035em] leading-tight";
 const EPISODES = new Map(TRANSCRIPT_INDEX.map((e) => [e.id, e]));
+
+const Watch = ({ videoId, t }: { videoId: string; t: number }) => (
+  <a href={youtubeAtSecond(videoId, t)} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 font-semibold text-sm ${link}`}>
+    <ExternalLink className="w-4 h-4" aria-hidden="true" /> Ver en YouTube desde el minuto {clock(t)}
+    <span className="sr-only"> (pestaña nueva)</span>
+  </a>
+);
 
 const TemaPage = () => {
   const { slug = "" } = useParams();
-  const topic = topicBySlug(slug);
+  const topic = archiveTopicBySlug(slug);
   const passages = topic ? passagesForTopic(topic.slug).filter((p) => EPISODES.has(p.videoId)) : [];
-  if (!topic || passages.length === 0) return <NotFound />;
+  const archive = useQuery({
+    queryKey: ["archivo-tema", slug],
+    enabled: Boolean(topic?.generated),
+    staleTime: Infinity,
+    queryFn: () => fetchTopicArchive(slug),
+  });
+  if (!topic || (!topic.generated && passages.length === 0)) return <NotFound />;
 
   const url = `${SITE}${topicPath(topic.slug)}`;
   const title = `${topic.name} en Vacílate Esto | Temas`;
-  const episodeIds = [...new Set(passages.map((p) => p.videoId))];
-  const guests = [...new Map(episodeIds.flatMap((id) => guestsForEpisode(id)).map((g) => [g.slug, g])).values()];
-  const others = TOPICS.filter((t) => t.slug !== topic.slug);
+  const data = archive.data ?? null;
+  const episodes = (data?.episodes ?? []).filter((e) => EPISODES.has(e.id));
+  const guests = [...new Map(topic.episodeIds.flatMap((id) => guestsForEpisode(id)).map((g) => [g.slug, g])).values()];
+  const related = data?.related.length ? data.related : ARCHIVE_TOPICS.filter((t) => t.curated && t.slug !== topic.slug);
+  const badge = topic.generated
+    ? `${topic.episodeCount} episodios${topic.shortCount ? ` · ${topic.shortCount} shorts` : ""}`
+    : `${passages.length} preguntas`;
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -35,14 +56,17 @@ const TemaPage = () => {
         about: { "@type": "Thing", name: topic.name },
         publisher: { "@type": "Organization", name: "Vacílate Esto", url: `${SITE}/` },
         mainEntity: {
-          "@type": "ItemList", numberOfItems: passages.length,
-          itemListElement: passages.map((p, i) => ({
-            "@type": "ListItem", position: i + 1,
-            item: {
+          "@type": "ItemList", numberOfItems: passages.length + episodes.length,
+          itemListElement: [
+            ...passages.map((p) => ({
               "@type": "Clip", name: p.question, description: p.answer, startOffset: p.start, url: passageYoutubeUrl(p),
               isPartOf: { "@type": "VideoObject", "@id": `${SITE}${episodePath(p.videoId)}#video`, name: EPISODES.get(p.videoId)!.title, url: `${SITE}${episodePath(p.videoId)}` },
-            },
-          })),
+            })),
+            ...episodes.map((e) => ({
+              "@type": "Clip", name: e.h, description: e.x, startOffset: e.t, url: `${SITE}${episodePath(e.id)}#${passageAnchor(e.t)}`,
+              isPartOf: { "@type": "VideoObject", "@id": `${SITE}${episodePath(e.id)}#video`, name: e.title, url: `${SITE}${episodePath(e.id)}` },
+            })),
+          ].map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),
         },
       },
       {
@@ -78,33 +102,94 @@ const TemaPage = () => {
               <Link to="/temas" className="hover:text-primary">Temas</Link>
             </nav>
             <p className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-primary text-primary-foreground border-2 border-background rounded-full font-display font-black text-xs uppercase tracking-widest">
-              <Tags className="w-4 h-4" aria-hidden="true" /> Tema · {passages.length} preguntas
+              <Tags className="w-4 h-4" aria-hidden="true" /> Tema · {badge}
             </p>
             <h1 className="font-display font-black text-4xl sm:text-6xl tracking-[-0.045em] leading-[0.98] break-words">{topic.name}</h1>
             <p className="font-body text-background/80 text-base sm:text-xl leading-relaxed mt-6 max-w-3xl">{topic.intro}</p>
           </div>
         </section>
 
-        <section aria-labelledby="preguntas-tema" className="py-14 sm:py-16 border-b-4 border-foreground">
-          <div className="container mx-auto px-4 max-w-5xl">
-            <h2 id="preguntas-tema" className="font-display font-black text-3xl sm:text-4xl tracking-[-0.035em] leading-tight mb-6">
-              Preguntas y dónde se conversan
-            </h2>
-            <PassageList passages={passages} />
-          </div>
-        </section>
+        {passages.length > 0 && (
+          <section aria-labelledby="preguntas-tema" className="py-14 sm:py-16 border-b-4 border-foreground">
+            <div className="container mx-auto px-4 max-w-5xl">
+              <h2 id="preguntas-tema" className={`${h2} mb-6`}>Preguntas y dónde se conversan</h2>
+              <PassageList passages={passages} />
+            </div>
+          </section>
+        )}
+
+        {topic.generated && (
+          <section aria-labelledby="extractos-tema" className="py-14 sm:py-16 border-b-4 border-foreground">
+            <div className="container mx-auto px-4 max-w-5xl">
+              <h2 id="extractos-tema" className={h2}>Dónde aparece en los episodios</h2>
+              <p className="font-body text-base text-foreground/85 leading-relaxed mt-4 mb-6 max-w-3xl">
+                Un extracto literal por episodio, tomado de la transcripción automática, con el enlace al momento del video. El orden
+                es por cercanía al tema, no un ranking de calidad.
+              </p>
+              {archive.isLoading && <p role="status" className="font-body text-muted-foreground">Cargando extractos…</p>}
+              {archive.isError && <p role="alert" className="font-body text-foreground">No pudimos cargar los extractos. Recarga la página para intentarlo de nuevo.</p>}
+              <div className="grid gap-5" data-testid="extractos-tema">
+                {episodes.map((e) => (
+                  <article key={e.id} className="rounded-2xl border-2 border-foreground bg-card p-5 sm:p-6">
+                    <h3 className="font-display font-black text-xl sm:text-2xl leading-snug tracking-[-0.02em] break-words">
+                      <Link to={`${episodePath(e.id)}#${passageAnchor(e.t)}`} className={link}>{e.title}</Link>
+                    </h3>
+                    <p className="font-body text-sm text-muted-foreground mt-2">
+                      <time dateTime={e.date}>{formatEpisodeDate(e.date)}</time> · {e.h}
+                    </p>
+                    <p className="font-body text-base text-foreground/90 leading-relaxed mt-3">{e.x}</p>
+                    <p className="mt-4"><Watch videoId={e.id} t={e.t} /></p>
+                  </article>
+                ))}
+              </div>
+              {data && data.moreEpisodes.length > 0 && (
+                <>
+                  <h3 className="font-display font-black text-xl tracking-[-0.02em] mt-10">Más episodios donde aparece el tema</h3>
+                  <ul className="font-body text-base mt-4 grid gap-2 sm:grid-cols-2" data-testid="mas-episodios-tema">
+                    {data.moreEpisodes.filter((e) => EPISODES.has(e.id)).map((e) => (
+                      <li key={e.id}><Link to={`${episodePath(e.id)}#${passageAnchor(e.t)}`} className={link}>{e.title}</Link></li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </section>
+        )}
+
+        {data && data.shorts.length > 0 && (
+          <section aria-labelledby="shorts-tema" className="py-14 sm:py-16 border-b-4 border-foreground">
+            <div className="container mx-auto px-4 max-w-5xl">
+              <h2 id="shorts-tema" className={`${h2} mb-6`}>Shorts relacionados</h2>
+              <ul className="grid gap-5 sm:grid-cols-2" data-testid="shorts-tema">
+                {data.shorts.map((s) => (
+                  <li key={s.id} className="rounded-2xl border-2 border-foreground bg-card p-5">
+                    <h3 className="font-display font-black text-lg leading-snug break-words">{s.title}</h3>
+                    <p className="font-body text-sm text-muted-foreground mt-2"><time dateTime={s.date}>{formatEpisodeDate(s.date)}</time></p>
+                    <p className="font-body text-base text-foreground/90 leading-relaxed mt-3">{s.x}</p>
+                    <p className="mt-4"><Watch videoId={s.id} t={s.t} /></p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section aria-labelledby="relacionados-tema" className="py-12 sm:py-14 border-b-4 border-foreground">
           <div className="container mx-auto px-4 max-w-5xl">
-            <h2 id="relacionados-tema" className="font-display font-black text-2xl tracking-[-0.03em]">Episodios e invitados relacionados</h2>
-            <ul className="font-body text-base mt-4 space-y-2" data-testid="episodios-tema">
-              {episodeIds.map((id) => (
-                <li key={id}><Link to={episodePath(id)} className={link}>{EPISODES.get(id)!.title}</Link></li>
-              ))}
-            </ul>
+            <h2 id="relacionados-tema" className="font-display font-black text-2xl tracking-[-0.03em]">Temas e invitados relacionados</h2>
+            {!topic.generated && (
+              <ul className="font-body text-base mt-4 space-y-2" data-testid="episodios-tema">
+                {topic.episodeIds.filter((id) => EPISODES.has(id)).map((id) => (
+                  <li key={id}><Link to={episodePath(id)} className={link}>{EPISODES.get(id)!.title}</Link></li>
+                ))}
+              </ul>
+            )}
+            <p className="flex flex-wrap gap-x-6 gap-y-2 font-body text-base mt-5" data-testid="temas-relacionados">
+              {related.map((t) => <Link key={t.slug} to={topicPath(t.slug)} className={`font-semibold ${link}`}>{t.name}</Link>)}
+            </p>
             {guests.length > 0 && (
               <p className="font-body text-base text-foreground/85 mt-5" data-testid="invitados-tema">
-                Invitados en estos episodios:{" "}
+                Invitados en episodios con este tema:{" "}
                 {guests.map((g, i) => (
                   <span key={g.slug}>
                     {i > 0 && (i === guests.length - 1 ? " y " : ", ")}
@@ -121,12 +206,12 @@ const TemaPage = () => {
           <div className="container mx-auto px-4 max-w-5xl">
             <h2 id="nota-tema" className="font-display font-black text-2xl tracking-[-0.03em]">Cómo se armó esta página</h2>
             <p className="font-body text-base text-foreground/85 leading-relaxed mt-3 max-w-3xl">
-              Cada respuesta resume con palabras propias un tramo concreto de un episodio. No es una cita textual ni indica quién
-              habla: las transcripciones son automáticas, pueden contener errores y no identifican a las personas. Para el contexto
-              completo, abre el episodio en el minuto indicado.
+              {passages.length > 0 && "Las preguntas con respuesta resumen con palabras propias un tramo revisado de un episodio. "}
+              Los extractos son texto literal de las transcripciones automáticas, elegido por un programa que busca dónde se nombra
+              el tema junto a términos relacionados. Pueden contener errores, no indican quién habla y sus tiempos son aproximados.
+              Para el contexto completo, abre el episodio en el minuto indicado.
             </p>
             <p className="flex flex-wrap gap-x-6 gap-y-2 font-body text-base mt-5">
-              {others.map((t) => <Link key={t.slug} to={topicPath(t.slug)} className={`font-semibold ${link}`}>{t.name}</Link>)}
               <Link to="/temas" className={`font-semibold ${link}`}>Todos los temas</Link>
               <Link to={`/buscador?q=${encodeURIComponent(topic.name)}`} className={`font-semibold ${link}`}>Buscar más momentos</Link>
             </p>

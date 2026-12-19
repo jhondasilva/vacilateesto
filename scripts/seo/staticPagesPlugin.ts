@@ -5,7 +5,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
 import { GUESTS, guestsForEpisode } from "../../src/data/guests";
-import { PASSAGES, TOPICS, passageDate, passagesForTopic, passageTime, passageYoutubeUrl, topicsForEpisode, type Passage } from "../../src/data/topics";
+import { PASSAGES, passageDate, passagesForTopic, passageTime, passageYoutubeUrl, type Passage } from "../../src/data/topics";
+import {
+  ARCHIVE_TOPICS, archiveTopicBySlug, archiveTopicsForEpisode, archiveTopicsForEpisodes, passageAnchor, questionAnchor, youtubeAtSecond,
+  type EpisodeArchive, type TopicArchive,
+} from "../../src/data/archive";
 import { escapeHtml, renderStaticPage, type StaticPage } from "./staticHtml";
 
 const SITE = "https://www.vacilateesto.com";
@@ -26,6 +30,11 @@ const a = (href: string, text: string) => `<a href="${escapeHtml(href)}">${escap
 const NOTICE =
   "Transcripción automática: la generó un programa a partir del audio, puede contener errores, no identifica quién habla y sus tiempos son aproximados.";
 
+const EXCERPT_NOTE =
+  "Extractos literales de la transcripción automática: pueden tener errores, no indican quién habla y sus tiempos son aproximados.";
+const readJson = <T,>(file: string): T | null => (existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as T) : null);
+const joinNames = (names: string[]) => (names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} y ${names[names.length - 1]}`);
+
 export const buildStaticPages = (root: string): StaticPage[] => {
   const index = JSON.parse(readFileSync(path.join(root, "src/data/episodeTranscripts.json"), "utf8")) as IndexEntry[];
   const pages: StaticPage[] = [];
@@ -36,23 +45,32 @@ export const buildStaticPages = (root: string): StaticPage[] => {
       return `<h3>${escapeHtml(p.question)}</h3><p>${escapeHtml(p.answer)}</p><p>Evidencia: ${a(`/episodios/${p.videoId}`, e.title)}, publicado el ${escapeHtml(passageDate(e.date))}. ${a(passageYoutubeUrl(p), `Ver en YouTube desde el minuto ${passageTime(p.start)}`)}</p>`;
     }).join("");
 
+  const TOPICS = ARCHIVE_TOPICS;
   pages.push({
     path: "/temas",
-    title: "Temas de Vacílate Esto | Respuestas con episodio y minuto",
-    description: `${TOPICS.length} temas del archivo de Vacílate Esto con respuestas breves y enlace al episodio y al minuto exacto en YouTube donde se conversa cada uno.`,
+    title: "Temas de Vacílate Esto | Extractos con episodio y minuto",
+    description: `${TOPICS.length} temas del archivo de Vacílate Esto con extractos de episodios y shorts, y enlace al minuto exacto en YouTube donde se conversa cada uno.`,
     canonical: `${SITE}/temas`,
     jsonLd: {
       "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${SITE}/temas#pagina`, url: `${SITE}/temas`, name: "Temas de Vacílate Esto", inLanguage: "es-VE",
       mainEntity: { "@type": "ItemList", itemListElement: TOPICS.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `${SITE}/temas/${t.slug}` })) },
     },
-    bodyHtml: shell(`<h1>Temas del archivo</h1><ul>${TOPICS.map((t) => `<li>${a(`/temas/${t.slug}`, t.name)}: ${escapeHtml(t.description)}</li>`).join("")}</ul>`),
+    bodyHtml: shell(`<h1>Temas del archivo</h1><p>Solo se publican temas que aparecen en varios episodios; el orden es alfabético.</p><ul>${TOPICS.map((t) => `<li>${a(`/temas/${t.slug}`, t.name)}: ${escapeHtml(t.description)}</li>`).join("")}</ul>`),
   });
   for (const t of TOPICS) {
     const list = passagesForTopic(t.slug).filter((p) => episodes.has(p.videoId));
-    if (!list.length) continue; // nunca una página de tema sin evidencia
+    const data = t.generated ? readJson<TopicArchive>(path.join(root, "public/archivo/temas", `${t.slug}.json`)) : null;
+    const extracts = (data?.episodes ?? []).filter((e) => episodes.has(e.id));
+    if (!list.length && !extracts.length) continue; // nunca una página de tema sin evidencia
     const url = `${SITE}/temas/${t.slug}`;
-    const ids = [...new Set(list.map((p) => p.videoId))];
-    const guests = [...new Map(ids.flatMap((id) => guestsForEpisode(id)).map((g) => [g.slug, g])).values()];
+    const guests = [...new Map(t.episodeIds.flatMap((id) => guestsForEpisode(id)).map((g) => [g.slug, g])).values()];
+    const related = data?.related.length ? data.related : TOPICS.filter((o) => o.curated && o.slug !== t.slug);
+    const clips = [
+      ...list.map((p) => ({ "@type": "Clip", name: p.question, description: p.answer, startOffset: p.start, url: passageYoutubeUrl(p),
+        isPartOf: { "@type": "VideoObject", "@id": `${SITE}/episodios/${p.videoId}#video`, name: episodes.get(p.videoId)!.title, url: `${SITE}/episodios/${p.videoId}` } })),
+      ...extracts.map((e) => ({ "@type": "Clip", name: e.h, description: e.x, startOffset: e.t, url: `${SITE}/episodios/${e.id}#${passageAnchor(e.t)}`,
+        isPartOf: { "@type": "VideoObject", "@id": `${SITE}/episodios/${e.id}#video`, name: e.title, url: `${SITE}/episodios/${e.id}` } })),
+    ];
     pages.push({
       path: `/temas/${t.slug}`,
       title: `${t.name} en Vacílate Esto | Temas`,
@@ -62,19 +80,25 @@ export const buildStaticPages = (root: string): StaticPage[] => {
       jsonLd: {
         "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${url}#pagina`, url, name: `${t.name} en Vacílate Esto`, description: t.description,
         inLanguage: "es-VE", about: { "@type": "Thing", name: t.name },
-        mainEntity: {
-          "@type": "ItemList",
-          itemListElement: list.map((p, i) => ({
-            "@type": "ListItem", position: i + 1,
-            item: { "@type": "Clip", name: p.question, description: p.answer, startOffset: p.start, url: passageYoutubeUrl(p),
-              isPartOf: { "@type": "VideoObject", "@id": `${SITE}/episodios/${p.videoId}#video`, name: episodes.get(p.videoId)!.title, url: `${SITE}/episodios/${p.videoId}` } },
-          })),
-        },
+        mainEntity: { "@type": "ItemList", itemListElement: clips.map((item, i) => ({ "@type": "ListItem", position: i + 1, item })) },
       },
       bodyHtml: shell(
-        `<article><h1>${escapeHtml(t.name)}</h1><p>${escapeHtml(t.intro)}</p><h2>Preguntas y dónde se conversan</h2>${passageHtml(list)}${
-          guests.length ? `<p>Invitados en estos episodios: ${guests.map((g) => a(`/invitados/${g.slug}`, g.name)).join(", ")}</p>` : ""
-        }<p>Cada respuesta resume con palabras propias un tramo del episodio; no es una cita textual ni indica quién habla.</p><p>Otros temas: ${TOPICS.filter((o) => o.slug !== t.slug).map((o) => a(`/temas/${o.slug}`, o.name)).join(", ")}</p></article>`,
+        `<article><h1>${escapeHtml(t.name)}</h1><p>${escapeHtml(t.intro)}</p>${list.length ? `<h2>Preguntas y dónde se conversan</h2>${passageHtml(list)}` : ""}${
+          extracts.length
+            ? `<h2>Dónde aparece en los episodios</h2><p>${escapeHtml(EXCERPT_NOTE)}</p>${extracts.map((e) =>
+                `<h3>${a(`/episodios/${e.id}#${passageAnchor(e.t)}`, e.title)}</h3><p>${escapeHtml(passageDate(e.date))} · ${escapeHtml(e.h)}</p><p>${escapeHtml(e.x)}</p><p>${a(youtubeAtSecond(e.id, e.t), `Ver en YouTube desde el minuto ${ts(e.t)}`)}</p>`).join("")}`
+            : ""
+        }${
+          data?.moreEpisodes.length
+            ? `<h3>Más episodios donde aparece el tema</h3><ul>${data.moreEpisodes.filter((e) => episodes.has(e.id)).map((e) => `<li>${a(`/episodios/${e.id}#${passageAnchor(e.t)}`, e.title)}</li>`).join("")}</ul>`
+            : ""
+        }${
+          data?.shorts.length
+            ? `<h2>Shorts relacionados</h2><ul>${data.shorts.map((sh) => `<li><h3>${escapeHtml(sh.title)}</h3><p>${escapeHtml(passageDate(sh.date))}</p><p>${escapeHtml(sh.x)}</p><p>${a(youtubeAtSecond(sh.id, sh.t), `Ver en YouTube desde el minuto ${ts(sh.t)}`)}</p></li>`).join("")}</ul>`
+            : ""
+        }<h2>Temas e invitados relacionados</h2><p>${related.map((o) => a(`/temas/${o.slug}`, o.name)).join(", ")}</p>${
+          guests.length ? `<p>Invitados en episodios con este tema: ${guests.map((g) => a(`/invitados/${g.slug}`, g.name)).join(", ")}</p>` : ""
+        }${list.length ? "<p>Las preguntas con respuesta resumen con palabras propias un tramo revisado; no son citas textuales.</p>" : ""}<p>${a("/temas", "Todos los temas")}</p></article>`,
       ),
     });
   }
@@ -124,6 +148,9 @@ export const buildStaticPages = (root: string): StaticPage[] => {
           .join("")}</ul>${(() => {
           const list = PASSAGES.filter((p) => g.episodes.some((e) => e.videoId === p.videoId) && episodes.has(p.videoId));
           return list.length ? `<h2>Momentos de la conversación</h2>${passageHtml(list)}` : "";
+        })()}${(() => {
+          const topics = archiveTopicsForEpisodes(g.episodes.map((e) => e.videoId));
+          return topics.length ? `<p>Temas con extractos en sus episodios: ${topics.map((t) => a(`/temas/${t.slug}`, t.name)).join(", ")}</p>` : "";
         })()}<p>Ficha basada en los títulos públicos de los episodios y en tramos revisados de su transcripción, resumidos sin citas textuales.</p>`,
       ),
     });
@@ -136,10 +163,14 @@ export const buildStaticPages = (root: string): StaticPage[] => {
     const url = `${SITE}/episodios/${e.id}`;
     const text = segments.map(([, t]) => t).join(" ");
     const guests = guestsForEpisode(e.id);
+    const topics = archiveTopicsForEpisode(e.id);
+    const archive = readJson<EpisodeArchive>(path.join(root, "public/archivo/episodios", `${e.id}.json`));
+    const passages = archive?.passages ?? [];
+    const about = topics.length ? ` Con pasajes sobre ${joinNames(topics.slice(0, 3).map((t) => t.name.toLowerCase()))}.` : "";
     pages.push({
       path: `/episodios/${e.id}`,
       title: `${e.title} | Vacílate Esto`,
-      description: `Transcripción automática completa con marcas de tiempo del episodio «${e.title}» de Vacílate Esto.`.slice(0, 200),
+      description: `«${e.title.length > 90 ? `${e.title.slice(0, 89).trimEnd()}…` : e.title}»: transcripción automática con marcas de tiempo.${about}`,
       canonical: url,
       ogType: "video.other",
       jsonLd: {
@@ -155,14 +186,28 @@ export const buildStaticPages = (root: string): StaticPage[] => {
         url,
         inLanguage: "es-VE",
         ...(text.length <= MAX_SCHEMA_TRANSCRIPT_CHARS ? { transcript: text } : {}),
+        ...(passages.length ? { hasPart: passages.map((p) => ({ "@type": "Clip", name: p.h, startOffset: p.t, url: `${url}#${passageAnchor(p.t)}`, sameAs: youtubeAtSecond(e.id, p.t) })) } : {}),
       },
       bodyHtml: shell(
         `<article><h1>${escapeHtml(e.title)}</h1><p>${a(`https://www.youtube.com/watch?v=${e.id}`, "Ver en YouTube")}</p>${
           guests.length ? `<p>Invitados: ${guests.map((g) => a(`/invitados/${g.slug}`, g.name)).join(", ")}</p>` : ""
-        }${(() => {
-          const topics = topicsForEpisode(e.id);
-          return topics.length ? `<p>Temas relacionados: ${topics.map((t) => a(`/temas/${t.slug}`, t.name)).join(", ")}</p>` : "";
-        })()}<h2>Transcripción del episodio</h2><p>${escapeHtml(NOTICE)}</p><ol>${segments
+        }${topics.length ? `<p>Temas relacionados: ${topics.map((t) => a(`/temas/${t.slug}`, t.name)).join(", ")}</p>` : ""}${
+          passages.length
+            ? `<h2>Pasajes del episodio</h2><p>${escapeHtml(EXCERPT_NOTE)}</p><ol>${passages.map((p) => `<li>${a(`#${passageAnchor(p.t)}`, p.h)} · ${ts(p.t)}</li>`).join("")}</ol>${passages.map((p) => {
+                const topic = p.topic ? archiveTopicBySlug(p.topic) : undefined;
+                return `<h3 id="${passageAnchor(p.t)}">${escapeHtml(p.h)}</h3><p>${escapeHtml(p.x)}</p><p>${a(youtubeAtSecond(e.id, p.t), `Ver en YouTube desde el minuto ${ts(p.t)}`)}${topic ? ` · ${a(`/temas/${topic.slug}`, `Más sobre ${topic.name}`)}` : ""}</p>`;
+              }).join("")}`
+            : ""
+        }${
+          archive?.questions.length
+            ? `<h2>Preguntas que aparecen en la conversación</h2><p>Preguntas tal como quedaron en la transcripción automática y lo que se dice justo después.</p>${archive.questions.map((q) =>
+                `<h3 id="${questionAnchor(q.t)}">${escapeHtml(q.q)}</h3><p>${escapeHtml(q.a)}</p><p>${a(youtubeAtSecond(e.id, q.t), `Ver en YouTube desde el minuto ${ts(q.t)}`)}</p>`).join("")}`
+            : ""
+        }${
+          archive?.related.length
+            ? `<h2>Episodios relacionados</h2><ul>${archive.related.filter((r) => episodes.has(r.id)).map((r) => `<li>${a(`/episodios/${r.id}`, r.title)}</li>`).join("")}</ul>`
+            : ""
+        }<h2>Transcripción del episodio</h2><p>${escapeHtml(NOTICE)}</p><ol>${segments
           .map(([s, t]) => `<li>${a(`https://www.youtube.com/watch?v=${e.id}&t=${Math.floor(s)}s`, ts(s))} ${escapeHtml(t)}</li>`)
           .join("")}</ol></article>`,
       ),

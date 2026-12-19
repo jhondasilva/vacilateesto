@@ -1,0 +1,39 @@
+{
+  "episodes": {
+    "total": 321,
+    "withPassages": 319,
+    "withTopics": 307,
+    "withQuestions": 94,
+    "withRelated": 313,
+    "passages": 1775,
+    "questions": 146
+  },
+  "shorts": {
+    "total": 1077,
+    "withExcerpt": 1077,
+    "withTopic": 564,
+    "shownInTopics": 405
+  },
+  "topics": {
+    "lexicon": 38,
+    "published": 34,
+    "withheld": [
+      {
+        "slug": "migracion-venezolana",
+        "episodes": 1
+      },
+      {
+        "slug": "salud-mental-y-bienestar",
+        "episodes": 5
+      },
+      {
+        "slug": "trabajo-y-liderazgo",
+        "episodes": 4
+      },
+      {
+        "slug": "navidad-venezolana",
+        "episodes": 3
+      }
+    ]
+  }
+}

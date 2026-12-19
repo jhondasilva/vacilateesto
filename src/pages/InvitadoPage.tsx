@@ -9,7 +9,8 @@ import { episodePath } from "@/lib/episodes";
 import { hasTranscript } from "@/lib/transcripts";
 import { GUESTS, guestBySlug, guestPath } from "@/data/guests";
 import PassageList from "@/components/PassageList";
-import { PASSAGES, TOPICS, topicPath } from "@/data/topics";
+import { PASSAGES, topicPath } from "@/data/topics";
+import { archiveTopicsForEpisodes } from "@/data/archive";
 
 const link =
   "underline decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
@@ -29,7 +30,8 @@ const InvitadoPage = () => {
   );
 
   const passages = PASSAGES.filter((p) => guest.episodes.some((e) => e.videoId === p.videoId) && hasTranscript(p.videoId));
-  const topics = TOPICS.filter((t) => passages.some((p) => p.topics.includes(t.slug)));
+  // Temas con evidencia en sus episodios: pasajes revisados o extractos detectados en la transcripción.
+  const topics = archiveTopicsForEpisodes(guest.episodes.map((e) => e.videoId));
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -138,16 +140,16 @@ const InvitadoPage = () => {
           </div>
         </section>
 
-        {passages.length > 0 && (
+        {(passages.length > 0 || topics.length > 0) && (
           <section aria-labelledby="pasajes-invitado" className="py-14 sm:py-16 border-b-4 border-foreground">
             <div className="container mx-auto px-4 max-w-5xl">
               <h2 id="pasajes-invitado" className="font-display font-black text-3xl sm:text-4xl tracking-[-0.035em] leading-tight mb-6">
-                Momentos de la conversación
+                {passages.length > 0 ? "Momentos de la conversación" : "Temas en sus episodios"}
               </h2>
-              <PassageList passages={passages} />
+              {passages.length > 0 && <PassageList passages={passages} />}
               {topics.length > 0 && (
                 <p className="font-body text-base text-foreground/85 mt-6" data-testid="temas-invitado">
-                  Temas relacionados:{" "}
+                  {passages.length > 0 ? "Temas relacionados" : "En sus episodios hay extractos sobre"}:{" "}
                   {topics.map((t, i) => (
                     <span key={t.slug}>
                       {i > 0 && (i === topics.length - 1 ? " y " : ", ")}

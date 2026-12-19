@@ -4,11 +4,12 @@ import { ArrowRight, Tags } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/seo";
-import { passagesForTopic, TOPICS, topicPath } from "@/data/topics";
+import { passagesForTopic, topicPath } from "@/data/topics";
+import { ARCHIVE_TOPICS as TOPICS } from "@/data/archive";
 
 const URL_PAGE = `${SITE}/temas`;
-const TITLE = "Temas de Vacílate Esto | Respuestas con episodio y minuto";
-const DESCRIPTION = `${TOPICS.length} temas del archivo de Vacílate Esto con respuestas breves y enlace al episodio y al minuto exacto en YouTube donde se conversa cada uno.`;
+const TITLE = "Temas de Vacílate Esto | Extractos con episodio y minuto";
+const DESCRIPTION = `${TOPICS.length} temas del archivo de Vacílate Esto con extractos de episodios y shorts, y enlace al minuto exacto en YouTube donde se conversa cada uno.`;
 const link =
   "underline decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
 
@@ -57,8 +58,8 @@ const Temas = () => {
             </p>
             <h1 className="font-display font-black text-4xl sm:text-6xl tracking-[-0.045em] leading-[0.98]">Temas del archivo</h1>
             <p className="font-body text-background/80 text-base sm:text-xl leading-relaxed mt-6 max-w-3xl">
-              Cada tema reúne preguntas frecuentes con una respuesta breve y el enlace al episodio y al minuto donde se conversa.
-              Solo se publican temas con pasajes revisados en las transcripciones.
+              Cada tema reúne extractos de las transcripciones con el enlace al episodio y al minuto donde se conversa, además
+              de shorts relacionados. Solo se publican temas que aparecen en varios episodios; el orden es alfabético.
             </p>
           </div>
         </section>
@@ -75,7 +76,13 @@ const Temas = () => {
                       <Link to={topicPath(t.slug)} className={link}>{t.name}</Link>
                     </h3>
                     <p className="font-body text-base text-foreground/85 leading-relaxed mt-3">{t.description}</p>
-                    <p className="font-body text-sm text-muted-foreground mt-3">{count} preguntas con episodio y minuto</p>
+                    <p className="font-body text-sm text-muted-foreground mt-3">
+                      {[
+                        t.episodeCount ? `${t.episodeCount} episodios` : "",
+                        t.shortCount ? `${t.shortCount} shorts` : "",
+                        count ? `${count} preguntas revisadas` : "",
+                      ].filter(Boolean).join(" · ")}
+                    </p>
                     <Link to={topicPath(t.slug)} className={`inline-flex items-center gap-1.5 font-semibold mt-4 ${link}`}>
                       Ver el tema <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       <span className="sr-only">: {t.name}</span>

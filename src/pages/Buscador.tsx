@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { findSearchShortcuts } from "@/lib/searchShortcuts";
-import { TOPICS, topicPath } from "@/data/topics";
+import { topicPath } from "@/data/topics";
+import { ARCHIVE_TOPICS } from "@/data/archive";
 import { episodePath, isValidVideoId } from "@/lib/episodes";
 import {
   Search,
@@ -376,7 +377,7 @@ const Buscador = () => {
                   ) : !submittedQuery && (
                     <p className="font-body text-sm">
                       <span className="text-muted-foreground mr-2">Temas:</span>
-                      {TOPICS.map((t) => (
+                      {ARCHIVE_TOPICS.map((t) => (
                         <Link key={t.slug} to={topicPath(t.slug)} className="inline-block mx-1.5 my-1 font-semibold underline underline-offset-4 hover:text-primary">{t.name}</Link>
                       ))}
                     </p>

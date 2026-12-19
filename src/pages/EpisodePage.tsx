@@ -11,7 +11,10 @@ import { episodeJsonLd, isValidVideoId, type PublicEpisode } from "@/lib/episode
 import EpisodeTranscript from "@/components/EpisodeTranscript";
 import { formatDuration, hasTranscript, parseTranscript, transcriptUrl, type TranscriptSegment } from "@/lib/transcripts";
 import { guestPath, guestsForEpisode } from "@/data/guests";
-import { topicPath, topicsForEpisode } from "@/data/topics";
+import { topicPath } from "@/data/topics";
+import { archiveTopicsForEpisode, passageAnchor, youtubeAtSecond } from "@/data/archive";
+import { fetchEpisodeArchive } from "@/lib/archive";
+import EpisodeArchive from "@/components/EpisodeArchive";
 import { fetchLiveTranscript } from "@/lib/liveTranscripts";
 
 const NO_SEGMENTS: TranscriptSegment[] = [];
@@ -64,7 +67,9 @@ const EpisodePage = () => {
   const withTranscript = inStatic || (live && (transcript.isLoading || segments.length > 0));
   const transcriptText = useMemo(() => segments.map(([, t]) => t).join(" "), [segments]);
   const guests = guestsForEpisode(videoId);
-  const topics = topicsForEpisode(videoId);
+  const topics = archiveTopicsForEpisode(videoId);
+  // Índice de pasajes generado junto con la transcripción estática.
+  const archive = useQuery({ queryKey: ["archivo-episodio", videoId], enabled: inStatic, staleTime: Infinity, queryFn: () => fetchEpisodeArchive(videoId) });
 
   if (state === "missing") return <NotFound />;
 
@@ -92,7 +97,12 @@ const EpisodePage = () => {
           <meta name="twitter:description" content={(shown.description || shown.title).slice(0, 200)} />
           {shown.thumbnail_url && <meta property="og:image" content={shown.thumbnail_url} />}
           {shown.thumbnail_url && <meta name="twitter:image" content={shown.thumbnail_url} />}
-          <script type="application/ld+json">{JSON.stringify(episodeJsonLd(shown, transcriptText || undefined))}</script>
+          <script type="application/ld+json">{JSON.stringify({
+            ...episodeJsonLd(shown, transcriptText || undefined),
+            ...(archive.data?.passages.length ? {
+              hasPart: archive.data.passages.map((p) => ({ "@type": "Clip", name: p.h, startOffset: p.t, url: `${url}#${passageAnchor(p.t)}`, sameAs: youtubeAtSecond(videoId, p.t) })),
+            } : {}),
+          })}</script>
         </Helmet>
       )}
       <Header />
@@ -161,6 +171,7 @@ const EpisodePage = () => {
               <Link to="/buscador" className="font-semibold text-primary hover:underline">Buscar en otros episodios</Link>
               <Link to="/invitados" className="font-semibold text-primary hover:underline">Directorio de invitados</Link>
             </div>
+            {archive.data && <EpisodeArchive videoId={shown.video_id} data={archive.data} />}
             <EpisodeTranscript
               videoId={shown.video_id}
               segments={segments}

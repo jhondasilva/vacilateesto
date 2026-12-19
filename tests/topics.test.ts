@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { GUESTS, guestsForEpisode } from "../src/data/guests";
 import { PASSAGES, TOPICS, passageDate, passagesForTopic, passageTime, passageYoutubeUrl, topicsForEpisode } from "../src/data/topics";
+import { ARCHIVE_TOPICS } from "../src/data/archive";
 import { isPublicRoute } from "../src/lib/routes";
 import { findSearchShortcuts } from "../src/lib/searchShortcuts";
 import { buildStaticPages } from "../scripts/seo/staticPagesPlugin";
@@ -96,7 +97,7 @@ describe("HTML estático y sitemap de temas", () => {
     expect(html).toContain("El fenómeno de la desinfluencia");
     expect(html).toContain("16 de marzo de 2023");
     expect(html).toContain('href="/invitados/ronald-aristimuno"');
-    expect(pages.filter((p) => p.path.startsWith("/temas")).map((p) => p.path)).toEqual(["/temas", ...TOPICS.map((t) => `/temas/${t.slug}`)]);
+    expect(pages.filter((p) => p.path.startsWith("/temas")).map((p) => p.path)).toEqual(["/temas", ...ARCHIVE_TOPICS.map((t) => `/temas/${t.slug}`)]);
   });
   test("la ficha de Valentina Quintero responde las dos preguntas con minuto", () => {
     const html = renderStaticPage(template, pages.find((p) => p.path === "/invitados/valentina-quintero")!);
@@ -107,7 +108,7 @@ describe("HTML estático y sitemap de temas", () => {
   test("episodios con evidencia enlazan a su tema y el sitemap lista cada tema una vez", () => {
     expect(renderStaticPage(template, pages.find((p) => p.path === "/episodios/-srpCJKbbyE")!)).toContain('href="/temas/marketing-de-influencia"');
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
-    for (const path of ["/temas", ...TOPICS.map((t) => `/temas/${t.slug}`)]) {
+    for (const path of ["/temas", ...ARCHIVE_TOPICS.map((t) => `/temas/${t.slug}`)]) {
       expect(sitemap.split(`<loc>https://www.vacilateesto.com${path}</loc>`)).toHaveLength(2);
     }
   });

@@ -1,6 +1,7 @@
 /** Accesos directos del buscador: lleva sinónimos y errores comunes al tema o invitado canónico. */
 import { GUESTS, guestPath } from "@/data/guests";
-import { TOPICS, topicPath } from "@/data/topics";
+import { topicPath } from "@/data/topics";
+import { ARCHIVE_TOPICS } from "@/data/archive";
 
 export type SearchShortcut = { kind: "tema" | "invitado"; label: string; path: string };
 
@@ -24,23 +25,24 @@ export function editDistance(a: string, b: string, max = 2): number {
   return prev[b.length];
 }
 
-const near = (query: string, target: string) => {
-  if (query === target) return true;
+/** 2: la búsqueda completa es la variante (con tolerancia a errores); 1: la variante aparece dentro de la búsqueda; 0: nada. */
+const nearness = (query: string, target: string): 0 | 1 | 2 => {
+  if (query === target) return 2;
   // Variantes cortas ("ia") solo por coincidencia exacta.
-  if (target.length < 5 || query.length < 5) return false;
-  if (` ${query} `.includes(` ${target} `)) return true;
-  return editDistance(query, target, target.length >= 12 ? 2 : 1) <= (target.length >= 12 ? 2 : 1);
+  if (target.length < 5 || query.length < 5) return 0;
+  if (editDistance(query, target, target.length >= 12 ? 2 : 1) <= (target.length >= 12 ? 2 : 1)) return 2;
+  return ` ${query} `.includes(` ${target} `) ? 1 : 0;
 };
+const near = (query: string, target: string) => nearness(query, target) > 0;
 
 export function findSearchShortcuts(rawQuery: string): SearchShortcut[] {
   const query = fold(rawQuery);
   if (query.length < 2) return [];
   const out: SearchShortcut[] = [];
-  for (const topic of TOPICS) {
-    if ([topic.name, ...topic.aliases].some((alias) => near(query, fold(alias)))) {
-      out.push({ kind: "tema", label: topic.name, path: topicPath(topic.slug) });
-    }
-  }
+  const topics = ARCHIVE_TOPICS.map((topic) => ({ topic, score: Math.max(...[topic.name, ...topic.aliases].map((alias) => nearness(query, fold(alias)))) })).filter((m) => m.score > 0);
+  // Si la búsqueda completa nombra un tema, no se ofrecen los que solo coinciden en una palabra suelta.
+  const best = Math.max(0, ...topics.map((m) => m.score));
+  for (const { topic } of topics.filter((m) => m.score === best)) out.push({ kind: "tema", label: topic.name, path: topicPath(topic.slug) });
   for (const guest of GUESTS) {
     if (near(query, fold(guest.name))) out.push({ kind: "invitado", label: guest.name, path: guestPath(guest.slug) });
   }

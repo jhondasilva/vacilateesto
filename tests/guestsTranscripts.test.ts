@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { ARCHIVE_TOPICS } from "../src/data/archive";
 import { readFileSync, readdirSync } from "node:fs";
 import { GUESTS, GUEST_EPISODE_IDS, guestsForEpisode, matchesGuest } from "../src/data/guests";
 import { BLOG_SLUG_RE, VIDEO_ID_RE, isPublicRoute } from "../src/lib/routes";
@@ -112,7 +113,7 @@ describe("HTML inicial estático", () => {
 
   test("cada página estática tiene un canonical propio, un JSON-LD y el texto en el HTML", () => {
     const pages = buildStaticPages(process.cwd());
-    expect(pages.length).toBe(2 + 23 + 321 + 1 + 5);
+    expect(pages.length).toBe(2 + 23 + 321 + 1 + ARCHIVE_TOPICS.length);
     expect(pages.length).toBeLessThanOrEqual(MAX_STATIC_PAGES);
     expect(new Set(pages.map((p) => p.canonical)).size).toBe(pages.length);
     const ep = pages.find((p) => p.path === "/episodios/BCbXYHqvxMY")!;
