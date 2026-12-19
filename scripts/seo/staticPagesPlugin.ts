@@ -10,6 +10,10 @@ import {
   ARCHIVE_TOPICS, archiveTopicBySlug, archiveTopicsForEpisode, archiveTopicsForEpisodes, passageAnchor, questionAnchor, youtubeAtSecond,
   type EpisodeArchive, type TopicArchive,
 } from "../../src/data/archive";
+import {
+  CUENTOS, cuentoJsonLd, cuentoPath, episodePath, GUIDE, GUIDE_LINKS, guideJsonLd, minuteLabel, POSITIONING, VENEZOLANIDAD_DATE, VENEZOLANIDAD_PATH,
+  youtubeAt, type Block, type Inline,
+} from "../../src/data/venezolanidad";
 import { escapeHtml, renderStaticPage, type StaticPage } from "./staticHtml";
 
 const SITE = "https://www.vacilateesto.com";
@@ -213,7 +217,52 @@ export const buildStaticPages = (root: string): StaticPage[] => {
       ),
     });
   }
-  return pages.slice(0, MAX_STATIC_PAGES);
+  // Guía de venezolanidad y sus cuentos: el mismo texto que muestran las páginas.
+  const inlineHtml = (i: Inline) => (typeof i === "string" ? escapeHtml(i) : "em" in i ? `<em>${escapeHtml(i.em)}</em>` : a(i.href, i.t));
+  const blocksHtml = (blocks: Block[]) =>
+    blocks.map((b) => ("h2" in b ? `<h2 id="${escapeHtml(b.id)}">${escapeHtml(b.h2)}</h2>` : `<p>${b.p.map(inlineHtml).join("")}</p>`)).join("");
+  const editorial: StaticPage[] = [{
+    path: VENEZOLANIDAD_PATH,
+    title: GUIDE.seoTitle,
+    description: GUIDE.description,
+    canonical: `${SITE}${VENEZOLANIDAD_PATH}`,
+    ogType: "article",
+    jsonLd: guideJsonLd(),
+    bodyHtml: shell(
+      `<article><h1>${escapeHtml(GUIDE.h1)}</h1><p>${escapeHtml(POSITIONING)}</p><p>${escapeHtml(GUIDE.audienceNote)}</p><h2>Un cuento se echa</h2>${blocksHtml(GUIDE.cuento)}<h2>Tres cuentos para la sobremesa</h2><ul>${CUENTOS.map(
+        (c) => `<li>${a(cuentoPath(c.slug), c.h1)}: ${escapeHtml(c.excerpt)} ${c.sources.map((s) => `${a(episodePath(s.videoId), s.title)}, ${a(youtubeAt(s.videoId, s.start), `minuto ${minuteLabel(s.start)}`)}`).join(" · ")}</li>`,
+      ).join("")}</ul><h2>Cómo armaba el cuento Valentina Quintero</h2>${blocksHtml(GUIDE.valentina)}<h2>De dónde salen estos textos</h2>${blocksHtml(GUIDE.method)}<h2>Sigue por aquí</h2><ul>${GUIDE_LINKS.map((l) => `<li>${a(l.href, l.label)}</li>`).join("")}</ul></article>`,
+    ),
+  }];
+  for (const c of CUENTOS) {
+    const url = `${SITE}${cuentoPath(c.slug)}`;
+    editorial.push({
+      path: cuentoPath(c.slug),
+      title: c.seoTitle,
+      description: c.description,
+      canonical: url,
+      ogType: "article",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article", "@id": `${url}#articulo`, headline: c.h1, description: c.description, url, inLanguage: "es-VE", datePublished: VENEZOLANIDAD_DATE,
+            dateModified: VENEZOLANIDAD_DATE, keywords: c.keywords, articleSection: "Venezolanidad", image: [`${SITE}/og-image.png`],
+            author: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Vacílate Esto", url: `${SITE}/` },
+            publisher: { "@type": "Organization", name: "Vacílate Esto", url: SITE }, mainEntityOfPage: { "@type": "WebPage", "@id": url },
+          },
+          (({ "@context": _context, ...rest }) => rest)(cuentoJsonLd(c)),
+        ],
+      },
+      bodyHtml: shell(
+        `<article><p>${a("/blog", "Blog")} · ${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</p><h1>${escapeHtml(c.h1)}</h1>${blocksHtml(c.blocks)}<blockquote><p>${escapeHtml(c.question)}</p></blockquote><h2>De dónde sale este cuento</h2><ul>${c.sources.map(
+          (s) => `<li>${a(episodePath(s.videoId), s.title)}, publicado el ${escapeHtml(s.published)}. ${a(youtubeAt(s.videoId, s.start), `Ver en YouTube desde el minuto ${minuteLabel(s.start)}`)}</li>`,
+        ).join("")}</ul><p>El texto resume esos tramos con palabras nuestras y no lleva citas textuales. La transcripción de cada episodio es automática y puede tener errores.</p><h2>Más cuentos para la sobremesa</h2><ul>${CUENTOS.filter((o) => o.slug !== c.slug).map((o) => `<li>${a(cuentoPath(o.slug), o.h1)}</li>`).join("")}<li>${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</li></ul></article>`,
+      ),
+    });
+  }
+  // Van primero para que el tope de páginas nunca las deje fuera.
+  return [...editorial, ...pages].slice(0, MAX_STATIC_PAGES);
 };
 
 export const staticPagesPlugin = (): Plugin => {

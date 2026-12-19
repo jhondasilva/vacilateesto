@@ -201,6 +201,7 @@ sistema de contenidos venezolano, vacilate esto, podcast en español, entretenim
 - [Streaming from the Lost World](/streaming-from-the-lost-world): Iniciativa especial de streaming.
 - [Walking Ads](/walking-ads): Formato publicitario en movimiento.
 - [Cannes](/cannes): Presencia en Cannes Lions.
+- [Venezolanidad](/venezolanidad): Guía editorial "¿Qué tiene de venezolano echar un cuento?". Vacílate Esto como podcast venezolano de entretenimiento pensado para adultos de más de 25 años (público al que apunta, no una medición de audiencia), con tres cuentos basados en episodios reales y el minuto de YouTube de cada uno.
 - [Blog](/blog): Artículos sobre podcasts, cultura, gastronomía e historia venezolana.
 - [Episodios con transcripción](/episodios): Archivo de 321 episodios largos con transcripción automática completa y marcas de tiempo; cada episodio vive en /episodios/{videoId}. Las transcripciones pueden contener errores y no identifican quién habla.
 - [Invitados](/invitados): Directorio inicial de 23 invitados con ficha en /invitados/{slug}, basado en los títulos de los episodios y, en algunas fichas, en tramos revisados de la transcripción resumidos sin citas textuales.
@@ -208,6 +209,9 @@ sistema de contenidos venezolano, vacilate esto, podcast en español, entretenim
 
 ## Optional
 
+- [Blog: ¿Cómo se discutía la Independencia en la familia de Bolívar?](/blog/independencia-familia-bolivar-maria-antonia): María Antonia Bolívar según la historiadora Inés Quintero en El Podcast Eterno.
+- [Blog: ¿Cuándo empieza la Navidad en tu casa?](/blog/cuando-empieza-la-navidad-en-tu-casa): Calendario y ritual familiar en Venezuela y otros países.
+- [Blog: ¿La pandemia nos volvió tiktokeros?](/blog/la-pandemia-nos-volvio-tiktokeros): Una teoría de 2020 sobre TikTok, sus explicaciones alternativas y la conversación de 2025 sobre Instagram.
 - [Blog: Mejores podcasts venezolanos 2026](/blog/mejores-podcasts-venezolanos-2026)
 - [Blog: Cómo subir el Roraima](/blog/como-subir-roraima-guia-completa)
 - [Blog: Cómo subir el Pico Naiguatá](/blog/como-subir-pico-naiguata)

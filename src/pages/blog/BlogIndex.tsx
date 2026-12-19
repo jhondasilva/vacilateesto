@@ -5,8 +5,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ArrowRight, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { CUENTOS, VENEZOLANIDAD_CATEGORY, VENEZOLANIDAD_DATE } from "@/data/venezolanidad";
 
 const POSTS = [
+  ...CUENTOS.map((c) => ({ slug: c.slug, title: c.h1, excerpt: c.excerpt, category: VENEZOLANIDAD_CATEGORY, minutes: c.minutes, date: VENEZOLANIDAD_DATE })),
   {
     slug: "podcast-en-la-cumbre-pico-bolivar-cronica",
     title: "Podcast en la Cumbre llegó al Pico Bolívar: crónica de la ruta",

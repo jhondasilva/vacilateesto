@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
-import { findSearchShortcuts } from "@/lib/searchShortcuts";
+import { findSearchShortcuts, SHORTCUT_KIND_LABELS } from "@/lib/searchShortcuts";
 import { topicPath } from "@/data/topics";
 import { ARCHIVE_TOPICS } from "@/data/archive";
 import { episodePath, isValidVideoId } from "@/lib/episodes";
@@ -370,7 +370,7 @@ const Buscador = () => {
                       <span className="text-muted-foreground mr-2">Acceso directo:</span>
                       {shortcuts.map((s) => (
                         <Link key={s.path} to={s.path} className="inline-flex items-center mx-1 my-1 px-3 py-1.5 rounded-full border-2 border-foreground bg-card font-semibold hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                          {s.kind === "tema" ? "Tema" : "Invitado"}: {s.label}
+                          {SHORTCUT_KIND_LABELS[s.kind]}: {s.label}
                         </Link>
                       ))}
                     </p>

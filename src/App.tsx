@@ -11,6 +11,7 @@ import RouteSeo from "./components/RouteSeo";
 import DashboardSessionBoundary from "./components/DashboardSessionBoundary";
 import { lazyPage, PageBoundary } from "./components/PageBoundary";
 
+import { CUENTOS, cuentoPath } from "./data/venezolanidad";
 const PodcastEnLaCumbre = lazyPage(() => import("./pages/PodcastEnLaCumbre"));
 const PrensaPicoBolivar = lazyPage(() => import("./pages/PrensaPicoBolivar"));
 const PressKit = lazyPage(() => import("./pages/PressKit"));
@@ -74,6 +75,8 @@ const NumerosVacilateEsto2026 = lazyPage(() => import("./pages/blog/NumerosVacil
 const PicoBolivarCronica = lazyPage(() => import("./pages/blog/PicoBolivarCronica"));
 const PicoBolivarLives = lazyPage(() => import("./pages/blog/PicoBolivarLives"));
 const LosNevadosHistorias = lazyPage(() => import("./pages/blog/LosNevadosHistorias"));
+const Venezolanidad = lazyPage(() => import("./pages/Venezolanidad"));
+const CuentoVenezolanidad = lazyPage(() => import("./pages/blog/CuentoVenezolanidad"));
 const ContenidosNoviembre2026 = lazyPage(() => import("./pages/blog/ContenidosNoviembre2026"));
 const BlogPostDynamic = lazyPage(() => import("./pages/blog/BlogPostDynamic"));
 const EpisodePage = lazyPage(() => import("./pages/EpisodePage"));
@@ -129,6 +132,7 @@ const App = () => (
             <Route path="/episodios/:videoId" element={<EpisodePage />} />
             <Route path="/invitados" element={<Invitados />} />
             <Route path="/invitados/:slug" element={<InvitadoPage />} />
+            <Route path="/venezolanidad" element={<Venezolanidad />} />
             <Route path="/temas" element={<Temas />} />
             <Route path="/temas/:slug" element={<TemaPage />} />
             <Route path="/hosts" element={<Hosts />} />
@@ -176,6 +180,9 @@ const App = () => (
             <Route path="/blog/pico-bolivar-en-vivo-numeros-lives" element={<PicoBolivarLives />} />
             <Route path="/blog/los-nevados-merida-historias" element={<LosNevadosHistorias />} />
             <Route path="/blog/lo-que-contamos-noviembre-2026" element={<ContenidosNoviembre2026 />} />
+            {CUENTOS.map((c) => (
+              <Route key={c.slug} path={cuentoPath(c.slug)} element={<CuentoVenezolanidad slug={c.slug} />} />
+            ))}
             {/* Dynamic AI-generated blog posts (must be last among /blog/* routes) */}
             <Route path="/blog/:slug" element={<BlogPostDynamic />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

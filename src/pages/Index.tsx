@@ -20,6 +20,7 @@ import BlogSection from "@/components/BlogSection";
 import FaliHomeSection from "@/components/FaliHomeSection";
 import Footer from "@/components/Footer";
 import { HOST_PEOPLE, HOST_REFERENCES } from "@/lib/hostIdentity";
+import { TARGET_MIN_AGE } from "@/data/venezolanidad";
 
 const Index = () => {
   return (
@@ -106,6 +107,7 @@ const Index = () => {
               "@id": "https://www.vacilateesto.com/#organization"
             },
             "genre": ["Entertainment", "Sports", "Food", "History", "Culture"],
+            "audience": { "@type": "PeopleAudience", "suggestedMinAge": TARGET_MIN_AGE },
             "keywords": "podcast venezuela, entretenimiento, futbol, gastronomia, historia, leyendas, mitos urbanos",
             "countryOfOrigin": {
               "@type": "Country",

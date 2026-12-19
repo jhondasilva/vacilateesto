@@ -243,6 +243,38 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- Guía editorial: Venezolanidad -->
+  <url>
+    <loc>https://www.vacilateesto.com/venezolanidad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog: ¿Cómo se discutía la Independencia en la familia de Bolívar? -->
+  <url>
+    <loc>https://www.vacilateesto.com/blog/independencia-familia-bolivar-maria-antonia</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog: ¿Cuándo empieza la Navidad en tu casa? -->
+  <url>
+    <loc>https://www.vacilateesto.com/blog/cuando-empieza-la-navidad-en-tu-casa</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog: ¿La pandemia nos volvió tiktokeros? -->
+  <url>
+    <loc>https://www.vacilateesto.com/blog/la-pandemia-nos-volvio-tiktokeros</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Blog: Pico Bolívar, lives -->
   <url>
     <loc>https://www.vacilateesto.com/blog/pico-bolivar-en-vivo-numeros-lives</loc>

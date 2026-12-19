@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Play, Headphones, Sparkles, ArrowUpRight, Star } from "lucide-react";
 import studioSet from "@/assets/studio-set.jpg";
 import mediaKitMetrics from "@/data/mediaKitMetrics.json";
+import { Link } from "react-router-dom";
+import { HOME_INTRO, VENEZOLANIDAD_PATH } from "@/data/venezolanidad";
 
 const marqueeItems = [
   "VACÍLATE ESTO",
@@ -85,6 +87,21 @@ const HeroSection = () => {
 
             {/* Subtitle + CTAs */}
             <div className="mt-6 sm:mt-8 max-w-xl">
+              <div className="mb-6 border-l-4 border-primary pl-4" data-testid="intro-cuento">
+                <p className="font-display font-black text-lg sm:text-xl md:text-2xl tracking-[-0.02em] leading-snug text-foreground">
+                  {HOME_INTRO.question}
+                </p>
+                <p className="font-body text-sm sm:text-base md:text-lg text-foreground/85 leading-relaxed mt-3">
+                  {HOME_INTRO.body}
+                </p>
+                <Link
+                  to={VENEZOLANIDAD_PATH}
+                  className="group inline-flex items-center gap-1 mt-3 font-body font-bold text-sm sm:text-base text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                >
+                  {HOME_INTRO.linkLabel}
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
+                </Link>
+              </div>
               <p className="font-body text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
                 Un <span className="font-bold text-foreground">sistema de contenidos venezolano de Fun Educaitment</span>: fútbol, gastronomía, historia, leyendas, datos insólitos y mitos urbanos contados con calle y con data. Episodios largos, shorts diarios, lives, docuseries y experiencias.
               </p>

@@ -80,6 +80,7 @@ const Footer = ({ locale = "es" }: { locale?: "es" | "en" }) => {
       title: "Blog",
       links: [
         { label: "Todos los artículos", href: "/blog" },
+        { label: "Echar un cuento", href: "/venezolanidad" },
         { label: "Mejores podcasts de Venezuela", href: "/mejores-podcasts-venezuela" },
       { label: "Podcasts hechos en Venezuela ", href: "/hecho-en-venezuela" },
         { label: "Podcasts venezolanos de comedia", href: "/podcasts-venezolanos-comedia" },

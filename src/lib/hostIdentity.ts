@@ -59,6 +59,7 @@ export const hostsIdentitySchema = {
       creator: HOST_REFERENCES,
       publisher: { "@id": `${SITE}/#organization` },
       producer: { "@id": "https://elpatiocontent.com/#organization" },
+      audience: { "@type": "PeopleAudience", suggestedMinAge: 25 },
     },
   ],
 };
