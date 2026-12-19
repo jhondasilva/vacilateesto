@@ -46,3 +46,6 @@
 - [ ] Decidir si se restringe la lectura anónima de yt_transcript_chunks (hoy pública, incluida la columna embedding) — espera decisión del usuario
 - [ ] Regenerar transcripciones cuando haya episodios nuevos (node scripts/transcripts/build-transcripts.mjs) — espera nuevos episodios
 
+
+- [x] Observatorio edición 02: 50 fichas, métricas, filtro, visualización, CSV y SEO; preservar edición 01 íntegra
+- [x] Verificar descarga, móvil, regresiones y build estático de invitados/transcripciones sin modificarlos ni desplegar

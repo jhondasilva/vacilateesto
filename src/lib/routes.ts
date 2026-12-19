@@ -14,7 +14,7 @@ const PARAM_RULES: Record<string, RegExp> = { videoId: VIDEO_ID_RE, slug: BLOG_S
 /** Rutas públicas indexables (deben coincidir con App.tsx). */
 export const PUBLIC_ROUTES = [
   "/", "/podcast-en-la-cumbre", "/prensa/pico-bolivar", "/press-kit", "/prensa", "/prensa/cobertura", "/historia",
-  "/observatorio", "/podcast-eterno", "/premios", "/prensa/fiap-2026", "/vacilate-el-futbol", "/media-kit",
+  "/observatorio", "/observatorio/edicion-01", "/podcast-eterno", "/premios", "/prensa/fiap-2026", "/vacilate-el-futbol", "/media-kit",
   "/media-kit-vem", "/privacidad", "/terminos", "/instalar", "/buscador", "/hosts",
   "/mejores-podcasts-venezuela", "/podcasts-venezolanos-comedia", "/podcasts-venezolanos-futbol",
   "/podcasts-venezolanos-spotify", "/hecho-en-venezuela", "/fali", "/en/fali", "/walking-ads",

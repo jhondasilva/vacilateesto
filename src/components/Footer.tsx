@@ -58,7 +58,7 @@ const SpotifyIcon = ({ className }: { className?: string }) => (
 const Footer = ({ locale = "es" }: { locale?: "es" | "en" }) => {
   const english = locale === "en";
   const labels: Record<string, string> = {
-    "Todos los artículos": "All articles", "Mejores podcasts de Venezuela": "Top podcasts in Venezuela", "Podcasts hechos en Venezuela ": "Podcasts made in Venezuela", "Podcasts venezolanos de comedia": "Venezuelan comedy podcasts", "Podcasts venezolanos de fútbol": "Venezuelan football podcasts", "Podcasts venezolanos en Spotify": "Venezuelan podcasts on Spotify", "Mejores podcasts venezolanos": "Top Venezuelan podcasts", "Cómo subir el Roraima": "Climbing Mount Roraima", "Cómo subir el Pico Naiguatá": "Climbing Pico Naiguatá", "Leyendas urbanas de Venezuela": "Venezuelan urban legends", "Historia de la arepa": "The history of the arepa", "Mundial 2026 desde Venezuela": "World Cup 2026 from Venezuela", "El podcast más largo": "The longest podcast", "Ruta del ramen en Caracas": "Caracas ramen trail", "Media Kit VEF 2026": "VEF 2026 Media Kit", Privacidad: "Privacy", Términos: "Terms", Recursos: "Resources", Historia: "History", "Sala de prensa": "Press room", "Press kit": "Press kit", "Premios y reconocimientos": "Awards and recognition", "Observatorio": "Observatory", Invitados: "Guests", "Episodios y transcripciones": "Episodes and transcripts"
+    "Todos los artículos": "All articles", "Mejores podcasts de Venezuela": "Top podcasts in Venezuela", "Podcasts hechos en Venezuela ": "Podcasts made in Venezuela", "Podcasts venezolanos de comedia": "Venezuelan comedy podcasts", "Podcasts venezolanos de fútbol": "Venezuelan football podcasts", "Podcasts venezolanos en Spotify": "Venezuelan podcasts on Spotify", "Mejores podcasts venezolanos": "Top Venezuelan podcasts", "Cómo subir el Roraima": "Climbing Mount Roraima", "Cómo subir el Pico Naiguatá": "Climbing Pico Naiguatá", "Leyendas urbanas de Venezuela": "Venezuelan urban legends", "Historia de la arepa": "The history of the arepa", "Mundial 2026 desde Venezuela": "World Cup 2026 from Venezuela", "El podcast más largo": "The longest podcast", "Ruta del ramen en Caracas": "Caracas ramen trail", "Media Kit VEF 2026": "VEF 2026 Media Kit", Privacidad: "Privacy", Términos: "Terms", Recursos: "Resources", Historia: "History", "Sala de prensa": "Press room", "Press kit": "Press kit", "Premios y reconocimientos": "Awards and recognition", "Observatorio · 50 podcasts": "Observatory · 50 podcasts", Invitados: "Guests", "Episodios y transcripciones": "Episodes and transcripts"
   };
   const currentYear = new Date().getFullYear();
 
@@ -103,7 +103,7 @@ const Footer = ({ locale = "es" }: { locale?: "es" | "en" }) => {
         { label: "Invitados", href: "/invitados" },
         { label: "Episodios y transcripciones", href: "/episodios" },
         { label: "Historia", href: "/historia" },
-        { label: "Observatorio", href: "/observatorio" },
+        { label: "Observatorio · 50 podcasts", href: "/observatorio" },
         { label: "Sala de prensa", href: "/prensa" },
         { label: "Press kit", href: "/press-kit" },
         { label: "Premios y reconocimientos", href: "/premios" },

@@ -18,6 +18,7 @@ const CoberturaPrensa = lazyPage(() => import("./pages/CoberturaPrensa"));
 const Prensa = lazyPage(() => import("./pages/Prensa"));
 const Historia = lazyPage(() => import("./pages/Historia"));
 const Observatorio = lazyPage(() => import("./pages/Observatorio"));
+const ObservatorioEdicion01 = lazyPage(() => import("./pages/ObservatorioEdicion01"));
 const PodcastEterno = lazyPage(() => import("./pages/PodcastEterno"));
 const Premios = lazyPage(() => import("./pages/Premios"));
 const PrensaFIAP2026 = lazyPage(() => import("./pages/PrensaFIAP2026"));
@@ -106,6 +107,7 @@ const App = () => (
             <Route path="/prensa" element={<Prensa />} />
             <Route path="/historia" element={<Historia />} />
             <Route path="/observatorio" element={<Observatorio />} />
+            <Route path="/observatorio/edicion-01" element={<ObservatorioEdicion01 />} />
             <Route path="/podcast-eterno" element={<PodcastEterno />} />
             <Route path="/premios" element={<Premios />} />
             <Route path="/prensa/fiap-2026" element={<PrensaFIAP2026 />} />

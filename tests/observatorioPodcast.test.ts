@@ -91,9 +91,9 @@ describe("Observatorio del Podcast Venezolano 2026–2027, edición 01", () => {
   test("la ruta, el canonical, el Dataset y el sitemap quedan conectados", () => {
     const routes = readFileSync("src/lib/routes.ts", "utf8");
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
-    const page = readFileSync("src/pages/Observatorio.tsx", "utf8");
-    expect(routes).toContain('"/observatorio"');
-    expect(sitemap).toContain("<loc>https://www.vacilateesto.com/observatorio</loc>");
+    const page = readFileSync("src/pages/ObservatorioEdicion01.tsx", "utf8");
+    expect(routes).toContain('"/observatorio/edicion-01"');
+    expect(sitemap).toContain("<loc>https://www.vacilateesto.com/observatorio/edicion-01</loc>");
     expect(sitemap).toContain("<lastmod>2026-12-19</lastmod>");
     expect(page).toContain('"@type": "Dataset"');
     expect(page).toContain('"@type": "DataDownload"');

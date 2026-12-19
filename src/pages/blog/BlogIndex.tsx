@@ -289,13 +289,13 @@ const BlogIndex = () => {
             className="group block mb-6 p-5 sm:p-7 bg-foreground text-background border-2 border-foreground rounded-2xl hover:-translate-y-0.5 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span className="font-display font-black text-xs uppercase tracking-widest text-primary">
-              Observatorio · Edición 01
+              Observatorio · Edición 02
             </span>
             <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight mt-3 group-hover:text-primary transition-colors">
-              ¿Cuánto archivo tienen los podcasts venezolanos?
+              50 podcasts vinculados a Venezuela
             </h2>
             <p className="font-body text-background/75 text-sm sm:text-base leading-relaxed mt-3 max-w-3xl">
-              Nueve fichas, 2.541 episodios y una lectura original del catálogo visible en Apple Podcasts. Método, tabla y CSV descargable.
+              50 fichas, 6.694 episodios y mediana de 69. Lectura exploratoria, filtro, fuentes y CSV; edición 01 conservada.
             </p>
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-4">
               Consultar el observatorio <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />

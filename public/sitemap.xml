@@ -434,7 +434,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- Observatorio del Podcast Venezolano 2026–2027, edición 01 -->
+  <!-- Observatorio del Podcast Venezolano 2026–2027, edición 02 y archivo de edición 01 -->
+  <url>
+    <loc>https://www.vacilateesto.com/observatorio/edicion-01</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://www.vacilateesto.com/observatorio</loc>
     <lastmod>2026-12-19</lastmod>
