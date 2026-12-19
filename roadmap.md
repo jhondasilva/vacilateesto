@@ -29,3 +29,6 @@
 
 - [x] Ampliar biografías y enlaces personales, conectar identidades JSON-LD y añadir notas editoriales en las dos guías, sin desplegar
 - [x] Comprobar páginas públicas, enlaces, móvil y build del cambio editorial; YouTube limita la comprobación externa del video (HTTP 429)
+
+- [x] Sala de prensa /prensa con los 43 enlaces, cronología /historia y /premios ampliado; navegación, footer, sitemap y datos estructurados, sin desplegar
+- [x] Verificar build, pruebas, conteos y enlaces de las tres secciones en escritorio y móvil

@@ -9,6 +9,9 @@ const navLinks = [
   { label: "Blog", href: "/blog" },
   { label: "FALI", href: "/fali" },
   { label: "Hosts", href: "/hosts" },
+  { label: "Historia", href: "/historia" },
+  { label: "Prensa", href: "/prensa" },
+  { label: "Premios", href: "/premios" },
   { label: "Media Kit", href: "/media-kit" },
   { label: "Podcast en la Cumbre", href: "/podcast-en-la-cumbre" },
   { label: "Pelotica de Goma", href: "https://www.peloticadegoma.com", external: true },
@@ -23,7 +26,7 @@ const navLinks = [
 
 const Header = ({ locale = "es" }: { locale?: "es" | "en" }) => {
   const english = locale === "en";
-  const labels: Record<string, string> = { Inicio: "Home", Blog: "Blog", FALI: "FALI", Hosts: "Hosts", "Media Kit": "Media Kit", "Podcast en la Cumbre": "Podcast en la Cumbre", "Pelotica de Goma": "Pelotica de Goma", "VEF 2026": "VEF 2026", "Podcast Eterno": "Podcast Eterno", "Guerra de Comerciales": "Guerra de Comerciales", "Creative Hub": "Creative Hub", Dashboard: "Dashboard", Contacto: "Contact" };
+  const labels: Record<string, string> = { Inicio: "Home", Blog: "Blog", FALI: "FALI", Hosts: "Hosts", Historia: "History", Prensa: "Press", Premios: "Awards", "Media Kit": "Media Kit", "Podcast en la Cumbre": "Podcast en la Cumbre", "Pelotica de Goma": "Pelotica de Goma", "VEF 2026": "VEF 2026", "Podcast Eterno": "Podcast Eterno", "Guerra de Comerciales": "Guerra de Comerciales", "Creative Hub": "Creative Hub", Dashboard: "Dashboard", Contacto: "Contact" };
   const links = english ? navLinks.map(link => ({ ...link, label: labels[link.label] ?? link.label, href: link.href === "/fali" ? "/en/fali" : link.href })) : navLinks;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -50,7 +53,7 @@ const Header = ({ locale = "es" }: { locale?: "es" | "en" }) => {
           </Link>
 
           {/* Desktop Nav */}
-          <nav aria-label={english ? "Main navigation — other pages in Spanish" : undefined} className="hidden xl:flex items-center gap-4">
+          <nav aria-label={english ? "Main navigation — other pages in Spanish" : undefined} className="hidden xl:flex items-center gap-3 2xl:gap-4 pl-4">
             {links.map((link) => {
               const isHashLink = link.href.includes('#') && !link.external;
               

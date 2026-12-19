@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickerHeader from "@/components/StickerHeader";
+import ArchiveLinks from "@/components/ArchiveLinks";
 import { CIMA_2026 } from "@/data/cima2026";
 import { Trophy, Download, Mail, ArrowLeft, Star, Award, ExternalLink } from "lucide-react";
 
@@ -52,6 +53,22 @@ const CIMA_SHORTLIST = [
   { category: "Creativo del Año", project: "Jhon da Silva" },
 ];
 
+const CANNES_OFFICIAL = "https://www.lovethework.com/en/awards/results/cannes-lions?entry_type_id=35&year=2025";
+const CANNES_PRESS = [
+  {
+    outlet: "PRODU",
+    title: "Venezuela obtiene un león con Saving Pelotica de Goma",
+    href: "https://www.produ.com/especiales/festival-de-cannes-lions-2025/noticias/venezuela-se-alza-en-cannes-con-un-leon-de-plata-para-saving-pelotica-de-goma-que-celebra-la-cultura-del-deporte-en-latam/",
+  },
+  {
+    outlet: "PRODU",
+    title: "Venezuela, Colombia, Argentina y México destacan con fútbol, legado y cultura de hinchas en Entertainment Lions for Sport",
+    href: "https://www.produ.com/especiales/festival-de-cannes-lions-2025/noticias/latinoamerica-se-impone-en-entertainment-lions-for-sport/?newsletter=910320",
+  },
+];
+const CLIOS = "https://clios.com/winners-gallery/details/198505";
+const extLink = "underline decoration-2 underline-offset-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
+
 const CONTACTS = [
   { name: "Andreína Ascensión", role: "Dirección de producción", email: "andreina.ascension@hacemosloquenosgusta.com" },
   { name: "Estrella Rodríguez", role: "Coordinadora de producción", email: "estrella.rodriguez@hacemosloquenosgusta.com" },
@@ -61,35 +78,36 @@ const Premios = () => {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    headline: "Vacílate Esto: reconocimientos FIAP y Premios CIMA 2026",
+    headline: "Premios y reconocimientos de Vacílate Esto: Cannes Lions, FIAP y CIMA",
     description:
-      "Cuatro Soles de Bronce en FIAP 2026 y resultados oficiales de Premios CIMA 2026 para Vacílate Esto, Movilnet en Pelotica de Goma y Jhon Da Silva.",
+      "León de Plata en Cannes Lions 2025 para Saving Pelotica de Goma, cuatro Soles de Bronce FIAP 2026 y cuatro Premios CIMA 2026, con premios y finalistas por separado.",
     datePublished: "2026-10-02",
+    dateModified: "2026-12-19",
     inLanguage: "es-VE",
     author: { "@type": "Organization", name: "Vacílate Esto" },
     publisher: { "@type": "Organization", name: "Vacílate Esto" },
-    about: "FIAP 2026 · Premios CIMA 2026 · Cannes Lions · El Dorado · Effie Latam",
+    about: "Cannes Lions 2025 · FIAP 2026 · Premios CIMA 2026 · El Dorado · Effie Latam",
   };
 
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Vacílate Esto: reconocimientos FIAP y Premios CIMA 2026</title>
+        <title>Premios y reconocimientos de Vacílate Esto: Cannes Lions, FIAP y CIMA</title>
         <meta
           name="description"
-          content="Cuatro Soles de Bronce FIAP 2026 y resultados oficiales CIMA 2026: Vacílate Esto, Movilnet en Pelotica de Goma y Jhon Da Silva."
+          content="León de Plata en Cannes Lions 2025 para Saving Pelotica de Goma, cuatro Soles de Bronce FIAP 2026 y cuatro Premios CIMA 2026, con premios y finalistas por separado."
         />
         <link rel="canonical" href="https://www.vacilateesto.com/premios" />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content="Vacílate Esto: reconocimientos FIAP y Premios CIMA 2026" />
+        <meta property="og:title" content="Premios y reconocimientos de Vacílate Esto: Cannes Lions, FIAP y CIMA" />
         <meta
           property="og:description"
-          content="Cuatro Soles de Bronce FIAP 2026 y resultados oficiales CIMA 2026: Vacílate Esto, Movilnet en Pelotica de Goma y Jhon Da Silva."
+          content="León de Plata en Cannes Lions 2025 para Saving Pelotica de Goma, cuatro Soles de Bronce FIAP 2026 y cuatro Premios CIMA 2026, con premios y finalistas por separado."
         />
         <meta property="og:url" content="https://www.vacilateesto.com/premios" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Vacílate Esto: reconocimientos FIAP y Premios CIMA 2026" />
-        <meta name="twitter:description" content="Cuatro Soles de Bronce FIAP 2026 y resultados oficiales CIMA 2026: Vacílate Esto, Movilnet en Pelotica de Goma y Jhon Da Silva." />
+        <meta name="twitter:title" content="Premios y reconocimientos de Vacílate Esto: Cannes Lions, FIAP y CIMA" />
+        <meta name="twitter:description" content="León de Plata en Cannes Lions 2025 para Saving Pelotica de Goma, cuatro Soles de Bronce FIAP 2026 y cuatro Premios CIMA 2026, con premios y finalistas por separado." />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
 
@@ -107,13 +125,14 @@ const Premios = () => {
             </Link>
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground border-2 border-background rounded-full mb-6 rotate-[-2deg]">
               <Trophy className="w-4 h-4" />
-              <span className="font-display font-black text-xs uppercase tracking-widest">Reconocimientos 2026</span>
+              <span className="font-display font-black text-xs uppercase tracking-widest">Cannes Lions · FIAP · CIMA</span>
             </div>
             <h1 className="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-[-0.04em] leading-[0.92]">
-              4 Soles de Bronce en <span className="italic text-primary">FIAP 2026</span>
+              Premios y <span className="italic text-primary">reconocimientos</span>
             </h1>
             <p className="font-body text-background/80 text-base sm:text-lg leading-relaxed mt-6">
-              <strong className="text-primary">Walking Ads Above the Algorithm</strong> obtuvo tres bronces y{" "}
+              <strong className="text-primary">Saving Pelotica de Goma</strong> recibió un León de Plata en Entertainment Lions for Sport de Cannes Lions 2025. En FIAP 2026,{" "}
+              <strong className="text-primary">Walking Ads Above the Algorithm</strong> obtuvo tres Soles de Bronce y{" "}
               <strong className="text-primary">Streaming from the Lost World</strong> uno. Los casos son de Vacílate Esto. Además, los Premios CIMA 2026 reconocieron a Vacílate Esto, a Movilnet en Pelotica de Goma y a Jhon Da Silva en las cuatro categorías detalladas abajo.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
@@ -130,6 +149,46 @@ const Premios = () => {
               >
                 <Award className="w-4 h-4" /> Ver Media Kit
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Cannes Lions 2025 */}
+        <section aria-labelledby="cannes-2025" className="py-14 sm:py-20 bg-primary text-primary-foreground border-b-4 border-foreground">
+          <div className="container mx-auto px-4 max-w-5xl grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <div>
+              <p className="font-display font-black text-xs uppercase tracking-widest">Premio · Cannes Lions 2025</p>
+              <h2 id="cannes-2025" className="font-display font-black text-4xl sm:text-6xl tracking-[-0.04em] leading-[0.92] mt-4">
+                Saving Pelotica de Goma
+              </h2>
+              <p className="font-display font-black text-xl sm:text-2xl mt-4">León de Plata · Entertainment Lions for Sport</p>
+              <p className="font-body text-base sm:text-lg leading-relaxed mt-5 max-w-xl">
+                Un caso de Vacílate Esto sobre la pelotica de goma, el juego de calle venezolano. La secuencia completa
+                está en la{" "}
+                <Link to="/historia#2025-cannes" className="underline decoration-2 underline-offset-2">cronología</Link>.
+              </p>
+            </div>
+            <div className="bg-background text-foreground border-4 border-foreground rounded-2xl p-6 shadow-[6px_6px_0_hsl(var(--foreground))]">
+              <h3 className="font-display font-black text-xs uppercase tracking-widest text-primary">Fuente oficial</h3>
+              <p className="font-body text-sm sm:text-base mt-2">
+                <a href={CANNES_OFFICIAL} target="_blank" rel="noopener noreferrer" className={extLink}>
+                  Resultados de Cannes Lions 2025 · Entertainment Lions for Sport, en Love the Work
+                </a>
+              </p>
+              <h3 className="font-display font-black text-xs uppercase tracking-widest text-primary mt-6">Cobertura</h3>
+              <ul className="mt-2 grid gap-3 font-body text-sm sm:text-base">
+                {CANNES_PRESS.map((n) => (
+                  <li key={n.href}>
+                    <span className="font-semibold">{n.outlet}:</span>{" "}
+                    <a href={n.href} target="_blank" rel="noopener noreferrer" className={extLink}>
+                      {n.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="font-body text-sm text-muted-foreground mt-5">
+                Más notas en la <Link to="/prensa?tema=pelotica-festivales" className={extLink}>sala de prensa</Link>.
+              </p>
             </div>
           </div>
         </section>
@@ -250,20 +309,44 @@ const Premios = () => {
 
         <section className="py-14 sm:py-20 bg-background border-b-4 border-foreground">
           <div className="container mx-auto px-4 max-w-5xl">
-            <h2 className="font-display font-black text-3xl sm:text-4xl text-foreground mb-8">Más reconocimientos</h2>
-            <div className="grid md:grid-cols-3 gap-5">
+            <h2 id="finalistas" className="font-display font-black text-3xl sm:text-4xl text-foreground mb-3">Finalistas y shortlists</h2>
+            <p className="font-body text-sm sm:text-base text-muted-foreground mb-8 max-w-3xl">
+              Selecciones oficiales que no terminaron en metal. Se listan aparte de los premios: el León de Plata de Cannes
+              Lions 2025, los cuatro Soles de Bronce de FIAP 2026 y los cuatro Premios CIMA 2026 de arriba.
+            </p>
+            <div className="grid md:grid-cols-2 gap-5">
               <div className="border-2 border-foreground bg-card p-6 rounded-md">
-                <h3 className="font-display font-black text-xl mb-3">Cannes Lions</h3>
-                <p className="font-body text-sm leading-relaxed">Silver Lion 2025 para <strong>Saving Pelotica de Goma</strong> (Entertainment for Sport). En 2026, <strong>Pelotica de Goma: The Legacy</strong> fue shortlist en Entertainment for Sport · Cultural Engagement.</p>
+                <p className="font-display font-black text-[10px] uppercase tracking-widest text-primary mb-2">Shortlist</p>
+                <h3 className="font-display font-black text-xl mb-3">Cannes Lions 2026</h3>
+                <p className="font-body text-sm leading-relaxed"><strong>Pelotica de Goma: The Legacy</strong> fue shortlist en Entertainment for Sport · Cultural Engagement.</p>
               </div>
               <div className="border-2 border-foreground bg-card p-6 rounded-md">
+                <p className="font-display font-black text-[10px] uppercase tracking-widest text-primary mb-2">Mención de honor · Shortlist</p>
+                <h3 className="font-display font-black text-xl mb-3">FIAP 2026</h3>
+                <p className="font-body text-sm leading-relaxed"><strong>Pelotica de Goma: The Legacy</strong> en Evento en Vivo o Híbrido. Fue el quinto finalista, junto a los cuatro casos premiados.</p>
+              </div>
+              <div className="border-2 border-foreground bg-card p-6 rounded-md">
+                <p className="font-display font-black text-[10px] uppercase tracking-widest text-primary mb-2">Shortlist</p>
                 <h3 className="font-display font-black text-xl mb-3">El Dorado 2026</h3>
                 <p className="font-body text-sm leading-relaxed"><strong>Saving Pelotica de Goma</strong>: selección oficial / shortlist en Creative Effectiveness y Creative Strategy. Sin metales en esta edición.</p>
               </div>
               <div className="border-2 border-foreground bg-card p-6 rounded-md">
+                <p className="font-display font-black text-[10px] uppercase tracking-widest text-primary mb-2">Shortlist</p>
                 <h3 className="font-display font-black text-xl mb-3">Effie Latam 2026</h3>
                 <p className="font-body text-sm leading-relaxed"><strong>Salvando Pelotica de Goma</strong>: shortlist en Deportes y Entretenimiento, el único shortlist venezolano en Effie Latam 2026.</p>
               </div>
+            </div>
+
+            <h2 id="fichas" className="font-display font-black text-2xl sm:text-3xl text-foreground mt-14 mb-3">Fichas de festival</h2>
+            <div className="border-2 border-dashed border-foreground bg-card p-6 rounded-md max-w-2xl">
+              <h3 className="font-display font-black text-xl mb-3">The Clios</h3>
+              <p className="font-body text-sm leading-relaxed">
+                El caso tiene ficha en la galería del festival:{" "}
+                <a href={CLIOS} target="_blank" rel="noopener noreferrer" className={extLink}>
+                  Vacílate Esto: Saving Pelotica de Goma, en The Clios
+                </a>
+                . Esta página enlaza la ficha y no atribuye una distinción que no esté confirmada.
+              </p>
             </div>
             <p className="mt-7 text-sm text-muted-foreground">Los casos mencionados son de Vacílate Esto. El premio CIMA 2026 de Experiencia Figital corresponde a Movilnet, en el Torneo de Pelotica de Goma de Vacílate Esto, como se detalla arriba.</p>
           </div>
@@ -297,6 +380,8 @@ const Premios = () => {
             </div>
           </div>
         </section>
+
+        <ArchiveLinks current="/premios" />
 
         {/* Contacto */}
         <section className="py-14 sm:py-20 bg-foreground text-background">

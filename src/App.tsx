@@ -15,6 +15,8 @@ const PodcastEnLaCumbre = lazyPage(() => import("./pages/PodcastEnLaCumbre"));
 const PrensaPicoBolivar = lazyPage(() => import("./pages/PrensaPicoBolivar"));
 const PressKit = lazyPage(() => import("./pages/PressKit"));
 const CoberturaPrensa = lazyPage(() => import("./pages/CoberturaPrensa"));
+const Prensa = lazyPage(() => import("./pages/Prensa"));
+const Historia = lazyPage(() => import("./pages/Historia"));
 const PodcastEterno = lazyPage(() => import("./pages/PodcastEterno"));
 const Premios = lazyPage(() => import("./pages/Premios"));
 const PrensaFIAP2026 = lazyPage(() => import("./pages/PrensaFIAP2026"));
@@ -97,7 +99,8 @@ const App = () => (
             <Route path="/prensa/pico-bolivar" element={<PrensaPicoBolivar />} />
             <Route path="/press-kit" element={<PressKit />} />
             <Route path="/prensa/cobertura" element={<CoberturaPrensa />} />
-            <Route path="/prensa" element={<Navigate to="/press-kit" replace />} />
+            <Route path="/prensa" element={<Prensa />} />
+            <Route path="/historia" element={<Historia />} />
             <Route path="/podcast-eterno" element={<PodcastEterno />} />
             <Route path="/premios" element={<Premios />} />
             <Route path="/prensa/fiap-2026" element={<PrensaFIAP2026 />} />
