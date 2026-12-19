@@ -2,7 +2,7 @@
 // Acceso: administrador verificado (JWT + is_allowed_user) o pase de un solo uso del programador.
 // Nunca sobrescribe respuestas existentes ni celdas cargadas a mano, y no llama a ninguna
 // plataforma cuya clave de servidor no exista.
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
 import { analyzeGeoResponse, type GeoCitation, type GeoPlatform } from "../_shared/geoAnalysis.ts";
@@ -11,12 +11,14 @@ type CollectedPlatform = Exclude<GeoPlatform, "perplexity">;
 const COLLECT_PLATFORMS: CollectedPlatform[] = ["chatgpt", "gemini", "claude"];
 const PROVIDERS: Record<CollectedPlatform, { keyNames: string[]; modelEnv: string; defaultModel: string }> = {
   chatgpt: { keyNames: ["Vacilate_Esto_GEO_CHATGPT", "OPENAI_API_KEY"], modelEnv: "GEO_OPENAI_MODEL", defaultModel: "gpt-4.1" },
-  gemini: { keyNames: ["Vacilate_Esto_GEO_GEMINI", "GEMINI_API_KEY"], modelEnv: "GEO_GEMINI_MODEL", defaultModel: "gemini-2.5-flash" },
-  claude: { keyNames: ["Vacilate_Esto_GEO_CLAUDE", "ANTHROPIC_API_KEY"], modelEnv: "GEO_ANTHROPIC_MODEL", defaultModel: "claude-sonnet-4-5" },
+  gemini: { keyNames: ["Vacilate_Esto_GEO_GEMINI", "GEMINI_API_KEY"], modelEnv: "GEO_GEMINI_MODEL", defaultModel: "gemini-3.5-flash-lite" },
+  claude: { keyNames: ["Vacilate_Esto_GEO_CLAUDE", "ANTHROPIC_API_KEY"], modelEnv: "GEO_ANTHROPIC_MODEL", defaultModel: "claude-sonnet-4-6" },
 };
 const MAX_ATTEMPTS = 5;
 const BUDGET_MS = 100_000;
 const CALL_TIMEOUT_MS = 60_000;
+const QUOTA_COOLDOWN_MS = 30 * 60_000;
+const INSUFFICIENT_QUOTA = "INSUFFICIENT_QUOTA · saldo";
 
 const Body = z.object({
   action: z.enum(["status", "collect"]),
@@ -41,6 +43,13 @@ class ProviderError extends Error {
 function providerFailure(status: number, raw: string): ProviderError {
   // El cuerpo solo se inspecciona para clasificar; nunca se devuelve, persiste ni registra.
   const detail = raw.toLowerCase();
+  // Solo códigos conocidos: ni cuerpos de error ni valores arbitrarios se persisten.
+  if (/\binsufficient_quota\b/.test(detail)) {
+    return new ProviderError({ code: "INSUFFICIENT_QUOTA", category: "saldo", permanent: true });
+  }
+  if (/\brate_limit_exceeded\b/.test(detail)) {
+    return new ProviderError({ code: "RATE_LIMIT_EXCEEDED", category: "cuota", permanent: true });
+  }
   let category = "solicitud";
   if (status === 429 || /quota|rate_limit|too many requests/.test(detail)) category = "cuota";
   else if (status === 402 || /insufficient_(?:funds|balance|credits)|balance|billing|payment_required|credit_balance/.test(detail)) category = "saldo";
@@ -65,6 +74,16 @@ function readProviderKey(platform: CollectedPlatform) {
     if (value) return { name, value };
   }
   return null;
+}
+
+async function quotaBlocked(admin: SupabaseClient, platform: CollectedPlatform, now = Date.now()) {
+  const { data, error } = await admin.from("geo_cells")
+    .select("id").eq("platform", platform).eq("source", "api")
+    .eq("error_message", INSUFFICIENT_QUOTA)
+    .gte("claimed_at", new Date(now - QUOTA_COOLDOWN_MS).toISOString())
+    .limit(1).maybeSingle();
+  // Si no se puede verificar la pausa, no arriesgar una llamada adicional.
+  return Boolean(error || data);
 }
 
 async function post(url: string, headers: Record<string, string>, body: unknown) {
@@ -157,7 +176,49 @@ const CALLERS: Record<CollectedPlatform, (key: string, model: string, prompt: st
   },
 };
 
-Deno.serve(async (req) => {
+// Pruebas locales integradas para mantener el cambio limitado a este archivo.
+if (Deno.env.get("GEO_COLLECT_SELF_TEST") === "1") {
+  const check = (condition: boolean) => { if (!condition) throw new Error("Safety check failed"); };
+  Deno.test("insufficient_quota se distingue y no expone el cuerpo", () => {
+    const failure = providerFailure(429, JSON.stringify({ error: { code: "insufficient_quota", message: "private-token" } }));
+    check(failure.safe.code === "INSUFFICIENT_QUOTA" && failure.safe.category === "saldo" && failure.safe.permanent);
+    check(!failure.message.includes("private-token"));
+  });
+  Deno.test("rate_limit_exceeded detiene la corrida sin activar pausa por saldo", () => {
+    const failure = providerFailure(429, '{"error":{"code":"rate_limit_exceeded"}}');
+    check(failure.safe.code === "RATE_LIMIT_EXCEEDED" && failure.safe.permanent);
+    check(failure.message !== INSUFFICIENT_QUOTA);
+  });
+  Deno.test("404 se clasifica como modelo y no se repite", () => {
+    const failure = providerFailure(404, "private-token");
+    check(failure.safe.category === "modelo" && failure.safe.permanent && !failure.message.includes("private-token"));
+  });
+  Deno.test("defaults y plataformas conservan la selección solicitada", () => {
+    check(PROVIDERS.claude.defaultModel === "claude-sonnet-4-6");
+    check(PROVIDERS.gemini.defaultModel === "gemini-3.5-flash-lite");
+    check(COLLECT_PLATFORMS.join(",") === "chatgpt,gemini,claude");
+    check(QUOTA_COOLDOWN_MS === 1_800_000);
+  });
+  for (const scenario of [
+    { name: "pausa al proveedor con saldo insuficiente reciente", age: 29 * 60_000, platform: "chatgpt", blocked: true },
+    { name: "permite reintentar después de 30 minutos", age: 31 * 60_000, platform: "chatgpt", blocked: false },
+    { name: "permite continuar a los otros proveedores", age: 60_000, platform: "claude", blocked: false },
+  ] as const) {
+    Deno.test(scenario.name, async () => {
+      const now = Date.parse("2026-12-19T22:38:00Z");
+      const row: Record<string, string> = { id: "test", platform: "chatgpt", source: "api", error_message: INSUFFICIENT_QUOTA, claimed_at: new Date(now - scenario.age).toISOString() };
+      let matches = true;
+      const query = {
+        select: () => query, limit: () => query,
+        eq: (field: string, value: string) => { matches &&= row[field] === value; return query; },
+        gte: (field: string, value: string) => { matches &&= row[field] >= value; return query; },
+        maybeSingle: async () => ({ data: matches ? { id: row.id } : null, error: null }),
+      };
+      const client = { from: () => query } as unknown as SupabaseClient;
+      check(await quotaBlocked(client, scenario.platform, now) === scenario.blocked);
+    });
+  }
+} else Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
 
@@ -216,6 +277,9 @@ Deno.serve(async (req) => {
     await Promise.all(active.map(async (platform) => {
       for (const cell of (cells ?? []).filter((c) => c.platform === platform)) {
         if (Date.now() - started > BUDGET_MS) { summary.skipped++; continue; }
+        // Persistido por proveedor, entre solicitudes y aun con cellId explícito.
+        // Se comprueba antes de cada reserva para observar fallos de otras corridas.
+        if (await quotaBlocked(admin, platform)) { summary.skipped++; break; }
         // Reserva atómica: si otra ejecución o una carga manual llegó antes, no se llama a la API.
         const { data: claimed } = await admin.from("geo_cells")
           .update({ status: "collecting", source: "api", claimed_at: new Date().toISOString(), attempts: cell.attempts + 1, error_message: null })
@@ -240,7 +304,7 @@ Deno.serve(async (req) => {
         } catch (e) {
           summary.errors++;
           const safe = safeError(e);
-          await admin.from("geo_cells").update({ status: "error", error_message: `${safe.code} · ${safe.category}` })
+          await admin.from("geo_cells").update({ status: "error", error_message: `${safe.code} · ${safe.category}`, claimed_at: new Date().toISOString() })
             .eq("id", cell.id).eq("status", "collecting");
           // Un 429 o un error permanente detiene este proveedor; los demás continúan.
           if (safe.permanent) break;
