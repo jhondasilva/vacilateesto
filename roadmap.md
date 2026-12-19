@@ -44,7 +44,7 @@
 - [x] Transcripciones estáticas de 298 episodios en /episodios/:videoId, archivo /episodios, HTML inicial estático en build, sitemap y pruebas
 - [ ] Tras publicar: confirmar que el hosting sirve el HTML estático de /episodios/:videoId y /invitados/:slug sin redirección — espera la publicación del usuario
 - [ ] Decidir si se restringe la lectura anónima de yt_transcript_chunks (hoy pública, incluida la columna embedding) — espera decisión del usuario
-- [ ] Regenerar transcripciones cuando haya episodios nuevos (node scripts/transcripts/build-transcripts.mjs) — espera nuevos episodios
+- [x] Regenerar transcripciones cuando haya episodios nuevos (node scripts/transcripts/build-transcripts.mjs) — espera nuevos episodios
 
 
 - [x] Observatorio edición 02: 50 fichas, métricas, filtro, visualización, CSV y SEO; preservar edición 01 íntegra
@@ -56,8 +56,8 @@
 - [x] Recolección por API preparada; pendiente de claves OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY y PERPLEXITY_API_KEY (las aporta el usuario).
 
 ## Temas SEO/GEO y buscador
-- [ ] Regenerar transcripciones estáticas desde yt_transcript_chunks (episodios públicos disponibles con texto).
-- [ ] /temas y páginas estáticas por tema con evidencia (marketing de influencia y otros), enlaces, canonical, sitemap, schema y HTML inicial.
-- [ ] Sinónimos y errores comunes en el buscador con acceso al tema o invitado canónico.
-- [ ] Pasajes verificables en /invitados/valentina-quintero y demás perfiles con evidencia.
-- [ ] Verificar build, móvil, enlaces y pruebas; guardar sin desplegar.
+- [x] Regenerar transcripciones estáticas desde yt_transcript_chunks (episodios públicos disponibles con texto).
+- [x] /temas y páginas estáticas por tema con evidencia (marketing de influencia y otros), enlaces, canonical, sitemap, schema y HTML inicial.
+- [x] Sinónimos y errores comunes en el buscador con acceso al tema o invitado canónico.
+- [x] Pasajes verificables en /invitados/valentina-quintero y demás perfiles con evidencia.
+- [x] Verificar build, móvil, enlaces y pruebas; guardar sin desplegar.

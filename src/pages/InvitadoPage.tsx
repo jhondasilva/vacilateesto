@@ -8,6 +8,8 @@ import { SITE } from "@/lib/seo";
 import { episodePath } from "@/lib/episodes";
 import { hasTranscript } from "@/lib/transcripts";
 import { GUESTS, guestBySlug, guestPath } from "@/data/guests";
+import PassageList from "@/components/PassageList";
+import { PASSAGES, TOPICS, topicPath } from "@/data/topics";
 
 const link =
   "underline decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
@@ -25,6 +27,9 @@ const InvitadoPage = () => {
   const companions = GUESTS.filter(
     (g) => g.slug !== guest.slug && g.episodes.some((e) => guest.episodes.some((mine) => mine.videoId === e.videoId)),
   );
+
+  const passages = PASSAGES.filter((p) => guest.episodes.some((e) => e.videoId === p.videoId) && hasTranscript(p.videoId));
+  const topics = TOPICS.filter((t) => passages.some((p) => p.topics.includes(t.slug)));
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -133,16 +138,40 @@ const InvitadoPage = () => {
           </div>
         </section>
 
+        {passages.length > 0 && (
+          <section aria-labelledby="pasajes-invitado" className="py-14 sm:py-16 border-b-4 border-foreground">
+            <div className="container mx-auto px-4 max-w-5xl">
+              <h2 id="pasajes-invitado" className="font-display font-black text-3xl sm:text-4xl tracking-[-0.035em] leading-tight mb-6">
+                Momentos de la conversación
+              </h2>
+              <PassageList passages={passages} />
+              {topics.length > 0 && (
+                <p className="font-body text-base text-foreground/85 mt-6" data-testid="temas-invitado">
+                  Temas relacionados:{" "}
+                  {topics.map((t, i) => (
+                    <span key={t.slug}>
+                      {i > 0 && (i === topics.length - 1 ? " y " : ", ")}
+                      <Link to={topicPath(t.slug)} className={link}>{t.name}</Link>
+                    </span>
+                  ))}
+                  .
+                </p>
+              )}
+            </div>
+          </section>
+        )}
+
         <section aria-labelledby="nota-ficha" className="py-12 sm:py-14">
           <div className="container mx-auto px-4 max-w-5xl">
             <h2 id="nota-ficha" className="font-display font-black text-2xl tracking-[-0.03em]">Cómo se armó esta ficha</h2>
             <p className="font-body text-base text-foreground/85 leading-relaxed mt-3 max-w-3xl">
-              Esta ficha se basa únicamente en los títulos públicos de los episodios. No es una biografía y no atribuye frases a
-              nadie. Para saber qué se dijo, mira el episodio o revisa su transcripción automática, que puede contener errores y no
-              identifica quién habla.
+              Esta ficha se basa en los títulos públicos de los episodios{passages.length > 0 ? " y en tramos revisados de su transcripción, resumidos con palabras propias y enlazados al minuto exacto" : ""}.
+              No es una biografía ni reproduce citas textuales. Para saber qué se dijo, mira el episodio o revisa su transcripción
+              automática, que puede contener errores y no identifica quién habla.
             </p>
             <p className="flex flex-wrap gap-x-6 gap-y-2 font-body text-base mt-5">
               <Link to="/invitados" className={`font-semibold ${link}`}>Todos los invitados</Link>
+              <Link to="/temas" className={`font-semibold ${link}`}>Temas</Link>
               <Link to="/episodios" className={`font-semibold ${link}`}>Episodios con transcripción</Link>
               <Link to="/hosts" className={`font-semibold ${link}`}>Hosts de Vacílate Esto</Link>
             </p>

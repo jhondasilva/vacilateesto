@@ -80,6 +80,8 @@ const EpisodePage = lazyPage(() => import("./pages/EpisodePage"));
 const Episodios = lazyPage(() => import("./pages/Episodios"));
 const Invitados = lazyPage(() => import("./pages/Invitados"));
 const InvitadoPage = lazyPage(() => import("./pages/InvitadoPage"));
+const Temas = lazyPage(() => import("./pages/Temas"));
+const TemaPage = lazyPage(() => import("./pages/TemaPage"));
 
 const queryClient = new QueryClient();
 
@@ -127,6 +129,8 @@ const App = () => (
             <Route path="/episodios/:videoId" element={<EpisodePage />} />
             <Route path="/invitados" element={<Invitados />} />
             <Route path="/invitados/:slug" element={<InvitadoPage />} />
+            <Route path="/temas" element={<Temas />} />
+            <Route path="/temas/:slug" element={<TemaPage />} />
             <Route path="/hosts" element={<Hosts />} />
             <Route path="/lab/hosts" element={<Navigate to="/hosts" replace />} />
             <Route path="/lab/host" element={<Navigate to="/hosts" replace />} />

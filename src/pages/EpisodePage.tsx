@@ -11,6 +11,7 @@ import { episodeJsonLd, isValidVideoId, type PublicEpisode } from "@/lib/episode
 import EpisodeTranscript from "@/components/EpisodeTranscript";
 import { formatDuration, hasTranscript, parseTranscript, transcriptUrl, type TranscriptSegment } from "@/lib/transcripts";
 import { guestPath, guestsForEpisode } from "@/data/guests";
+import { topicPath, topicsForEpisode } from "@/data/topics";
 
 const NO_SEGMENTS: TranscriptSegment[] = [];
 
@@ -58,6 +59,7 @@ const EpisodePage = () => {
   const segments = transcript.data ?? NO_SEGMENTS;
   const transcriptText = useMemo(() => segments.map(([, t]) => t).join(" "), [segments]);
   const guests = guestsForEpisode(videoId);
+  const topics = topicsForEpisode(videoId);
 
   if (state === "missing") return <NotFound />;
 
@@ -133,6 +135,17 @@ const EpisodePage = () => {
                   <span key={g.slug}>
                     {i > 0 && (i === guests.length - 1 ? " y " : ", ")}
                     <Link to={guestPath(g.slug)} className="font-semibold text-primary underline underline-offset-4 hover:text-foreground">{g.name}</Link>
+                  </span>
+                ))}
+              </p>
+            )}
+            {topics.length > 0 && (
+              <p className="mb-6 font-body text-foreground/90" data-testid="temas-episodio">
+                <span className="font-display font-black">Temas relacionados: </span>
+                {topics.map((t, i) => (
+                  <span key={t.slug}>
+                    {i > 0 && (i === topics.length - 1 ? " y " : ", ")}
+                    <Link to={topicPath(t.slug)} className="font-semibold text-primary underline underline-offset-4 hover:text-foreground">{t.name}</Link>
                   </span>
                 ))}
               </p>

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { findSearchShortcuts } from "@/lib/searchShortcuts";
+import { TOPICS, topicPath } from "@/data/topics";
 import { episodePath, isValidVideoId } from "@/lib/episodes";
 import {
   Search,
@@ -357,6 +359,31 @@ const Buscador = () => {
                 </div>
               )}
             </form>
+
+            {(() => {
+              const shortcuts = findSearchShortcuts(query);
+              return (
+                <div className="mt-5 text-center" aria-live="polite" data-testid="accesos-buscador">
+                  {shortcuts.length > 0 ? (
+                    <p className="font-body text-sm">
+                      <span className="text-muted-foreground mr-2">Acceso directo:</span>
+                      {shortcuts.map((s) => (
+                        <Link key={s.path} to={s.path} className="inline-flex items-center mx-1 my-1 px-3 py-1.5 rounded-full border-2 border-foreground bg-card font-semibold hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                          {s.kind === "tema" ? "Tema" : "Invitado"}: {s.label}
+                        </Link>
+                      ))}
+                    </p>
+                  ) : !submittedQuery && (
+                    <p className="font-body text-sm">
+                      <span className="text-muted-foreground mr-2">Temas:</span>
+                      {TOPICS.map((t) => (
+                        <Link key={t.slug} to={topicPath(t.slug)} className="inline-block mx-1.5 my-1 font-semibold underline underline-offset-4 hover:text-primary">{t.name}</Link>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
 
             <div className="flex gap-2 mt-6 justify-center">
               {([

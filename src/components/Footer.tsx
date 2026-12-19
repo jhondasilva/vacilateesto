@@ -101,6 +101,7 @@ const Footer = ({ locale = "es" }: { locale?: "es" | "en" }) => {
         { label: "Media Kit", href: "/media-kit" },
         { label: "Hosts", href: "/hosts" },
         { label: "Invitados", href: "/invitados" },
+        { label: "Temas", href: "/temas" },
         { label: "Episodios y transcripciones", href: "/episodios" },
         { label: "Historia", href: "/historia" },
         { label: "Observatorio · 50 podcasts", href: "/observatorio" },

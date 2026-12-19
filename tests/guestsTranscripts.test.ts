@@ -73,8 +73,8 @@ describe("Transcripciones", () => {
     expect(out.map(([, t]) => t).join(" ")).toBe("a b c d e f g h i j");
   });
 
-  test("298 archivos con solo id, tiempos y texto, en orden", () => {
-    expect(index).toHaveLength(298);
+  test("321 archivos con solo id, tiempos y texto, en orden", () => {
+    expect(index).toHaveLength(321);
     const files = readdirSync("public/transcripciones").filter((f) => f.endsWith(".json"));
     expect(files.sort()).toEqual(index.map((e) => `${e.id}.json`).sort());
     for (const e of index) {
@@ -112,7 +112,7 @@ describe("HTML inicial estático", () => {
 
   test("cada página estática tiene un canonical propio, un JSON-LD y el texto en el HTML", () => {
     const pages = buildStaticPages(process.cwd());
-    expect(pages.length).toBe(2 + 23 + 298);
+    expect(pages.length).toBe(2 + 23 + 321 + 1 + 5);
     expect(pages.length).toBeLessThanOrEqual(MAX_STATIC_PAGES);
     expect(new Set(pages.map((p) => p.canonical)).size).toBe(pages.length);
     const ep = pages.find((p) => p.path === "/episodios/BCbXYHqvxMY")!;
@@ -126,6 +126,7 @@ describe("HTML inicial estático", () => {
     expect(html).toContain("<title>El cine que conocías ya no existe Ft. Jorge Roig | Vacílate Esto</title>");
     expect(html).not.toMatch(/embedding|speaker/i);
     const guest = renderStaticPage(template, pages.find((p) => p.path === "/invitados/marjori-haddad")!);
-    expect(guest.match(/href="\/episodios\//g)).toHaveLength(3);
+    // Tres episodios más el enlace de evidencia de un pasaje.
+    expect(guest.match(/href="\/episodios\//g)).toHaveLength(4);
   });
 });
