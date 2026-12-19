@@ -49,3 +49,15 @@
 
 - [x] Observatorio edición 02: 50 fichas, métricas, filtro, visualización, CSV y SEO; preservar edición 01 íntegra
 - [x] Verificar descarga, móvil, regresiones y build estático de invitados/transcripciones sin modificarlos ni desplegar
+
+## Monitor GEO privado (/admin/geo)
+- [x] Tablas privadas, 20 preguntas fijas, 80 celdas por mes, historial y apertura mensual automática.
+- [x] Tablero, editor de celdas, detección automática, CSV, enlace en administración.
+- [x] Recolección por API preparada; pendiente de claves OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY y PERPLEXITY_API_KEY (las aporta el usuario).
+
+## Temas SEO/GEO y buscador
+- [ ] Regenerar transcripciones estáticas desde yt_transcript_chunks (episodios públicos disponibles con texto).
+- [ ] /temas y páginas estáticas por tema con evidencia (marketing de influencia y otros), enlaces, canonical, sitemap, schema y HTML inicial.
+- [ ] Sinónimos y errores comunes en el buscador con acceso al tema o invitado canónico.
+- [ ] Pasajes verificables en /invitados/valentina-quintero y demás perfiles con evidencia.
+- [ ] Verificar build, móvil, enlaces y pruebas; guardar sin desplegar.
