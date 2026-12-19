@@ -48,3 +48,6 @@ verify_jwt = true
 
 [functions.geo-collect]
 verify_jwt = false
+
+[functions.yt-captions]
+verify_jwt = false

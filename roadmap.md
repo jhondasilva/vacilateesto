@@ -61,3 +61,9 @@
 - [x] Sinónimos y errores comunes en el buscador con acceso al tema o invitado canónico.
 - [x] Pasajes verificables en /invitados/valentina-quintero y demás perfiles con evidencia.
 - [x] Verificar build, móvil, enlaces y pruebas; guardar sin desplegar.
+
+## Actualización automática de YouTube (/buscador)
+- [x] Catálogo del canal oficial con paginación completa, sincronización diaria, reconciliación semanal y acceso protegido; reconciliación ejecutada (1.777 → 2.069 videos).
+- [x] Importador administrativo de subtítulos VTT/SRT, worker local de respaldo, cobertura en el panel de salud y transcripciones nuevas visibles en /episodios.
+- [ ] Cargar subtítulos de los 2 episodios largos y 611 shorts pendientes — el servidor no puede leerlos de YouTube; espera archivos del usuario o corridas del worker local.
+

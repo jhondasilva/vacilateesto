@@ -137,3 +137,41 @@ Para indexar automáticamente los videos nuevos que vayas subiendo, podés:
 
 - Correr `python ingest.py --limit 5` cada semana en `cron`/`launchd` de tu Mac.
 - O migrar el script a un VPS pequeño ($5/mes Railway/Fly.io).
+
+---
+
+## Subtítulos reales sin transcribir audio (importador y worker de respaldo)
+
+El catálogo del canal oficial se actualiza solo en el servidor: cada día busca videos
+nuevos y cada domingo recorre todo el historial. Lo que el servidor **no** puede hacer
+es leer los subtítulos: YouTube responde con una verificación a los servidores y la
+descarga oficial de subtítulos exige iniciar sesión como dueño del canal.
+
+Por eso los subtítulos entran por dos vías, ambas con el mismo control en el servidor
+(solo administradores, solo videos del catálogo, nunca se reemplaza una transcripción):
+
+1. **Panel** `/dashboard/admin/ingest-health` → «Importar subtítulos (VTT o SRT)».
+   Sube en lote los archivos descargados de YouTube Studio. El nombre debe empezar con
+   el id del video: `FYSpRYOxkZw.es.vtt`.
+2. **Worker local** `captions_worker.py` (este equipo sí puede ver los subtítulos):
+
+```bash
+# archivos oficiales ya descargados
+python captions_worker.py --dir ./subtitulos
+
+# descargar solo subtítulos (sin audio ni video) de los pendientes y subirlos
+python captions_worker.py --fetch --limit 40
+python captions_worker.py --fetch --kind podcast --dry-run   # solo revisar
+```
+
+En `.env` agrega el usuario administrador del panel:
+
+```env
+ADMIN_EMAIL=...
+ADMIN_PASSWORD=...
+```
+
+Para dejarlo diario, programa `run-captions.sh` con cron o launchd (ejemplo dentro
+del archivo). Cada video se intenta como máximo 3 veces (`.captions_state.json`) y,
+si YouTube pide una verificación, el worker se detiene sin insistir. No usa Gemini
+ni genera costos.

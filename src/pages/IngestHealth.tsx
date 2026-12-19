@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useBrandAuth } from "@/hooks/useBrandAuth";
 import { toast } from "sonner";
+import TranscriptCoverage from "@/components/ingest/TranscriptCoverage";
 
 type LogRow = {
   id: string;
@@ -26,6 +27,11 @@ const STATUS_STYLES: Record<string, { label: string; icon: any; cls: string }> =
   error: { label: "Error", icon: XCircle, cls: "bg-destructive/15 text-destructive border-destructive/30" },
   corruption_alert: { label: "Alerta corrupción", icon: AlertTriangle, cls: "bg-amber-500/15 text-amber-700 border-amber-500/30" },
   reingest_queued: { label: "Encolado", icon: RefreshCcw, cls: "bg-sky-500/15 text-sky-700 border-sky-500/30" },
+  catalog_sync: { label: "Catálogo sincronizado", icon: RefreshCcw, cls: "bg-sky-500/15 text-sky-700 border-sky-500/30" },
+  catalog_sync_started: { label: "Inicio de sincronización", icon: Activity, cls: "bg-muted text-foreground border-border" },
+  catalog_new: { label: "Video nuevo", icon: CheckCircle2, cls: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30" },
+  catalog_unavailable: { label: "Ya no es público", icon: AlertTriangle, cls: "bg-amber-500/15 text-amber-700 border-amber-500/30" },
+  catalog_restored: { label: "Vuelve a ser público", icon: CheckCircle2, cls: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30" },
 };
 
 function fmtDate(iso: string) {
@@ -170,6 +176,8 @@ const IngestHealth = () => {
           <KPI label="Chunks recortados" value={stats.chunksTrunc} tone={stats.chunksTrunc > 0 ? "warn" : "neutral"} />
           <KPI label="Videos afectados" value={stats.affectedVideos} tone={stats.affectedVideos > 0 ? "warn" : "neutral"} />
         </div>
+
+        <TranscriptCoverage onChanged={load} />
 
         {/* Alerts section */}
         {stats.alerts > 0 && (

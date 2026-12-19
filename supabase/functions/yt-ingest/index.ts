@@ -1,209 +1,197 @@
-// deno-lint-ignore-file no-explicit-any
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+// Catálogo de YouTube del buscador: solo el canal oficial, solo metadatos.
+// - incremental (diaria): lee las páginas más recientes y sigue mientras aparezcan videos desconocidos.
+// - reconcile (semanal o manual): recorre todo el historial sin tope y revisa disponibilidad.
+// Acceso: administrador verificado o pase de un solo uso del programador.
+// Nunca borra filas ni toca transcripciones; las ausencias solo se marcan con la lista completa
+// y cada video confirmado uno a uno.
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { z } from "npm:zod@3";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { authorizeYt, serviceClient } from "../_shared/ytAuth.ts";
+import {
+  availabilityDecision, OFFICIAL_CHANNEL_ID, OFFICIAL_UPLOADS_PLAYLIST, shouldContinueIncremental, toCatalogRow, type CatalogRow,
+} from "../_shared/ytCatalog.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+const API = "https://www.googleapis.com/youtube/v3";
+const MAX_PAGES = 400; // 20.000 videos: tope de seguridad, no de catálogo
+const MIN_GAP_MS = 3 * 60_000;
 
-const YOUTUBE_API_KEY = Deno.env.get("YOUTUBE_API_KEY")!;
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-const CHANNEL_HANDLE = "Vacilateestopodcast";
-const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
-  auth: { persistSession: false },
+const Body = z.object({
+  mode: z.enum(["incremental", "reconcile"]).default("incremental"),
+  dryRun: z.boolean().optional(),
+  ticket: z.string().uuid().optional(),
 });
 
-// Parse ISO 8601 duration (e.g. PT1H2M3S) to seconds
-function isoDurationToSeconds(iso: string): number {
-  const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-  if (!m) return 0;
-  const h = parseInt(m[1] || "0", 10);
-  const min = parseInt(m[2] || "0", 10);
-  const s = parseInt(m[3] || "0", 10);
-  return h * 3600 + min * 60 + s;
-}
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
-async function getUploadsPlaylistId(): Promise<string> {
-  const tryUrls = [
-    `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forHandle=@${CHANNEL_HANDLE}&key=${YOUTUBE_API_KEY}`,
-    `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forHandle=${CHANNEL_HANDLE}&key=${YOUTUBE_API_KEY}`,
-    `https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&q=${encodeURIComponent(CHANNEL_HANDLE)}&maxResults=1&key=${YOUTUBE_API_KEY}`,
-  ];
-  for (let i = 0; i < tryUrls.length; i++) {
-    const r = await fetch(tryUrls[i]);
-    const j = await r.json();
-    console.log(`channels attempt ${i}:`, r.status, JSON.stringify(j).slice(0, 300));
-    if (!r.ok) continue;
-    let id = j.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
-    if (!id && j.items?.[0]?.id?.channelId) {
-      // search returned a channelId — fetch its uploads playlist
-      const channelId = j.items[0].id.channelId;
-      const r2 = await fetch(
-        `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${channelId}&key=${YOUTUBE_API_KEY}`,
-      );
-      const j2 = await r2.json();
-      id = j2.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
-    }
-    if (id) return id;
+// deno-lint-ignore no-explicit-any
+async function yt(path: string, params: Record<string, string>): Promise<any> {
+  const key = Deno.env.get("YOUTUBE_API_KEY");
+  if (!key) throw new Error("YOUTUBE_API_KEY missing");
+  const url = `${API}/${path}?${new URLSearchParams({ ...params, key })}`;
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+    if (res.ok) return await res.json();
+    // Reintento acotado solo ante fallos transitorios; nunca ante cuota o permisos.
+    if (attempt < 2 && res.status >= 500) { await new Promise((r) => setTimeout(r, 800 * (attempt + 1))); continue; }
+    const detail = await res.json().catch(() => null);
+    throw new Error(`${path} HTTP ${res.status}: ${detail?.error?.errors?.[0]?.reason ?? "error"}`);
   }
-  throw new Error("uploads playlist not found for channel");
 }
 
-async function listAllVideoIds(playlistId: string, max = 1000): Promise<string[]> {
-  const ids: string[] = [];
-  let pageToken: string | undefined;
-  while (ids.length < max) {
-    const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${playlistId}&key=${YOUTUBE_API_KEY}${
-      pageToken ? `&pageToken=${pageToken}` : ""
-    }`;
-    const r = await fetch(url);
-    const j = await r.json();
-    if (!r.ok) throw new Error(`playlistItems.list failed: ${JSON.stringify(j)}`);
-    for (const it of j.items || []) {
-      const vid = it.contentDetails?.videoId;
-      if (vid) ids.push(vid);
-    }
-    pageToken = j.nextPageToken;
-    if (!pageToken) break;
+async function loadCatalog(admin: SupabaseClient): Promise<Map<string, boolean>> {
+  const map = new Map<string, boolean>();
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await admin.from("yt_videos").select("video_id, is_available").order("video_id").range(from, from + 999);
+    if (error) throw error;
+    for (const r of data ?? []) map.set(r.video_id, r.is_available);
+    if (!data || data.length < 1000) break;
   }
-  return ids;
+  return map;
 }
 
-async function fetchVideoDetails(videoIds: string[]): Promise<any[]> {
+// deno-lint-ignore no-explicit-any
+async function videoDetails(ids: string[], part: string): Promise<any[]> {
+  // deno-lint-ignore no-explicit-any
   const out: any[] = [];
-  for (let i = 0; i < videoIds.length; i += 50) {
-    const batch = videoIds.slice(i, i + 50);
-    const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${batch.join(",")}&key=${YOUTUBE_API_KEY}`;
-    const r = await fetch(url);
-    const j = await r.json();
-    if (!r.ok) throw new Error(`videos.list failed: ${JSON.stringify(j)}`);
-    out.push(...(j.items || []));
+  for (let i = 0; i < ids.length; i += 50) {
+    const j = await yt("videos", { part, id: ids.slice(i, i + 50).join(","), maxResults: "50" });
+    out.push(...(j.items ?? []));
   }
   return out;
 }
 
-// Transcripts are produced by the local Python worker (scripts/youtube-search/ingest.py),
-// which uses Lovable AI Gemini to transcribe the audio and uploads chunks directly to the DB.
-// This edge function only refreshes catalog metadata.
+async function sync(admin: SupabaseClient, mode: "incremental" | "reconcile", dryRun: boolean, actor: string) {
+  const startedAt = Date.now();
+  const channel = await yt("channels", { part: "contentDetails", id: OFFICIAL_CHANNEL_ID });
+  const uploads = channel.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+  if (uploads !== OFFICIAL_UPLOADS_PLAYLIST) throw new Error("uploads playlist mismatch");
 
-async function logIngest(
-  videoId: string | null,
-  status: string,
-  message: string,
-  metadata: any = {},
-) {
-  await supabase.from("yt_ingest_log").insert({
-    video_id: videoId,
-    status,
-    message,
-    metadata,
-  });
-}
+  const catalog = await loadCatalog(admin);
+  const before = catalog.size;
 
-async function processVideo(v: any, kind: "podcast" | "short"): Promise<string> {
-  const videoId = v.id;
-  const title = v.snippet?.title || "(sin título)";
-  const description = v.snippet?.description || "";
-  const publishedAt = v.snippet?.publishedAt;
-  const thumb =
-    v.snippet?.thumbnails?.maxres?.url ||
-    v.snippet?.thumbnails?.high?.url ||
-    v.snippet?.thumbnails?.default?.url;
-  const duration = isoDurationToSeconds(v.contentDetails?.duration || "PT0S");
-  const views = parseInt(v.statistics?.viewCount || "0", 10);
+  // 1. Lista de subidas, de la más reciente a la más antigua.
+  const listed: string[] = [];
+  const listedSet = new Set<string>();
+  let pages = 0, pageToken: string | undefined, reportedTotal: number | null = null, listingComplete = false;
+  while (pages < MAX_PAGES) {
+    const j = await yt("playlistItems", { part: "contentDetails", playlistId: uploads, maxResults: "50", ...(pageToken ? { pageToken } : {}) });
+    pages++;
+    if (typeof j.pageInfo?.totalResults === "number") reportedTotal = j.pageInfo.totalResults;
+    let unknown = 0;
+    for (const it of j.items ?? []) {
+      const id = it.contentDetails?.videoId;
+      if (!id || listedSet.has(id)) continue;
+      listedSet.add(id); listed.push(id);
+      if (!catalog.has(id)) unknown++;
+    }
+    pageToken = j.nextPageToken;
+    if (!pageToken) { listingComplete = true; break; }
+    if (mode === "incremental" && !shouldContinueIncremental(pages, unknown)) break;
+  }
 
-  // Upsert video metadata
-  const { error: upErr } = await supabase
-    .from("yt_videos")
-    .upsert(
-      {
-        video_id: videoId,
-        title,
-        description,
-        published_at: publishedAt,
-        duration_seconds: duration,
-        thumbnail_url: thumb,
-        kind,
-        view_count: views,
-      },
-      { onConflict: "video_id" },
-    );
-  if (upErr) throw upErr;
+  // 2. Metadatos: todo lo listado en la reconciliación; en la diaria, lo listado en esta corrida.
+  const details = await videoDetails(listed, "snippet,contentDetails,statistics,status");
+  const rows: CatalogRow[] = [];
+  const publicIds = new Set<string>();
+  let notReady = 0;
+  for (const v of details) {
+    const row = toCatalogRow(v);
+    if (row) { rows.push(row); publicIds.add(row.video_id); } else notReady++;
+  }
+  const newRows = rows.filter((r) => !catalog.has(r.video_id));
 
-  // Catalog only — transcription is handled by the local Python worker.
-  await logIngest(videoId, "catalog_updated", `${kind} metadata refreshed`);
-  return "catalog updated";
+  let inserted = 0, updated = 0;
+  const insertedIds: string[] = [];
+  if (!dryRun) {
+    for (let i = 0; i < rows.length; i += 200) {
+      const { data, error } = await admin.rpc("yt_catalog_upsert", { p_rows: rows.slice(i, i + 200) });
+      if (error) throw error;
+      inserted += data?.inserted ?? 0; updated += data?.updated ?? 0;
+      insertedIds.push(...((data?.inserted_ids ?? []) as string[]));
+    }
+  }
+
+  // 3. Disponibilidad: solo en la reconciliación y solo con la lista completa.
+  let markedUnavailable: string[] = [], restored: string[] = [], publicNotListed: string[] = [], availabilityReason = "no_aplica";
+  if (mode === "reconcile") {
+    const missing = [...catalog].filter(([id, available]) => available && !listedSet.has(id)).map(([id]) => id);
+    let confirmedGone: string[] = [];
+    if (listingComplete && missing.length) {
+      const still = new Set((await videoDetails(missing, "status")).filter((v) => v.status?.privacyStatus === "public").map((v) => v.id as string));
+      confirmedGone = missing.filter((id) => !still.has(id));
+      // Públicos pero fuera de la lista de subidas del canal: se informan, no se modifican.
+      publicNotListed = missing.filter((id) => still.has(id));
+    }
+    const decision = availabilityDecision({
+      listingComplete, listedCount: listed.length, reportedTotal,
+      catalogAvailable: [...catalog.values()].filter(Boolean).length, confirmedGone,
+    });
+    availabilityReason = decision.reason;
+    markedUnavailable = decision.mark;
+    // Vuelven a estar disponibles los que YouTube lista hoy como públicos y terminados.
+    restored = listingComplete ? [...catalog].filter(([id, available]) => !available && publicIds.has(id)).map(([id]) => id) : [];
+    if (!dryRun) {
+      if (markedUnavailable.length) { const { error } = await admin.rpc("yt_catalog_set_availability", { p_ids: markedUnavailable, p_available: false }); if (error) throw error; }
+      if (restored.length) { const { error } = await admin.rpc("yt_catalog_set_availability", { p_ids: restored, p_available: true }); if (error) throw error; }
+    }
+  }
+
+  const summary = {
+    mode, dry_run: dryRun, actor, pages, listed: listed.length, reported_total: reportedTotal, listing_complete: listingComplete,
+    catalog_before: before, new_found: newRows.length, inserted, updated, not_ready: notReady,
+    new_shorts: newRows.filter((r) => r.kind === "short").length, new_long: newRows.filter((r) => r.kind === "podcast").length,
+    marked_unavailable: markedUnavailable.length, restored_available: restored.length, availability: availabilityReason,
+    public_not_listed: publicNotListed.length,
+    ms: Date.now() - startedAt,
+  };
+  if (!dryRun) {
+    const logs = [
+      { video_id: null, status: "catalog_sync", message: `${mode}: ${listed.length} listados, ${inserted} nuevos, ${updated} actualizados`, metadata: summary },
+      ...insertedIds.map((id) => ({ video_id: id, status: "catalog_new", message: "Video nuevo en el catálogo", metadata: { mode } })),
+      ...markedUnavailable.map((id) => ({ video_id: id, status: "catalog_unavailable", message: "Ya no es público en YouTube (confirmado)", metadata: { mode } })),
+      ...restored.map((id) => ({ video_id: id, status: "catalog_restored", message: "Vuelve a ser público en YouTube", metadata: { mode } })),
+    ];
+    for (let i = 0; i < logs.length; i += 200) await admin.from("yt_ingest_log").insert(logs.slice(i, i + 200));
+  }
+  return { ...summary, marked_unavailable_ids: markedUnavailable, restored_ids: restored, public_not_listed_ids: publicNotListed };
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
-  }
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
+  const parsed = Body.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return json({ error: "invalid body", fields: parsed.error.flatten().fieldErrors }, 400);
+  const { mode, ticket } = parsed.data;
+  const dryRun = parsed.data.dryRun === true;
+
+  const admin = serviceClient();
+  const caller = await authorizeYt(req, admin, ticket, true);
+  if (!caller.ok) return json({ error: caller.error }, caller.status);
+
+  const fail = async (e: unknown) => {
+    const message = (e instanceof Error ? e.message : String(e)).slice(0, 300);
+    console.error("yt-ingest", message);
+    if (!dryRun) await admin.from("yt_ingest_log").insert({ video_id: null, status: "error", message: `Sincronización de catálogo (${mode}): ${message}`, metadata: { mode } });
+  };
+
   try {
-    if (!YOUTUBE_API_KEY) throw new Error("YOUTUBE_API_KEY missing");
-
-    const body = await req.json().catch(() => ({}));
-    const limit = Math.min(parseInt(body.limit || "10", 10), 50);
-    const includeShorts = body.includeShorts !== false;
-    const onlyNew = body.onlyNew !== false;
-
-    const playlistId = await getUploadsPlaylistId();
-    const allIds = await listAllVideoIds(playlistId, 1000);
-    console.log(`playlist ${playlistId} → ${allIds.length} ids`);
-
-    let toFetch = allIds;
-    if (onlyNew) {
-      const { data: existing } = await supabase
-        .from("yt_videos")
-        .select("video_id, indexed_at");
-      const indexedSet = new Set(
-        (existing || []).filter((v: any) => v.indexed_at).map((v: any) => v.video_id),
-      );
-      toFetch = allIds.filter((id) => !indexedSet.has(id));
+    if (!dryRun) {
+      // Evita corridas duplicadas seguidas (doble clic o reintento del programador).
+      const { data: recent } = await admin.from("yt_ingest_log").select("id").in("status", ["catalog_sync", "catalog_sync_started"])
+        .gte("created_at", new Date(Date.now() - MIN_GAP_MS).toISOString()).limit(1);
+      if (recent?.length) return json({ skipped: true, reason: "sincronización reciente" }, 409);
+      await admin.from("yt_ingest_log").insert({ video_id: null, status: "catalog_sync_started", message: `Inicio de sincronización (${mode})`, metadata: { mode, actor: caller.actor } });
     }
-    toFetch = toFetch.slice(0, limit);
-
-    if (toFetch.length === 0) {
-      return new Response(
-        JSON.stringify({ ok: true, processed: 0, message: "nothing new" }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
+    if (caller.scheduled && !dryRun) {
+      // deno-lint-ignore no-explicit-any
+      (globalThis as any).EdgeRuntime?.waitUntil(sync(admin, mode, dryRun, caller.actor).catch(fail));
+      return json({ accepted: true, mode }, 202);
     }
-
-    const details = await fetchVideoDetails(toFetch);
-    console.log(`details fetched: ${details.length}, toFetch: ${toFetch.length}`);
-    const results: any[] = [];
-    for (const v of details) {
-      const dur = isoDurationToSeconds(v.contentDetails?.duration || "PT0S");
-      const kind: "podcast" | "short" = dur > 0 && dur <= 180 ? "short" : "podcast";
-      console.log(`video ${v.id} duration=${dur}s kind=${kind}`);
-      if (kind === "short" && !includeShorts) continue;
-      try {
-        const msg = await processVideo(v, kind);
-        results.push({ video_id: v.id, kind, result: msg });
-      } catch (e: any) {
-        const errMsg = e?.message || String(e);
-        await logIngest(v.id, "error", errMsg);
-        results.push({ video_id: v.id, kind, error: errMsg });
-      }
-    }
-
-    return new Response(
-      JSON.stringify({ ok: true, processed: results.length, results }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } },
-    );
-  } catch (e: any) {
-    console.error("yt-ingest fatal", e);
-    return new Response(
-      JSON.stringify({ ok: false, error: e?.message || String(e) }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      },
-    );
+    return json(await sync(admin, mode, dryRun, caller.actor));
+  } catch (e) {
+    await fail(e);
+    return json({ error: "sync failed" }, 500);
   }
 });

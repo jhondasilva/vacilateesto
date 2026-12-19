@@ -29,6 +29,13 @@
       "when": 1797715647157,
       "tag": "0003_geo_monitor",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797716963699,
+      "tag": "0004_yt_auto_update",
+      "breakpoints": true
     }
   ]
 }

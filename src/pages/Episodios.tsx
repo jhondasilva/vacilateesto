@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
 import { Link, useSearchParams } from "react-router-dom";
 import { FileText, Search, Users } from "lucide-react";
@@ -8,6 +9,7 @@ import { SITE } from "@/lib/seo";
 import { episodePath } from "@/lib/episodes";
 import { TRANSCRIPT_INDEX, foldText, formatDuration, formatEpisodeDate } from "@/lib/transcripts";
 import { guestPath, guestsForEpisode } from "@/data/guests";
+import { fetchNewTranscriptEpisodes } from "@/lib/liveTranscripts";
 
 const URL_PAGE = `${SITE}/episodios`;
 const COUNT = TRANSCRIPT_INDEX.length;
@@ -21,7 +23,11 @@ const Episodios = () => {
   const [params, setParams] = useSearchParams();
   const q = params.get("q") ?? "";
   const needle = foldText(q.trim());
-  const folded = useMemo(() => TRANSCRIPT_INDEX.map((e) => foldText(e.title)), []);
+  // Episodios con transcripción publicada después de generar el archivo estático.
+  const fresh = useQuery({ queryKey: ["episodios-nuevos"], queryFn: fetchNewTranscriptEpisodes, staleTime: 5 * 60_000 });
+  const episodes = useMemo(() => (fresh.data?.length ? [...fresh.data, ...TRANSCRIPT_INDEX].sort((a, b) => b.date.localeCompare(a.date)) : TRANSCRIPT_INDEX), [fresh.data]);
+  const total = episodes.length;
+  const folded = useMemo(() => episodes.map((e) => foldText(e.title)), [episodes]);
   const visible = folded.map((t) => !needle || t.includes(needle));
   const shown = visible.filter(Boolean).length;
 
@@ -86,7 +92,7 @@ const Episodios = () => {
               Episodios con <span className="italic text-primary">transcripción</span>
             </h1>
             <p className="font-body text-background/80 text-base sm:text-xl leading-relaxed mt-6 max-w-3xl">
-              {COUNT} episodios largos de Vacílate Esto con su texto completo y marcas de tiempo que llevan al momento exacto en
+              {total} episodios largos de Vacílate Esto con su texto completo y marcas de tiempo que llevan al momento exacto en
               YouTube. Las transcripciones son automáticas: pueden tener errores y no identifican quién habla.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
@@ -128,12 +134,12 @@ const Episodios = () => {
                 </div>
               </div>
               <p role="status" aria-live="polite" className="font-display font-black text-sm" data-testid="contador-episodios">
-                Mostrando {shown} de {COUNT} episodios
+                Mostrando {shown} de {total} episodios
               </p>
             </div>
 
             <ol className="mt-6 divide-y-2 divide-foreground/10 border-y-4 border-foreground" data-testid="lista-episodios">
-              {TRANSCRIPT_INDEX.map((e, i) => {
+              {episodes.map((e, i) => {
                 const guests = guestsForEpisode(e.id);
                 return (
                   <li key={e.id} hidden={!visible[i]} className="py-4">
@@ -143,8 +149,7 @@ const Episodios = () => {
                     <p className="font-body text-sm text-muted-foreground mt-1.5">
                       <time dateTime={e.date}>{formatEpisodeDate(e.date)}</time>
                       {e.duration ? <> · {formatDuration(e.duration)}</> : null}
-                      {" · "}
-                      {e.words.toLocaleString("es-VE")} palabras transcritas
+                      {e.words > 0 ? <>{" · "}{e.words.toLocaleString("es-VE")} palabras transcritas</> : <>{" · "}transcripción nueva</>}
                     </p>
                     {guests.length > 0 && (
                       <p className="font-body text-sm mt-1.5">

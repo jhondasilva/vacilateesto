@@ -1083,6 +1083,22 @@ export type Database = {
         }
         Relationships: []
       }
+      yt_job_tickets: {
+        Row: {
+          created_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
       yt_speaker_snapshots: {
         Row: {
           id: string
@@ -1349,6 +1365,12 @@ export type Database = {
         }[]
       }
       user_has_brand_access: { Args: { _brand_id: string }; Returns: boolean }
+      yt_catalog_set_availability: {
+        Args: { p_available: boolean; p_ids: string[] }
+        Returns: number
+      }
+      yt_catalog_upsert: { Args: { p_rows: Json }; Returns: Json }
+      yt_consume_job_ticket: { Args: { p_ticket: string }; Returns: boolean }
       yt_episode_speaker_compare: {
         Args: { p_label: string }
         Returns: {
@@ -1374,6 +1396,44 @@ export type Database = {
           turns: number
           video_id: string
           words: number
+        }[]
+      }
+      yt_import_transcript: {
+        Args: {
+          p_actor: string
+          p_chunks: Json
+          p_hash: string
+          p_source: string
+          p_video_id: string
+        }
+        Returns: string
+      }
+      yt_issue_job_ticket: { Args: Record<PropertyKey, never>; Returns: string }
+      yt_pending_transcripts: {
+        Args: { p_limit: number }
+        Returns: {
+          duration_seconds: number
+          kind: string
+          published_at: string
+          title: string
+          video_id: string
+        }[]
+      }
+      yt_public_transcript: {
+        Args: { p_video_id: string }
+        Returns: {
+          end_seconds: number
+          start_seconds: number
+          text: string
+        }[]
+      }
+      yt_public_transcript_episodes: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          duration_seconds: number
+          published_at: string
+          title: string
+          video_id: string
         }[]
       }
       yt_search_chunks: {
@@ -1426,6 +1486,18 @@ export type Database = {
           thumbnail_url: string
           title: string
           video_id: string
+        }[]
+      }
+      yt_transcript_coverage: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          available: number
+          indexed_without_chunks: number
+          kind: string
+          newest_published: string
+          pending: number
+          total: number
+          with_transcript: number
         }[]
       }
     }

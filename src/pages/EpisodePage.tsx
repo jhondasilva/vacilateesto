@@ -12,6 +12,7 @@ import EpisodeTranscript from "@/components/EpisodeTranscript";
 import { formatDuration, hasTranscript, parseTranscript, transcriptUrl, type TranscriptSegment } from "@/lib/transcripts";
 import { guestPath, guestsForEpisode } from "@/data/guests";
 import { topicPath, topicsForEpisode } from "@/data/topics";
+import { fetchLiveTranscript } from "@/lib/liveTranscripts";
 
 const NO_SEGMENTS: TranscriptSegment[] = [];
 
@@ -26,8 +27,8 @@ const EpisodePage = () => {
     if (!isValidVideoId(videoId)) { setState("missing"); return; }
     let alive = true;
     setState("loading");
-    // Solo columnas ya públicas del catálogo. La transcripción no se lee de la base:
-    // llega como archivo estático generado (solo texto y tiempos).
+    // Solo columnas ya públicas del catálogo. La transcripción llega como archivo estático
+    // generado; si el episodio es más nuevo que el archivo, se lee solo su texto y tiempos.
     supabase
       .from("yt_videos")
       .select("video_id, title, description, thumbnail_url, published_at, duration_seconds, kind")
@@ -45,18 +46,22 @@ const EpisodePage = () => {
   }, [videoId]);
 
   // Archivo estático por episodio; solo existe para episodios largos públicos con transcripción.
-  const withTranscript = isValidVideoId(videoId) && hasTranscript(videoId);
+  // Un episodio largo que aún no está en el archivo se consulta en vivo (solo texto y tiempos).
+  const inStatic = isValidVideoId(videoId) && hasTranscript(videoId);
+  const live = !inStatic && state === "ok" && episode?.video_id === videoId && episode.kind === "podcast";
   const transcript = useQuery({
-    queryKey: ["transcripcion", videoId],
-    enabled: withTranscript,
-    staleTime: Infinity,
+    queryKey: ["transcripcion", videoId, inStatic ? "archivo" : "vivo"],
+    enabled: inStatic || live,
+    staleTime: inStatic ? Infinity : 5 * 60_000,
     queryFn: async () => {
+      if (!inStatic) return fetchLiveTranscript(videoId);
       const res = await fetch(transcriptUrl(videoId));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return parseTranscript(await res.json(), videoId);
     },
   });
   const segments = transcript.data ?? NO_SEGMENTS;
+  const withTranscript = inStatic || (live && (transcript.isLoading || segments.length > 0));
   const transcriptText = useMemo(() => segments.map(([, t]) => t).join(" "), [segments]);
   const guests = guestsForEpisode(videoId);
   const topics = topicsForEpisode(videoId);

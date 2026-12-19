@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Estado local del worker de subtítulos
+scripts/youtube-search/.captions_state.json
+scripts/youtube-search/captions.log
