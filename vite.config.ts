@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => ({
         scope: "/",
         start_url: "/",
         lang: "es-VE",
-        categories: ["entertainment", "podcasts", "comedy"],
+        categories: ["entertainment", "podcasts"],
         icons: [
           {
             src: "pwa-192x192.png",

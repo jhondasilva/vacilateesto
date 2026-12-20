@@ -20,10 +20,11 @@ const PrensaPicoBolivar = () => {
     "@type": "NewsArticle",
     headline: "Vacílate Esto prepara un estudio de podcast en la cumbre del Pico Bolívar",
     datePublished: "2026-08-05",
+    dateModified: "2026-12-20",
     inLanguage: "es-VE",
     author: { "@type": "Organization", name: "Vacílate Esto" },
     publisher: { "@type": "Organization", name: "Vacílate Esto" },
-    about: "Podcast en la Cumbre · Pico Bolívar (aproximadamente 4.978 m) · 15 al 23 de noviembre de 2026 · sujeto a seguridad y viabilidad",
+    about: "Podcast en la Cumbre · Pico Bolívar (aproximadamente 4.978 m). Nota previa a la expedición; la cumbre se alcanzó el 21 de noviembre de 2026.",
   };
 
   return (
@@ -32,13 +33,13 @@ const PrensaPicoBolivar = () => {
         <title>Nota de prensa: Podcast en la Cumbre · Pico Bolívar 2026</title>
         <meta
           name="description"
-          content="Plan para grabar un episodio completo con un estudio de podcast en la cumbre del Pico Bolívar del 15 al 23 de noviembre de 2026, sujeto a seguridad y viabilidad."
+          content="Nota de prensa del 5 de agosto de 2026, previa a la expedición. La cumbre del Pico Bolívar se alcanzó el 21 de noviembre de 2026: bienvenida en la cima y conversación en el Campamento Albornoz."
         />
         <link rel="canonical" href="https://www.vacilateesto.com/prensa/pico-bolivar" />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://www.vacilateesto.com/prensa/pico-bolivar" />
         <meta property="og:title" content="Nota de prensa: Podcast en la Cumbre · Pico Bolívar 2026" />
-        <meta property="og:description" content="Estudio de podcast previsto en la cumbre del Pico Bolívar, aproximadamente 4.978 m, del 15 al 23 de noviembre de 2026, sujeto a seguridad y viabilidad." />
+        <meta property="og:description" content="Nota del 5 de agosto de 2026, previa a la expedición. La cumbre del Pico Bolívar se alcanzó el 21 de noviembre de 2026." />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
@@ -56,6 +57,10 @@ const PrensaPicoBolivar = () => {
               <Newspaper className="w-4 h-4" />
               <span className="font-display font-black text-xs uppercase tracking-widest">Nota de prensa · Caracas, 5 de agosto de 2026</span>
             </div>
+            <p className="font-body text-sm sm:text-base leading-relaxed bg-background text-foreground border-2 border-background rounded-2xl p-4 sm:p-5 mb-8">
+              <strong>Actualización del 20 de diciembre de 2026.</strong> Esta nota se publicó antes de la expedición y describe el plan original. La cumbre del Pico Bolívar se alcanzó el 21 de noviembre de 2026: en la cima se grabó una bienvenida de menos de dos minutos y la conversación del episodio se hizo en el Campamento Albornoz. Lo que pasó está en{" "}
+              <Link to="/blog/podcast-en-la-cumbre-pico-bolivar-cronica" className="underline underline-offset-4 font-bold">la crónica de la ruta</Link>.
+            </p>
             <h1 className="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-[-0.04em] leading-[0.92]">
               Vacílate Esto prepara un <span className="italic text-primary">estudio de podcast</span> en la cumbre del Pico Bolívar
             </h1>

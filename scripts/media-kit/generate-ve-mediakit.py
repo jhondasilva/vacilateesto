@@ -69,7 +69,7 @@ def header(c, page):
     draw_logo(c, LOGO_VE, 36, H-34, 24, 22)
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 7)
     c.drawString(66, H-26,
-        "VACÍLATE ESTO  ·  FUN EDUCAITMENT  ·  CARACAS — MIAMI — MADRID  ·  PODCAST · STREAMING · REELS · LIVE")
+        "VACÍLATE ESTO  ·  ENTRETENIMIENTO Y CULTURA VENEZOLANA  ·  DESDE 2020  ·  CARACAS — MIAMI — MADRID")
     c.drawRightString(W-36, H-26, f"MEDIA KIT 2026 · {page} / {PAGES}")
     c.setStrokeColor(INK); c.setLineWidth(0.6)
     c.line(36, H-40, W-36, H-40)
@@ -112,17 +112,17 @@ def page_cover(c):
     c.setFillColor(INK); c.setStrokeColor(INK); c.setLineWidth(1.5)
     c.roundRect(cx, cy, cw, ch, 16, fill=1, stroke=1)
     logo_badge(c, LOGO_VE, cx+cw-142, cy+ch-152, 120, 130, shadow=CYAN, pad=10)
-    sticker_pill(c, cx+22, cy+ch-46, 130, 22, "FUN EDUCAITMENT", fill=CYAN, fg=INK)
+    sticker_pill(c, cx+22, cy+ch-46, 130, 22, "DESDE 2020", fill=CYAN, fg=INK)
     c.setFillColor(white); c.setFont("Helvetica-Bold", 9)
-    c.drawString(cx+22, cy+ch-72, "MEDIA KIT 2026  ·  SISTEMA DE CONTENIDOS")
+    c.drawString(cx+22, cy+ch-72, "MEDIA KIT 2026  ·  ENTRETENIMIENTO Y CULTURA VENEZOLANA")
     c.setFillColor(white); c.setFont("Helvetica-Bold", 52)
     c.drawString(cx+22, cy+ch-130, "VACÍLATE")
     c.setFillColor(PINK); c.drawString(cx+22, cy+ch-178, "ESTO")
     c.setFillColor(white); c.setFont("Helvetica-Bold", 9)
     c.drawString(cx+22, cy+ch-200,
-        "PODCAST · STREAMING · REELS · LIVE  ·  CARACAS — MIAMI — MADRID")
+        "PODCAST · CUENTOS · DOCUMENTALES · DEPORTES · EXPERIENCIAS")
     wrap(c,
-        "El sistema de contenidos venezolano de Fun Educaitment creado por JuanSofa y JhonSnacks en 2020. Fútbol, gastronomía, historia, leyendas y datos insólitos con calle y con data. Episodios largos, shorts diarios, lives y docuseries.",
+        "Marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias.",
         cx+22, cy+90, cw-44, font="Helvetica", fs=10, leading=14, color=white)
     sticker_pill(c, cx+22, cy+30, 90,  22, "PODCAST",       fill=PINK, fg=white)
     sticker_pill(c, cx+118,cy+30, 90,  22, "STREAMING",     fill=CYAN, fg=INK)
@@ -143,10 +143,10 @@ def page_about(c):
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 28)
     c.drawString(36, H-110, "VACÍLATE ESTO")
     wrap(c,
-        "Un sistema de contenidos venezolano de Fun Educaitment creado por JuanSofa y JhonSnacks en 2020 y producido por El Patio Content Studio en Caracas. Episodios largos, shorts diarios, lives, docuseries y experiencias: Cumbres, la Ruta del Ramen y Pelotica de Goma.",
+        "Una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por JuanSofa y JhonSnacks y producida por El Patio Content Studio. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
         36, H-138, W-72, fs=10, leading=14)
     wrap(c,
-        "Hablamos de fútbol, cultura pop, gastronomía, marcas y todo lo que pasa en la calle. Más de 2 millones de seguidores entre YouTube, TikTok, Instagram, Spotify y Twitch. También hacemos eventos en vivo y contenido para marcas que le quieren hablar a Venezuela.",
+        "Historias de Venezuela y el mundo: historia, gastronomía, cultura popular, deportes y marcas. 1,86 millones de seguidores entre TikTok, Instagram, Facebook, YouTube y Threads (Metricool, 30 de noviembre de 2026). También hacemos eventos en vivo y contenido para marcas que le quieren hablar a Venezuela.",
         36, H-200, W-72, fs=10, leading=14, color=MUT)
 
     kpis = [("1.86M","COMUNIDAD"),("30+","PAÍSES"),("5","PLATAFORMAS"),("3","CIUDADES BASE")]
@@ -161,9 +161,9 @@ def page_about(c):
 
     sticker_pill(c, 36, H-380, 70, 18, "PILARES", fill=INK, fg=white, fs=7)
     pilares = [
-        ("HUMOR","Sátira, calle y vacile. Nuestra firma.", PINK),
+        ("HISTORIAS","Venezuela y el mundo, con humor y anécdotas.", PINK),
         ("DATA","Investigación, contexto y data dura.", CYAN),
-        ("CALLE","La voz de la gente, no el escritorio.", INK),
+        ("CALLE","La voz de la gente y sus anécdotas.", INK),
     ]
     cw = (W-72-30)/3; cy = H-510
     for i,(t,d,col) in enumerate(pilares):
@@ -187,7 +187,7 @@ def page_audience(c):
 
     kpis = [
         (K["totalViews"],        "VISTAS",  PINK),
-        (K["totalImpressions"],  "IMPRESIONES REG.", CYAN),
+        (K["totalImpressions"],  "IMPR. POR PUBLICACIÓN", CYAN),
         (K["totalInteractions"], "INTERACCIONES",    INK),
         (K["totalPublications"], "POSTS PUBLICADOS", PINK),
     ]
@@ -240,7 +240,7 @@ def page_audience(c):
         wrap(c, foot, cx+10, cy+34, cw-20, fs=7, leading=9, color=MUT)
 
     c.setFillColor(MUT); c.setFont("Helvetica-Oblique", 7)
-    wrap(c, "Fuente principal: Metricool · Vacílate Esto · período 1 ene – 30 nov 2026. Vistas e impresiones se reportan por separado; TikTok y YouTube no aportan impresiones a este total. Interacciones = likes + comentarios + compartidos. " + FB["note"] + " Comunidad total 1.86M+ acumulada históricamente.",
+    wrap(c, "Fuente principal: Metricool · Vacílate Esto · período 1 ene – 30 nov 2026. Vistas e impresiones se reportan por separado. Impresiones por publicación: suma de lo que Metricool reporta publicación por publicación; solo Instagram y Facebook lo reportan, TikTok y YouTube aportan vistas. No equivale a las impresiones por cuentas de la pág. 6. Interacciones = likes + comentarios + compartidos. " + FB["note"] + " Comunidad total 1.86M+ acumulada históricamente.",
          36, 100, W-72, font="Helvetica-Oblique", fs=7, leading=10, color=MUT)
     footer(c, 3)
 
@@ -291,7 +291,7 @@ def page_formats(c):
 
     formats = [
         ("01","PODCAST",
-         "Episodios largos en YouTube y Spotify. El corazón del proyecto: humor, invitados y conversación de marca posible vía branded segments.",
+         "Episodios largos en YouTube y Spotify. Entrevistas, historias y conversación; presencia de marca posible vía branded segments.",
          "Semanal · 60–90 min · YouTube + Spotify", PINK),
         ("02","REELS · TIKTOKS",
          "Cápsulas verticales con highlights del podcast, sketches, opiniones y momentos virales. Formato pulido y compartible.",
@@ -367,7 +367,7 @@ def page_platforms(c):
     # Bottom: impresiones + interacciones banda
     sticker_pill(c, 36, H-560, 140, 18, "ALCANCE E IMPACTO", fill=CYAN, fg=INK, fs=7)
     impact = [
-        ("54.98M", "IMPRESIONES ENE–NOV",   "Total de cuentas · incluye Threads",  PINK),
+        ("54.98M", "IMPRESIONES POR CUENTAS",   "Ene–nov 2026 · informe de cuentas",  PINK),
         ("1.29M",  "INTERACCIONES",          "Ene–nov 2026 · total de cuentas", CYAN),
         ("4,047",  "PUBLICACIONES",          "Ene–nov 2026 · incluye Stories",   INK),
     ]
@@ -381,6 +381,8 @@ def page_platforms(c):
         c.drawString(cx+14, cy+42, t)
         c.setFillColor(MUT); c.setFont("Helvetica", 8)
         c.drawString(cx+14, cy+26, s)
+    wrap(c, "Dos medidas distintas, que no se suman: 54.98M son las impresiones por cuentas (informe de cuentas de Metricool: Instagram, Facebook, TikTok, YouTube y Threads); 21.56M (pág. 3) son las impresiones por publicación, que solo reportan Instagram y Facebook. Período: 1 ene – 30 nov 2026.",
+         36, 84, W-72, font="Helvetica-Oblique", fs=7, leading=10, color=MUT)
     footer(c, 6)
 
 # ───────── PAGE 7: MARCAS ALIADAS ─────────
@@ -413,7 +415,7 @@ def page_brands(c):
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 28)
     c.drawString(36, H-110, "TRABAJAN CON NOSOTROS")
     wrap(c,
-        "Marcas líderes que ya activan dentro del sistema de contenidos Vacílate Esto — integraciones nativas en podcast, reels, stories, rutas y streaming en vivo.",
+        "Marcas líderes que ya activan con Vacílate Esto — integraciones nativas en podcast, reels, stories, rutas y streaming en vivo.",
         36, H-138, W-72, fs=10, leading=14, color=MUT)
 
     brands = [
@@ -537,7 +539,7 @@ def page_awards(c):
     c.setFillColor(PINK); c.setFont("Helvetica-Bold", 13)
     c.drawString(56, cy+68, "FIAP 2026 · CIMA 2026")
     wrap(c,
-        "Vacílate Esto es un sistema de contenidos venezolano de Fun Educaitment, con formatos propios que compiten a nivel iberoamericano en creatividad, ejecución y estrategia.",
+        "Vacílate Esto es una marca venezolana de entretenimiento y cultura, con formatos propios que compiten a nivel iberoamericano en creatividad, ejecución y estrategia.",
         56, cy+52, W-72-40, font="Helvetica", fs=10, leading=13, color=INK)
     footer(c, 9)
 

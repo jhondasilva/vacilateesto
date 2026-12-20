@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: "Catálogo de episodios de Vacílate Esto",
-      description: "Listado completo de episodios y shorts del sistema de contenidos venezolano de Fun Educaitment Vacílate Esto, incluyendo Podcast en la Cumbre, El Podcast Eterno y Pelotica de Goma.",
+      description: "Listado completo de episodios y shorts de Vacílate Esto, marca venezolana de entretenimiento y cultura desde 2020, incluyendo Podcast en la Cumbre, El Podcast Eterno y Pelotica de Goma.",
       url: `${SITE}/buscador`,
       numberOfItems: items.length,
       itemListElement: items,

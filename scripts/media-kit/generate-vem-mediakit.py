@@ -128,7 +128,7 @@ def page_cover(c):
     # logo oficial Vacílate El Fútbol sobre tarjeta blanca
     logo_badge(c, LOGO_VEF, cx+cw-142, cy+ch-152, 120, 130, shadow=PINK, pad=10)
     # pill badge
-    sticker_pill(c, cx+22, cy+ch-46, 130, 22, "FUN EDUCAITMENT", fill=CYAN, fg=INK)
+    sticker_pill(c, cx+22, cy+ch-46, 130, 22, "VACÍLATE ESTO", fill=CYAN, fg=INK)
     c.setFillColor(white); c.setFont("Helvetica-Bold", 9)
     c.drawString(cx+22, cy+ch-72, "MEDIA KIT 2026  ·  GIRA PRESENCIAL")
     # title
@@ -170,7 +170,7 @@ def page_about(c):
         36, H-200, W-72, fs=10, leading=14, color=MUT)
 
     # KPI cards
-    kpis = [("2M+","SEGUIDORES"),("24/7","PRESENCIA"),("6","PARADAS"),("4","PAÍSES")]
+    kpis = [("1.86M","SEGUIDORES · NOV 2026"),("24/7","PRESENCIA"),("6","PARADAS"),("4","PAÍSES")]
     cw = (W-72-30)/4; cy = H-330
     for i,(big,small) in enumerate(kpis):
         cx = 36 + i*(cw+10)

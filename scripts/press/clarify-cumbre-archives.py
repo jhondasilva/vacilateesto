@@ -18,6 +18,19 @@ pdfmetrics.registerFont(TTFont("ArchiveSans", FONT))
 STYLE = ParagraphStyle("archive", fontName="ArchiveSans", fontSize=11, leading=16)
 FILES = ["Podcast_en_la_Cumbre_NOTA_DE_PRENSA.pdf", "Nota_de_Prensa_Vacilate_Esto_conquista_la_cima.pdf"]
 
+BOILERPLATE_HEAD = (
+    "VACÍLATE ESTO — PRESS KIT 2026\n\nBOILERPLATE (ESPAÑOL)\n"
+    "Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma. 1,86 millones de seguidores entre TikTok, Instagram, Facebook, YouTube y Threads (Metricool, 30 de noviembre de 2026).\n\n"
+    "BOILERPLATE CORTO\n"
+    "Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020, creada por JuanSofa y JhonSnacks y producida por El Patio Content Studio en Caracas.\n\n"
+    "BOILERPLATE (ENGLISH)\n"
+    "Vacílate Esto is a Venezuelan entertainment and culture brand created in Caracas in 2020 by Juan Carlos Martínez (JuanSofa) and Jhon Da Silva (JhonSnacks) and produced by El Patio Content Studio. Juan and Jhon tell stories about Venezuela and the world with humor, anecdotes and theories. The podcast is one of its formats, alongside stories, documentaries, sports and experiences such as Podcast en la Cumbre, Ruta del Ramen and Pelotica de Goma.\n\n"
+)
+CUMBRE_CRITERION = (
+    "\nCRITERIO EDITORIAL DE CUMBRE\n"
+    "Pico Bolívar (aproximadamente 4.978 m): cumbre alcanzada el 21 de noviembre de 2026. En la cima se grabó una bienvenida de menos de dos minutos; la conversación del episodio se hizo en el Campamento Albornoz. No se presenta como récord. La nota de prensa y el media kit del Pico Bolívar incluidos son anteriores a la expedición y describen el plan original. Roraima: duración del episodio editado 1 h 01 min 29 s, incluida introducción desde Santa Elena. En Naiguatá y Roraima, duración editada no equivale a tiempo grabado en cumbre.\n"
+)
+
 def clarify(path):
     original = PdfReader(BytesIO(path.read_bytes()))
     pages = list(original.pages)
@@ -32,9 +45,9 @@ def clarify(path):
     c.drawString(36, 710, MARKER)
     y = 674
     for text in [
-        "Podcast en la Cumbre · Revisión editorial del 12 de octubre de 2026.",
+        "Podcast en la Cumbre · Revisión editorial del 20 de diciembre de 2026.",
         "Las páginas siguientes se conservan como documento histórico, con su redacción original y sus citas atribuidas intactas. No constituyen confirmación actual de primicias mundiales, récords, categorías aceptadas, homologaciones o certificaciones.",
-        "Pico Bolívar: el plan es grabar un episodio completo con un estudio de podcast en la cumbre, en la ventana del 15 al 23 de noviembre de 2026, sujeto a condiciones de seguridad y viabilidad. La montaña alcanza aproximadamente 4.978 m; la altitud exacta del punto de grabación está por certificar. No hay un mínimo continuo de duración confirmado.",
+        "Pico Bolívar: la cumbre se alcanzó el 21 de noviembre de 2026. En la cima se grabó una bienvenida de menos de dos minutos y la conversación del episodio se hizo en el Campamento Albornoz. La montaña alcanza aproximadamente 4.978 m. Los textos anteriores a esa fecha describen el plan original.",
         "Cualquier posible reconocimiento como récord queda sujeto a verificación y a los criterios del organismo correspondiente. No se acredita una solicitud introducida ante Guinness por la sola redacción de estos documentos históricos.",
         "Roraima: duración del episodio editado, 1 h 01 min (1 h 01 min 29 s en el archivo). Incluye una introducción desde Santa Elena; no mide el tiempo íntegro grabado en la cima. Las referencias históricas a un primer podcast o primer streaming no se presentan como primicias comprobadas.",
         "Naiguatá: episodio 1 de la serie, no una primicia mundial. La duración del video editado no equivale al tiempo de grabación en cumbre; no se afirma que se grabara íntegramente allí sin evidencia.",
@@ -66,9 +79,8 @@ def refresh_zip():
                 data = (Path("public") / folder / Path(entry.filename).name).read_bytes()
             elif entry.filename == "BOILERPLATE.txt":
                 text = data.decode("utf8")
-                text = 'VACÍLATE ESTO — PRESS KIT 2026\n\nBOILERPLATE (ESPAÑOL)\nVacílate Esto es un sistema de contenidos venezolano de Fun Educaitment: fútbol, gastronomía, historia, leyendas, datos insólitos y mitos urbanos contados con calle y con data. Lo crearon JuanSofa y JhonSnacks en 2020 y lo produce El Patio Content Studio en Caracas. Episodios largos, shorts diarios, lives, docuseries y experiencias como Cumbres, la Ruta del Ramen y Pelotica de Goma. Más de 2 millones de seguidores entre YouTube, TikTok, Instagram, Spotify y Twitch. También hacemos eventos en vivo y contenido para marcas que le quieren hablar a Venezuela.\n\nBOILERPLATE CORTO\nVacílate Esto es un sistema de contenidos venezolano de Fun Educaitment creado por JuanSofa y JhonSnacks y producido por El Patio Content Studio en Caracas.\n\nBOILERPLATE (ENGLISH)\nVacílate Esto is a Venezuelan Fun Educaitment content system created by JuanSofa and JhonSnacks in 2020 and produced by El Patio Content Studio in Caracas. Long-form episodes, daily shorts, live streams, docuseries, experiences, live events and content for brands connecting with Venezuela.\n\n' + "USO CORRECTO DE LA MARCA" + text.split("USO CORRECTO DE LA MARCA", 1)[1]
-                if "CRITERIO EDITORIAL DE CUMBRE" not in text:
-                    text += "\nCRITERIO EDITORIAL DE CUMBRE\nPlan Pico Bolívar: grabar un episodio completo con un estudio de podcast en la cumbre del 15 al 23 de noviembre de 2026, sujeto a seguridad y viabilidad. Aproximadamente 4.978 m; altitud del punto de grabación por certificar. Sin mínimo continuo confirmado. Cualquier posible reconocimiento como récord queda sujeto a verificación y a los criterios del organismo correspondiente. Roraima: duración del episodio editado 1 h 01 min 29 s, incluida introducción desde Santa Elena. En Naiguatá y Roraima, duración editada no equivale a tiempo grabado en cumbre.\n"
+                text = BOILERPLATE_HEAD + "USO CORRECTO DE LA MARCA" + text.split("USO CORRECTO DE LA MARCA", 1)[1]
+                text = text.split("\nCRITERIO EDITORIAL DE CUMBRE", 1)[0].rstrip("\n") + "\n" + CUMBRE_CRITERION
                 data = text.encode("utf8")
             target.writestr(entry, data)
     path.write_bytes(buffer.getvalue())

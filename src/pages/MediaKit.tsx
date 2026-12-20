@@ -43,6 +43,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Button } from "@/components/ui/button";
 import StickerHeader from "@/components/StickerHeader";
 import StickerMarquee from "@/components/StickerMarquee";
+import { IMPRESSION_METRICS } from "@/data/brand";
 import mediaKitMetrics from "@/data/mediaKitMetrics.json";
 import { trackFormSuccess } from "@/lib/analytics";
 
@@ -145,7 +146,7 @@ const contentFormats = [
   {
     title: "Guerra de Comerciales",
     subtitle: "Campeonato Nacional",
-    description: "Torneo estilo Mundial de Fútbol donde enfrentamos los comerciales más icónicos de Venezuela. 40,773 votos, 1.35M impresiones y Covencaucho como campeón absoluto.",
+    description: "Torneo estilo Mundial de Fútbol donde enfrentamos los comerciales más icónicos de Venezuela. 40.773 votos y 1,35 millones de impresiones en Instagram, según el Reporte Guerra de Comerciales 2025. Covencaucho fue el campeón.",
     icon: Trophy,
     color: "bg-primary",
     stats: "40K+ votos",
@@ -499,7 +500,7 @@ const MediaKit = () => {
     <>
       <Helmet>
         <title>Media Kit 2026 | Vacílate Esto</title>
-        <meta name="description" content={`Media Kit oficial de Vacílate Esto. ${audienceData.totalViews} vistas y ${audienceData.totalImpressions} impresiones (ene–nov 2026, Metricool). Descubre nuestros formatos de contenido.`} />
+        <meta name="description" content={`Media Kit oficial de Vacílate Esto. ${audienceData.totalViews} vistas y ${audienceData.totalImpressions} impresiones por publicaciones (ene–nov 2026, Metricool). Descubre nuestros formatos de contenido.`} />
         <meta name="keywords" content="media kit venezuela, patrocinio podcast, publicidad podcast, vacilate esto sponsors, mundial 2026 patrocinio, influencer marketing venezuela" />
         <link rel="canonical" href="https://www.vacilateesto.com/media-kit" />
         
@@ -542,7 +543,7 @@ const MediaKit = () => {
               {
                 "@type": "Offer",
                 "name": "Campeonato de Comerciales",
-                "description": "Torneo interactivo de comerciales icónicos venezolanos. 40K+ votos, 1.35M impresiones.",
+                "description": "Torneo de comerciales venezolanos. 40.773 votos y 1,35 millones de impresiones en Instagram, según el Reporte Guerra de Comerciales 2025.",
                 "category": "Branded Content"
               },
               {
@@ -596,7 +597,7 @@ const MediaKit = () => {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-12">
                   {[
                     { value: audienceData.totalViews, label: "Vistas ene–nov 2026", icon: Eye },
-                    { value: audienceData.totalImpressions, label: "Impresiones reportadas", icon: TrendingUp },
+                    { value: audienceData.totalImpressions, label: "Impresiones por publicaciones", icon: TrendingUp },
                     { value: audienceData.totalInteractions, label: "Interacciones", icon: Heart },
                     { value: audienceData.totalPublications, label: "Publicaciones", icon: FileText },
                   ].map((stat, index) => (
@@ -634,7 +635,7 @@ const MediaKit = () => {
           {/* Platform Stats Section */}
           <section className="py-16 md:py-24 bg-background">
             <StickerMarquee
-              items={[`★ ${audienceData.totalViews} VISTAS`, `◆ ${audienceData.totalImpressions} IMPRESIONES REPORTADAS`, `▲ ${audienceData.totalInteractions} INTERACCIONES`, `● ${audienceData.totalPublications} PUBLICACIONES`, "★ FUENTE: METRICOOL · ENE–SEP 2026"]}
+              items={[`★ ${audienceData.totalViews} VISTAS`, `◆ ${audienceData.totalImpressions} IMPRESIONES POR PUBLICACIONES`, `▲ ${audienceData.totalInteractions} INTERACCIONES`, `● ${audienceData.totalPublications} PUBLICACIONES`, "★ FUENTE: METRICOOL · ENE–NOV 2026"]}
               variant="primary"
               className="mb-12 sm:mb-16"
             />
@@ -663,8 +664,28 @@ const MediaKit = () => {
                 ))}
               </div>
 
+              {/* Dos métricas de impresiones, cada una con su definición */}
+              <div className="mt-16 bg-card rounded-3xl p-6 sm:p-8 border-2 border-foreground sticker-shadow-foreground" aria-labelledby="impresiones-def">
+                <h3 id="impresiones-def" className="font-display text-2xl sm:text-3xl font-black text-foreground mb-2 tracking-tight">
+                  Impresiones: <span className="italic text-gradient inline-block pr-[0.12em]">dos formas de medir</span>
+                </h3>
+                <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
+                  Publicamos dos cifras de impresiones de enero a noviembre de 2026. Miden cosas distintas, así que no se suman ni se comparan entre sí.
+                </p>
+                <dl className="grid md:grid-cols-2 gap-5">
+                  {[IMPRESSION_METRICS.byAccounts, IMPRESSION_METRICS.byPosts].map((m) => (
+                    <div key={m.name} className="rounded-2xl border-2 border-foreground p-5">
+                      <dt className="text-[10px] uppercase tracking-widest font-display font-black text-muted-foreground">{m.name}</dt>
+                      <dd className="font-display text-3xl sm:text-4xl font-black text-foreground tracking-tight mt-1">{m.short}</dd>
+                      <dd className="text-sm text-foreground/80 leading-relaxed mt-3">{m.definition}</dd>
+                      <dd className="text-xs text-muted-foreground mt-3">Fuente: {m.source}.</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
               {/* Impressions Grid */}
-              <div className="mt-16 grid md:grid-cols-2 gap-6 md:gap-8">
+              <div className="mt-8 grid md:grid-cols-2 gap-6 md:gap-8">
                 {/* Impresiones */}
                 <div className="bg-card rounded-3xl p-6 sm:p-8 border-2 border-foreground sticker-shadow-primary">
                   <h3 className="font-display text-2xl sm:text-3xl font-black text-foreground mb-6 flex items-center gap-3 tracking-tight">

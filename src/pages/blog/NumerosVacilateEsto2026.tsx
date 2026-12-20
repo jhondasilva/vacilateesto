@@ -46,14 +46,14 @@ const NumerosVacilateEsto2026 = () => (
 
     <h2 id="resumen">El resumen del año</h2>
     <ul>
-      <li><strong>54,98 millones de impresiones</strong>: las veces que nuestros contenidos aparecieron en pantalla.</li>
+      <li><strong>54,98 millones de impresiones</strong>: las veces que nuestros contenidos aparecieron en pantalla, según el informe de cuentas de Metricool (Instagram, Facebook, TikTok, YouTube y Threads). En el <a href="/media-kit">Media Kit</a> verás además 21,56 millones: es otra medida, la suma publicación por publicación, que solo reportan Instagram y Facebook.</li>
       <li><strong>1,29 millones de interacciones</strong>: me gusta, comentarios, compartidos y guardados.</li>
       <li><strong>4.047 publicaciones</strong>: unas 12 al día, entre episodios, cortos, reels y lives.</li>
       <li><strong>1,86 millones de seguidores</strong> sumando todas las redes.</li>
     </ul>
 
     <h2 id="redes">Red por red</h2>
-    <p>Las impresiones de 2026 se reparten casi en partes iguales entre las redes, algo que pocas marcas consiguen:</p>
+    <p>Las impresiones de 2026 se reparten así entre las redes:</p>
     <ul>
       <li><strong>Instagram:</strong> 18,12M de impresiones, 502.330 interacciones y 1.563 publicaciones.</li>
       <li><strong>Facebook:</strong> 16,02M de impresiones, 92.650 interacciones y 1.055 publicaciones.</li>

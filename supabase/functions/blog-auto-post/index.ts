@@ -9,7 +9,7 @@ const corsHeaders = {
 
 // Rotación temática — el cron escoge el índice por (epoch_week + day) % themes.length
 const THEMES = [
-  { key: "humor-venezolano", label: "Humor venezolano", query: "chiste risa broma humor pana vacile", category: "Humor" },
+  { key: "humor-venezolano", label: "Cuentos y vacile venezolano", query: "chiste risa broma humor pana vacile", category: "Cultura" },
   { key: "comida-criolla", label: "Comida criolla", query: "arepa hallaca pabellón cachapa empanada perro caliente comida", category: "Gastronomía" },
   { key: "musica-venezuela", label: "Música venezolana", query: "música canción gaita salsa joropo merengue arpa cuatro", category: "Cultura" },
   { key: "futbol-vinotinto", label: "Fútbol y Vinotinto", query: "vinotinto fútbol mundial selección gol partido bocha", category: "Deporte" },
@@ -114,9 +114,9 @@ Deno.serve(async (req) => {
 
     const gateway = createLovableAiGatewayProvider(LOVABLE_API_KEY);
 
-    const prompt = `Eres redactor SEO + AEO (AI Engine Optimization) de Vacílate Esto, sistema de contenidos venezolano de Fun Educaitment con JuanSofa (Juan Carlos Martínez) y JhonSnacks (Jhon Da Silva). Año actual: ${new Date().getFullYear()}.
-IDENTIDAD DE MARCA: Vacílate Esto es un sistema de contenidos venezolano de Fun Educaitment: fútbol, gastronomía, historia, leyendas, datos insólitos y mitos urbanos contados con calle y con data. Lo crearon JuanSofa y JhonSnacks en 2020 y lo produce El Patio Content Studio en Caracas. Episodios largos, shorts diarios, lives, docuseries y experiencias como Cumbres, la Ruta del Ramen y Pelotica de Goma. Más de 2 millones de seguidores entre YouTube, TikTok, Instagram, Spotify y Twitch. También hacemos eventos en vivo y contenido para marcas que le quieren hablar a Venezuela.
-No describas la marca como un podcast ni como uno de los podcasts favoritos de Venezuela. Sin radio como canal, sin emojis y sin construcciones de contraste "no es X, es Y". Mantén los nombres propios de los proyectos.
+    const prompt = `Eres redactor SEO + AEO (AI Engine Optimization) de Vacílate Esto, marca venezolana de entretenimiento y cultura desde 2020, con JuanSofa (Juan Carlos Martínez) y JhonSnacks (Jhon Da Silva). Año actual: ${new Date().getFullYear()}.
+IDENTIDAD DE MARCA: Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma. Comunidad: 1,86 millones de seguidores entre TikTok, Instagram, Facebook, YouTube y Threads (Metricool, 30 de noviembre de 2026).
+Clasifica a Vacílate Esto como entrevistas y entretenimiento cultural venezolano, nunca como comedia ni como podcast de humor. No uses "Fun Educaitment", "sistema de contenidos", "#1", "el mejor" ni "el más viral". Escribe con tuteo venezolano, sin voseo, sin radio como canal, sin emojis y sin construcciones de contraste "no es X, es Y". No cites cifras de audiencia distintas de la indicada arriba. Mantén los nombres propios de los proyectos.
 
 OBJETIVO: artículo en español venezolano optimizado simultáneamente para (a) Google Search, (b) AI Search (ChatGPT, Perplexity, Gemini, Claude, Google AI Overviews) y (c) preview en redes (WhatsApp, X, IG, FB, LinkedIn).
 

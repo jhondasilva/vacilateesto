@@ -4,13 +4,13 @@ import logoGuerraComerciales from "@/assets/logo-guerra-comerciales.png";
 import StickerMarquee from "@/components/StickerMarquee";
 import StickerHeader from "@/components/StickerHeader";
 
-const TICKER = ["GUERRA DE COMERCIALES", "★", "40K+ VOTOS", "✦", "1.35M IMPRESIONES", "★", "COVENCAUCHO CAMPEÓN", "✦"];
+const TICKER = ["GUERRA DE COMERCIALES", "★", "40K+ VOTOS", "✦", "1.35M IMPRESIONES EN INSTAGRAM", "★", "COVENCAUCHO CAMPEÓN", "✦"];
 
 const stats = [
-  { icon: Eye, value: "1.35M", label: "Impresiones" },
-  { icon: Users, value: "618K", label: "Cuentas alcanzadas" },
+  { icon: Eye, value: "1.35M", label: "Impresiones en Instagram" },
+  { icon: Users, value: "618K", label: "Cuentas alcanzadas en Instagram" },
   { icon: Heart, value: "40,773", label: "Votos totales" },
-  { icon: TrendingUp, value: "27.95%", label: "Engagement máx" },
+  { icon: TrendingUp, value: "27.95%", label: "Engagement del duelo más alto" },
 ];
 
 const instagramStats = [
@@ -39,7 +39,7 @@ const GuerraComercialesSection = () => {
   return (
     <section id="guerra-comerciales" className="relative overflow-hidden bg-background pt-0 pb-20 md:pb-28" aria-labelledby="guerra-comerciales-title" itemScope itemType="https://schema.org/SportsEvent">
       <meta itemProp="name" content="Guerra de Comerciales · Campeonato Nacional de Comerciales Venezolanos 2025" />
-      <meta itemProp="description" content="El campeonato que enfrentó a los comerciales más icónicos de Venezuela en un torneo estilo Mundial de Fútbol. 64 comerciales, 40K+ votos, 1.35M de impresiones. Ganador 2025: Coven (Covencaucho)." />
+      <meta itemProp="description" content="El campeonato que enfrentó a los comerciales más icónicos de Venezuela en un torneo estilo Mundial de Fútbol. 40.773 votos y 1,35 millones de impresiones en Instagram, según el Reporte Guerra de Comerciales 2025. Ganador 2025: Covencaucho." />
       <meta itemProp="url" content="https://www.vacilateesto.com/#guerra-comerciales" />
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute top-1/4 -left-20 w-[32rem] h-[32rem] bg-primary/12 rounded-full blur-[140px]" />
@@ -150,6 +150,10 @@ const GuerraComercialesSection = () => {
           ))}
         </div>
 
+        <p className="text-xs text-muted-foreground text-center max-w-3xl mx-auto -mt-6 mb-12 leading-relaxed">
+          Fuente de todas las cifras de esta sección: Reporte Guerra de Comerciales 2025 (21 de noviembre al 21 de diciembre de 2025, Instagram y TikTok de Vacílate Esto). Las impresiones y las cuentas alcanzadas corresponden a Instagram.
+        </p>
+
         {/* Timeline */}
         <div className="relative bg-background rounded-3xl p-5 sm:p-8 mb-12 border-2 border-foreground sticker-shadow-foreground">
           <div className="absolute -top-4 left-4 sm:left-8 bg-foreground text-background px-3 py-1.5 sm:px-4 rounded-full border-2 border-foreground">
@@ -205,8 +209,8 @@ const GuerraComercialesSection = () => {
         {/* CTA */}
         <div className="mt-14 text-center">
           <p className="text-muted-foreground max-w-3xl mx-auto mb-8">
-            El torneo logró una visibilidad sin precedentes para Vacílate Esto, alcanzando a más de
-            <span className="text-foreground font-bold"> 800,000 personas únicas</span> entre ambas plataformas.
+            Según el Reporte Guerra de Comerciales 2025, el torneo alcanzó a más de
+            <span className="text-foreground font-bold"> 800,000 personas únicas</span> entre Instagram y TikTok.
           </p>
           <Button
             asChild
