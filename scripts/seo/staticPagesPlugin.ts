@@ -19,7 +19,7 @@ import {
   LIBRARY_THEMES, themeDescription, themeJsonLd, themeTitle, type Fragment,
 } from "../../src/data/biblioteca";
 import { AREAS, FICHA_NOTE, FICHAS, fichaLabel, areaBySlug, fichaDescription, fichaFragmentUrl, fichaJsonLd, fichaPath, fichasByArea, fichaTitle, videoTitle } from "../../src/data/fichas";
-import { EXPLORE_LINKS, YOUTUBE_FORMATS } from "../../src/data/bibliotecaExtras";
+import { EXPLORE_LINKS, YOUTUBE_FORMATS, YOUTUBE_SUPPORT_LISTS } from "../../src/data/bibliotecaExtras";
 import { escapeHtml, renderStaticPage, type StaticPage } from "./staticHtml";
 
 const SITE = "https://www.vacilateesto.com";
@@ -277,11 +277,11 @@ export const buildStaticPages = (root: string): StaticPage[] => {
     canonical: `${SITE}${BIBLIOTECA_PATH}`,
     jsonLd: bibliotecaJsonLd(),
     bodyHtml: shell(
-      `<h1>${escapeHtml(BIBLIOTECA_NAME)}</h1><p>${escapeHtml(BIBLIOTECA_DESCRIPTION)}</p>${AREAS.map(
+      `<h1>${escapeHtml(BIBLIOTECA_NAME)}</h1><p>${escapeHtml(BIBLIOTECA_DESCRIPTION)}</p><nav>${a("#explorar-temas", "Explorar por tema")} · ${a("#explorar-formatos", "Explorar por formato")}</nav><h2 id="explorar-temas">Explorar por tema</h2>${AREAS.map(
         (area) => `<section id="${area.slug}"><h2>${escapeHtml(area.name)}</h2><p>${escapeHtml(area.summary)}</p><ul>${fichasByArea(area.slug).map((f) => `<li><h3>${a(fichaPath(f.slug), f.title)}</h3><p>${escapeHtml(fichaLabel(f))}. ${escapeHtml(f.question)}</p></li>`).join("")}</ul></section>`,
       ).join("")}<section id="coleccion-venezolanidad"><h2>${escapeHtml(COLLECTION_NAME)}</h2><p>${escapeHtml(COLLECTION_DESCRIPTION)} ${escapeHtml(BIBLIOTECA_NOTE)}</p><ul>${LIBRARY_THEMES.map(
         (t) => `<li><h3>${a(bibliotecaPath(t.slug), t.name)}</h3><p>${escapeHtml(t.summary)} ${t.total} fragmentos.</p>${t.preview[0] ? `<blockquote><p>${escapeHtml(t.preview[0].x)}</p></blockquote>` : ""}</li>`,
-      ).join("")}</ul></section><section><h2>Más de gastronomía, viajes y deportes</h2><ul>${EXPLORE_LINKS.map((g) => `<li>${escapeHtml(g.name)}: ${g.links.map((l) => a(l.href, l.label)).join(" · ")}</li>`).join("")}</ul></section><section><h2>De dónde sale el material</h2><ul>${YOUTUBE_FORMATS.map((f) => `<li>${escapeHtml(f.name)}. ${escapeHtml(f.text)} ${a(f.href, f.cta)}</li>`).join("")}</ul></section><p>${a("/temas", "Todos los temas del archivo")} · ${a("/buscador", "Buscador")} · ${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</p>`,
+      ).join("")}</ul></section><section><h2>Más de gastronomía, viajes y deportes</h2><ul>${EXPLORE_LINKS.map((g) => `<li>${escapeHtml(g.name)}: ${g.links.map((l) => a(l.href, l.label)).join(" · ")}</li>`).join("")}</ul></section><section id="explorar-formatos"><h2>Explorar por formato</h2><p>Las listas del canal recorren distintos temas y lugares.</p><ul>${YOUTUBE_FORMATS.map((f) => `<li><h3>${escapeHtml(f.name)}</h3><p>${escapeHtml(f.text)}</p>${a(f.href, f.cta)}${f.siteLink ? ` · ${a(f.siteLink.href, f.siteLink.label)}` : ""}</li>`).join("")}</ul><h3>Listas de apoyo</h3><p>Streaming y Promos se consultan aparte de los temas y formatos editoriales.</p><ul>${YOUTUBE_SUPPORT_LISTS.map((f) => `<li>${a(f.href, f.cta)}</li>`).join("")}</ul></section><p>${a("/temas", "Todos los temas del archivo")} · ${a("/buscador", "Buscador")} · ${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</p>`,
     ),
   });
   // Fichas individuales: pregunta, respuesta, relato y fragmentos literales con enlace al minuto.

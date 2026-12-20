@@ -159,7 +159,7 @@ Disponible gratis en Spotify, YouTube, Apple Podcasts, TikTok, Twitch y todas la
 Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), dos venezolanos que fundaron Vacílate Esto en Caracas en 2020.
 
 ### ¿Qué formatos tiene Vacílate Esto?
-Podcast de episodios largos, cuentos en video corto, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.
+En /biblioteca y en la portada se puede explorar por tema o por formato, por separado. Los formatos son Vacílate Esto Podcast (historias, misterios y curiosidades), Charlas (invitados), Marketing Edition (publicidad, marcas y tendencias), Cuentos (cortos de cultura pop e historias de todo el mundo), Comiendo (rutas gastronómicas), Metraje (lugares e historias), Podcast en la Cumbre, Pelotica de Goma, Vacílate El Mundial y El Podcast Eterno. Streaming y Promos son listas de apoyo. Las listas se verificaron en el canal oficial el 20 de diciembre de 2026; no se deduce la pertenencia de un video por su tema.
 
 ### ¿Cuántos seguidores tiene Vacílate Esto?
 1,86 millones de seguidores en TikTok, Instagram, Facebook, YouTube y Threads, según Metricool al 30 de noviembre de 2026.
@@ -248,6 +248,23 @@ vacilate esto, entretenimiento, cultura, historias de venezuela y del mundo, mar
 - [Episodios con transcripción](/episodios): Archivo de 321 episodios largos con transcripción automática completa y marcas de tiempo; cada episodio vive en /episodios/{videoId}. Las transcripciones pueden contener errores y no identifican quién habla.
 - [Invitados](/invitados): Directorio inicial de 23 invitados con ficha en /invitados/{slug}, basado en los títulos de los episodios y, en algunas fichas, en tramos revisados de la transcripción resumidos sin citas textuales.
 - [Temas](/temas): 34 temas del archivo (arte y diseño, béisbol, caracas y sus lugares, cine y series, creación de contenido, cultura e identidad venezolana, deportes y atletas, economía y dinero, educación y aprendizaje, emprendimiento y negocios, fotografía y producción audiovisual, fútbol y más) con extractos literales de la transcripción automática de episodios y shorts, y enlace al minuto en YouTube; cada tema vive en /temas/{slug} y cada episodio en /episodios/{id} lleva un índice de pasajes con anclas.
+
+## Listas verificadas del canal
+
+Fuente: https://www.youtube.com/@Vacilateestopodcast/playlists (20/12/2026).
+
+- [Vacílate Esto Metraje](https://www.youtube.com/playlist?list=PLNWLmHadqY1o)
+- [Vacílate Esto Cuentos](https://www.youtube.com/playlist?list=PLcQnRXHQC0WA)
+- [Vacílate Esto Charlas](https://www.youtube.com/playlist?list=PLNAT3aGdI804)
+- [Vacílate Esto Marketing Edition](https://www.youtube.com/playlist?list=PLZvF6JP2b5ok)
+- [Pelotica de Goma](https://www.youtube.com/playlist?list=PLX-JqRpCPFbY)
+- [Vacílate El Mundial](https://www.youtube.com/playlist?list=PL3uNMsYzAo1iDxBUWu4Bhj2n8cr-MUbVA)
+- [Vacílate Esto - Promos](https://www.youtube.com/playlist?list=PL3uNMsYzAo1gIEs1IPSIEVyQGjuzRVHUb)
+- [Vacílate Esto Podcast en la Cumbre](https://www.youtube.com/playlist?list=PL3uNMsYzAo1jMSwesgCCuGVUbFBgcb8wA)
+- [Vacílate Esto Comiendo](https://www.youtube.com/playlist?list=PL3uNMsYzAo1hPMCjVeGlQY2SIh9pE3nDp)
+- [Vacílate Esto - Streaming](https://www.youtube.com/playlist?list=PL3uNMsYzAo1jnCwMt9isFW8Vb2DIWAd-n)
+- [El Podcast Eterno](https://www.youtube.com/playlist?list=PL3uNMsYzAo1glubCL3fXIKgddOFaNv7Tg)
+- [Vacílate Esto Podcast](https://www.youtube.com/playlist?list=PL3uNMsYzAo1hq7TbbZM5zoHyFTdghGHuK)
 
 ## Optional
 

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, LibraryBig } from "lucide-react";
 import StickerMarquee from "@/components/StickerMarquee";
 import StickerHeader from "@/components/StickerHeader";
+import ChannelFormats from "@/components/ChannelFormats";
 import { BIBLIOTECA_PATH, bibliotecaPath, COLLECTION_NAME, LIBRARY_THEMES } from "@/data/biblioteca";
 import { AREAS, fichaPath, mixedByArea } from "@/data/fichas";
 
@@ -31,6 +32,11 @@ const BibliotecaHomeSection = () => (
         description="Lo que hemos contado sobre Venezuela y el mundo: historias, comida, viajes, deportes, marketing y cultura pop. Cada ficha responde una pregunta y te lleva al minuto del video."
       />
 
+      <nav aria-label="Explorar desde la portada" className="flex flex-wrap justify-center gap-x-6 gap-y-3 mb-8 font-body font-bold">
+        <a href="#biblioteca-temas-home" className="underline decoration-primary underline-offset-4 hover:text-primary">Explorar por tema</a>
+        <a href="#biblioteca-formatos-home" className="underline decoration-primary underline-offset-4 hover:text-primary">Explorar por formato</a>
+      </nav>
+      <h2 id="biblioteca-temas-home" className="scroll-mt-24 max-w-6xl mx-auto mb-5 font-display font-black text-2xl sm:text-3xl">Explorar por tema</h2>
       <ul className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto" data-testid="biblioteca-home">
         {AREAS.map((a, i) => (
           <li key={a.slug} className={`flex h-full flex-col rounded-3xl border-2 border-foreground bg-background p-5 sm:p-6 sticker-shadow-${i % 2 === 0 ? "primary" : "accent"}`}>
@@ -60,6 +66,8 @@ const BibliotecaHomeSection = () => (
         </p>
         </li>
       </ul>
+
+      <div className="max-w-6xl mx-auto mt-12"><ChannelFormats id="biblioteca-formatos-home" /></div>
 
       <p className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 font-body font-semibold text-sm sm:text-base">
         <Link to={BIBLIOTECA_PATH} className="underline decoration-primary decoration-2 underline-offset-4 hover:text-primary">Entrar a la biblioteca</Link>

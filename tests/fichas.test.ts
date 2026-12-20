@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { AREAS, FICHAS, fichaBySlug, fichaDescription, fichaFragmentUrl, fichaPath, fichasByArea, fichasByScope, mixedByArea, videoTitle } from "../src/data/fichas";
 import { BIBLIOTECA_NAME, COLLECTION_NAME, LIBRARY_THEMES } from "../src/data/biblioteca";
-import { EXPLORE_LINKS, YOUTUBE_FORMATS } from "../src/data/bibliotecaExtras";
+import { EXPLORE_LINKS, YOUTUBE_FORMATS, YOUTUBE_SUPPORT_LISTS } from "../src/data/bibliotecaExtras";
 import { findSearchShortcuts } from "../src/lib/searchShortcuts";
 import { isPublicRoute } from "../src/lib/routes";
 import { buildStaticPages } from "../scripts/seo/staticPagesPlugin";
@@ -136,7 +136,18 @@ describe("fichas de la Biblioteca de Vacílate Esto", () => {
       if (l.href.startsWith("/temas/")) expect(existsSync(`public/archivo/temas/${l.href.slice(7)}.json`), l.href).toBe(true);
       else expect(isPublicRoute(l.href), l.href).toBe(true);
     }
-    expect(YOUTUBE_FORMATS.map((f) => f.name)).toEqual(["Episodios largos", "Shorts", "Transmisiones en vivo"]);
-    for (const f of YOUTUBE_FORMATS) expect(isPublicRoute(f.href.split("?")[0]), f.href).toBe(true);
+    expect(YOUTUBE_FORMATS.map((f) => f.name)).toEqual(["Vacílate Esto Podcast", "Charlas", "Marketing Edition", "Cuentos", "Comiendo", "Metraje", "Podcast en la Cumbre", "Pelotica de Goma", "Vacílate El Mundial", "El Podcast Eterno"]);
+    expect(YOUTUBE_SUPPORT_LISTS.map((f) => f.name)).toEqual(["Streaming", "Promos"]);
+    const verified = JSON.parse(read("src/data/channelPlaylists.json")) as { title: string; href: string }[];
+    for (const f of [...YOUTUBE_FORMATS, ...YOUTUBE_SUPPORT_LISTS]) {
+      expect(verified.find((p) => p.title === f.playlistTitle)?.href, f.name).toBe(f.href);
+      expect(new URL(f.href).hostname).toBe("www.youtube.com");
+      expect(new URL(f.href).searchParams.get("list")).toBeTruthy();
+      if (f.siteLink) expect(isPublicRoute(f.siteLink.href), f.name).toBe(true);
+    }
+    const html = buildStaticPages(process.cwd()).find((p) => p.path === "/biblioteca")!.bodyHtml;
+    for (const f of [...YOUTUBE_FORMATS, ...YOUTUBE_SUPPORT_LISTS]) expect(html).toContain(f.href);
+    expect(html).toContain('id="explorar-temas"');
+    expect(html).toContain('id="explorar-formatos"');
   });
 });

@@ -3,7 +3,7 @@
  * (material que ya existe en el sitio) y los formatos reales del canal de YouTube.
  * Módulo sin dependencias de React.
  */
-import episodes from "./episodeTranscripts.json";
+import playlists from "./channelPlaylists.json";
 
 export interface ExploreGroup { name: string; links: { label: string; href: string }[] }
 export const EXPLORE_LINKS: ExploreGroup[] = [
@@ -25,15 +25,33 @@ export const EXPLORE_LINKS: ExploreGroup[] = [
   ] },
 ];
 
-const LIVE_TITLE = /stre+a?ming|\blive\b|en vivo/i;
-const all = episodes as { title: string }[];
-export const LIVE_COUNT = all.filter((e) => LIVE_TITLE.test(e.title)).length;
-export const EPISODE_COUNT = all.length;
-
-export interface YoutubeFormat { name: string; text: string; cta: string; href: string }
-/** Los tres formatos con que el canal publica: videos largos, Shorts y transmisiones en vivo. */
+export interface YoutubeFormat {
+  slug: string; name: string; text: string; cta: string; href: string; playlistTitle: string;
+  siteLink?: { label: string; href: string };
+}
+/** Snapshot público del canal: nombres y URLs exactos, comprobados el 20/12/2026.
+ * No deriva pertenencia a una lista a partir del título, tema o duración de un video.
+ */
+export const PLAYLIST_SOURCE = "https://www.youtube.com/@Vacilateestopodcast/playlists";
+export const PLAYLIST_CHECKED_AT = "2026-12-20";
+function format(slug: string, name: string, playlistTitle: string, text: string, siteLink?: YoutubeFormat["siteLink"]): YoutubeFormat {
+  const playlist = playlists.find((p) => p.title === playlistTitle);
+  if (!playlist) throw new Error(`Falta la lista verificada: ${playlistTitle}`);
+  return { slug, name, playlistTitle, text, cta: `Ver ${name} en YouTube`, href: playlist.href, siteLink };
+}
 export const YOUTUBE_FORMATS: YoutubeFormat[] = [
-  { name: "Episodios largos", text: `Las conversaciones completas. ${EPISODE_COUNT} videos largos tienen transcripción en el sitio, contando las transmisiones.`, cta: "Ver los episodios", href: "/episodios" },
-  { name: "Shorts", text: "Videos verticales de alrededor de un minuto. Ahí viven los Cuentos, que arrancan con «¿me creerías si te digo…?».", cta: "Buscar un Short por tema", href: "/temas" },
-  { name: "Transmisiones en vivo", text: `Los streamings del canal, que quedan guardados como videos largos. ${LIVE_COUNT} tienen transcripción.`, cta: "Buscar en las transmisiones", href: "/buscador?q=streaming" },
+  format("podcast", "Vacílate Esto Podcast", "Vacílate Esto Podcast", "Historias, misterios y curiosidades en las conversaciones de Juan y Jhon."),
+  format("charlas", "Charlas", "Vacílate Esto Charlas", "Conversaciones con invitados.", { label: "Explorar invitados en el sitio", href: "/invitados" }),
+  format("marketing-edition", "Marketing Edition", "Vacílate Esto Marketing Edition", "Publicidad, marcas y tendencias."),
+  format("cuentos", "Cuentos", "Vacílate Esto Cuentos", "Cortos de cultura pop e historias de todo el mundo."),
+  format("comiendo", "Comiendo", "Vacílate Esto Comiendo", "Rutas gastronómicas: lugares, platos y experiencias alrededor de la comida."),
+  format("metraje", "Metraje", "Vacílate Esto Metraje", "Juan lleva a Jhon o Jhon lleva a Juan a un lugar fuera del estudio para contar sus historias."),
+  format("podcast-en-la-cumbre", "Podcast en la Cumbre", "Vacílate Esto Podcast en la Cumbre", "Conversaciones y recorridos de montaña.", { label: "Conocer Podcast en la Cumbre", href: "/podcast-en-la-cumbre" }),
+  format("pelotica-de-goma", "Pelotica de Goma", "Pelotica de Goma", "El torneo y sus jornadas en el canal."),
+  format("vacilate-el-mundial", "Vacílate El Mundial", "Vacílate El Mundial", "El archivo de conversaciones y experiencias alrededor del Mundial.", { label: "Explorar el archivo del Mundial", href: "/vacilate-el-futbol" }),
+  format("podcast-eterno", "El Podcast Eterno", "El Podcast Eterno", "El proyecto y las conversaciones de El Podcast Eterno.", { label: "Conocer El Podcast Eterno", href: "/podcast-eterno" }),
+];
+export const YOUTUBE_SUPPORT_LISTS: YoutubeFormat[] = [
+  format("streaming", "Streaming", "Vacílate Esto - Streaming", "Transmisiones del canal."),
+  format("promos", "Promos", "Vacílate Esto - Promos", "Piezas promocionales del canal."),
 ];

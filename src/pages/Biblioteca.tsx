@@ -8,7 +8,8 @@ import {
   BIBLIOTECA_DESCRIPTION, BIBLIOTECA_NAME, BIBLIOTECA_NOTE, BIBLIOTECA_TITLE, BIBLIOTECA_PATH, bibliotecaJsonLd, bibliotecaPath, COLLECTION_DESCRIPTION, COLLECTION_NAME, LIBRARY_THEMES,
 } from "@/data/biblioteca";
 import { AREAS, FICHAS, fichaPath, fichasByArea, fichasByScope, fichaLabel, SCOPES, type ScopeSlug } from "@/data/fichas";
-import { EXPLORE_LINKS, YOUTUBE_FORMATS } from "@/data/bibliotecaExtras";
+import { EXPLORE_LINKS } from "@/data/bibliotecaExtras";
+import ChannelFormats from "@/components/ChannelFormats";
 
 const URL_PAGE = `${SITE}${BIBLIOTECA_PATH}`;
 const TITLE = BIBLIOTECA_TITLE;
@@ -53,6 +54,10 @@ const Biblioteca = () => {
           </p>
           <h1 className="font-display font-black text-4xl sm:text-6xl tracking-[-0.045em] leading-[0.98]">{BIBLIOTECA_NAME}</h1>
           <p className="font-body text-background/80 text-base sm:text-xl leading-relaxed mt-6 max-w-3xl">{BIBLIOTECA_DESCRIPTION}</p>
+          <nav aria-label="Explorar la biblioteca" className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-body font-bold">
+            <a href="#explorar-temas" className="underline underline-offset-4 hover:text-primary">Explorar por tema</a>
+            <a href="#explorar-formatos" className="underline underline-offset-4 hover:text-primary">Explorar por formato</a>
+          </nav>
           <ul className="mt-7 flex flex-wrap gap-3" aria-label="Áreas de la biblioteca">
             {AREAS.map((a) => (
               <li key={a.slug}>
@@ -71,6 +76,10 @@ const Biblioteca = () => {
       </section>
 
       <div className="container mx-auto px-4 max-w-5xl py-14 sm:py-16 space-y-14" data-testid="areas-biblioteca">
+        <div id="explorar-temas" className="scroll-mt-24">
+          <h2 className="font-display font-black text-2xl sm:text-3xl tracking-[-0.03em]">Explorar por tema</h2>
+          <p className="font-body text-base text-foreground/80 mt-2">Historias, comida, viajes, deportes, marketing y cultura pop: escoge el asunto que te dé curiosidad.</p>
+        </div>
         <div role="group" aria-label="Filtrar las fichas por ámbito" className="flex flex-wrap items-center gap-3" data-testid="filtro-ambito">
           <span className="font-body text-sm font-bold uppercase tracking-widest text-muted-foreground">Ámbito</span>
           <button type="button" aria-pressed={!scope} onClick={() => setScope()} className={chip(!scope)}>Todo ({FICHAS.length})</button>
@@ -141,21 +150,7 @@ const Biblioteca = () => {
           </ul>
         </section>
 
-        <section aria-labelledby="formatos-youtube">
-          <h2 id="formatos-youtube" className="font-display font-black text-2xl sm:text-3xl tracking-[-0.03em]">De dónde sale el material</h2>
-          <p className="font-body text-base text-foreground/80 leading-relaxed mt-2 max-w-3xl">
-            Todo viene del canal de YouTube de Vacílate Esto, en los formatos que el canal publica.
-          </p>
-          <dl className="grid gap-4 sm:grid-cols-3 mt-5" data-testid="formatos-youtube">
-            {YOUTUBE_FORMATS.map((f) => (
-              <div key={f.name} className="rounded-2xl border-2 border-foreground bg-card p-5">
-                <dt className="font-display font-black text-xl tracking-[-0.02em]">{f.name}</dt>
-                <dd className="font-body text-base text-foreground/80 leading-relaxed mt-2">{f.text}</dd>
-                <dd className="font-body text-base mt-3"><Link to={f.href} className={`font-semibold ${link}`}>{f.cta}</Link></dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <ChannelFormats />
 
         <p className="flex flex-wrap gap-x-6 gap-y-2 font-body text-base">
           <Link to="/buscador" className={`font-semibold ${link}`}>Buscar cualquier palabra en los episodios</Link>

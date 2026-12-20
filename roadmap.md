@@ -83,3 +83,7 @@
 - [x] Gastronomía, viajes y deportes en la presentación de la marca y accesos en la biblioteca
 - [ ] Fichas propias de gastronomía, viajes y deportes — espera el detalle del pedido en cola, que no llegó al chat
 - [x] Formatos reales de YouTube (episodios largos, Shorts, transmisiones en vivo) en la biblioteca — confirmar con el usuario si el pedido en cola pedía algo más
+
+## Navegación por formatos del canal
+- [x] Separar temas y diez formatos confirmados en biblioteca y home; listas de apoyo aparte.
+- [x] Verificar enlaces oficiales, HTML inicial, pruebas, escritorio, móvil y compilación final; guardar sin publicar.
