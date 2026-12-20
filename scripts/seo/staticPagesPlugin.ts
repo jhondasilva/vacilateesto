@@ -14,6 +14,10 @@ import {
   CUENTOS, cuentoJsonLd, cuentoPath, episodePath, GUIDE, GUIDE_LINKS, guideJsonLd, minuteLabel, POSITIONING, VENEZOLANIDAD_DATE, VENEZOLANIDAD_PATH,
   youtubeAt, type Block, type Inline,
 } from "../../src/data/venezolanidad";
+import {
+  BIBLIOTECA_DESCRIPTION, BIBLIOTECA_NAME, BIBLIOTECA_NOTE, BIBLIOTECA_PATH, bibliotecaJsonLd, bibliotecaPath, fragmentClock, fragmentDate, fragmentUrl,
+  LIBRARY_THEMES, themeDescription, themeJsonLd, themeTitle, type Fragment,
+} from "../../src/data/biblioteca";
 import { escapeHtml, renderStaticPage, type StaticPage } from "./staticHtml";
 
 const SITE = "https://www.vacilateesto.com";
@@ -29,7 +33,7 @@ const ts = (seconds: number) => {
   return h ? `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${m}:${String(r).padStart(2, "0")}`;
 };
 const shell = (inner: string) =>
-  `<main class="container mx-auto max-w-4xl px-4 pb-16 pt-28"><nav aria-label="Secciones"><a href="/">Inicio</a> · <a href="/episodios">Episodios</a> · <a href="/invitados">Invitados</a> · <a href="/temas">Temas</a> · <a href="/hosts">Hosts</a></nav>${inner}</main>`;
+  `<main class="container mx-auto max-w-4xl px-4 pb-16 pt-28"><nav aria-label="Secciones"><a href="/">Inicio</a> · <a href="/biblioteca">Biblioteca</a> · <a href="/episodios">Episodios</a> · <a href="/invitados">Invitados</a> · <a href="/temas">Temas</a> · <a href="/hosts">Hosts</a></nav>${inner}</main>`;
 const a = (href: string, text: string) => `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
 const NOTICE =
   "Transcripción automática: la generó un programa a partir del audio, puede contener errores, no identifica quién habla y sus tiempos son aproximados.";
@@ -258,6 +262,34 @@ export const buildStaticPages = (root: string): StaticPage[] => {
         `<article><p>${a("/blog", "Blog")} · ${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</p><h1>${escapeHtml(c.h1)}</h1>${blocksHtml(c.blocks)}<blockquote><p>${escapeHtml(c.question)}</p></blockquote><h2>De dónde sale este cuento</h2><ul>${c.sources.map(
           (s) => `<li>${a(episodePath(s.videoId), s.title)}, publicado el ${escapeHtml(s.published)}. ${a(youtubeAt(s.videoId, s.start), `Ver en YouTube desde el minuto ${minuteLabel(s.start)}`)}</li>`,
         ).join("")}</ul><p>El texto resume esos tramos con palabras nuestras y no lleva citas textuales. La transcripción de cada episodio es automática y puede tener errores.</p><h2>Más cuentos para la sobremesa</h2><ul>${CUENTOS.filter((o) => o.slug !== c.slug).map((o) => `<li>${a(cuentoPath(o.slug), o.h1)}</li>`).join("")}<li>${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</li></ul></article>`,
+      ),
+    });
+  }
+  // Biblioteca digital de la venezolanidad: portada y un HTML por tema con sus primeros fragmentos.
+  const fragmentHtml = (f: Fragment) =>
+    `<li><h3>${f.kind === "episodio" ? a(`/episodios/${f.id}`, f.title) : escapeHtml(f.title)}</h3><p>${f.kind === "episodio" ? "Episodio" : "Short"} · ${escapeHtml(fragmentDate(f.date))} · minuto ${fragmentClock(f.t)}</p><blockquote><p>${escapeHtml(f.x)}</p></blockquote><p>${a(fragmentUrl(f), `Oír desde el minuto ${fragmentClock(f.t)}`)}</p></li>`;
+  editorial.push({
+    path: BIBLIOTECA_PATH,
+    title: `${BIBLIOTECA_NAME} | Vacílate Esto`,
+    description: BIBLIOTECA_DESCRIPTION,
+    canonical: `${SITE}${BIBLIOTECA_PATH}`,
+    jsonLd: bibliotecaJsonLd(),
+    bodyHtml: shell(
+      `<h1>${escapeHtml(BIBLIOTECA_NAME)}</h1><p>${escapeHtml(BIBLIOTECA_DESCRIPTION)}</p><p>${escapeHtml(BIBLIOTECA_NOTE)}</p><ul>${LIBRARY_THEMES.map(
+        (t) => `<li><h2>${a(bibliotecaPath(t.slug), t.name)}</h2><p>${escapeHtml(t.summary)} ${t.total} fragmentos.</p>${t.preview[0] ? `<blockquote><p>${escapeHtml(t.preview[0].x)}</p></blockquote>` : ""}</li>`,
+      ).join("")}</ul><p>${a("/temas", "Todos los temas del archivo")} · ${a("/buscador", "Buscador")} · ${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</p>`,
+    ),
+  });
+  for (const t of LIBRARY_THEMES) {
+    editorial.push({
+      path: bibliotecaPath(t.slug),
+      title: themeTitle(t),
+      description: themeDescription(t),
+      canonical: `${SITE}${bibliotecaPath(t.slug)}`,
+      ogType: "article",
+      jsonLd: themeJsonLd(t),
+      bodyHtml: shell(
+        `<article><p>${a(BIBLIOTECA_PATH, BIBLIOTECA_NAME)}</p><h1>${escapeHtml(t.name)}</h1>${t.intro.map((x) => `<p>${escapeHtml(x)}</p>`).join("")}<h2>Fragmentos de las transcripciones</h2><p>${escapeHtml(BIBLIOTECA_NOTE)} Aquí van los primeros ${t.preview.length} de ${t.total}.</p><ol>${t.preview.map(fragmentHtml).join("")}</ol><h2>Artículos relacionados</h2><ul>${t.articles.map((l) => `<li>${a(l.href, l.label)}</li>`).join("")}</ul><h2>Sigue por aquí</h2><ul>${t.related.map((l) => `<li>${a(l.href, l.label)}</li>`).join("")}</ul><h2>Otros temas de la biblioteca</h2><p>${LIBRARY_THEMES.filter((o) => o.slug !== t.slug).map((o) => a(bibliotecaPath(o.slug), o.name)).join(", ")}</p></article>`,
       ),
     });
   }

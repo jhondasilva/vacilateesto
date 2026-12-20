@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MediaHoldingSection from "@/components/MediaHoldingSection";
 import { supabase } from "@/integrations/supabase/client";
 // PDF estático servido desde /public/media-kit/
 import { useToast } from "@/hooks/use-toast";
@@ -519,7 +520,7 @@ const MediaKit = () => {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "name": "Media Kit Vacílate Esto 2026",
-            "description": "Media Kit dla marca venezolana de entretenimiento y cultura Vacílate Esto: métricas, formatos y oportunidades de patrocinio.",
+            "description": "Media Kit de Vacílate Esto, marca venezolana de entretenimiento y cultura: métricas, formatos y oportunidades de patrocinio.",
             "url": "https://www.vacilateesto.com/media-kit",
             "mainEntity": {
               "@type": "Organization",
@@ -1011,6 +1012,9 @@ const MediaKit = () => {
               </div>
             </div>
           </section>
+
+          {/* Modelo de negocio (antes en la portada) */}
+          <div className="pt-16 md:pt-24 border-b-4 border-foreground"><MediaHoldingSection /></div>
 
           {/* Sponsorship Plans Section */}
           <section className="py-16 md:py-24 bg-foreground relative overflow-hidden border-b-4 border-foreground">

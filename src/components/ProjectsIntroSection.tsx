@@ -26,7 +26,7 @@ const ProjectsIntroSection = () => (
     <div className="container mx-auto px-4">
       <StickerHeader
         titleId="proyectos-title"
-        badge="Más que un podcast"
+        badge="Formatos"
         badgeIcon={Sparkles}
         title="los"
         highlight="proyectos"

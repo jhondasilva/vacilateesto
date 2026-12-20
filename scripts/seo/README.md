@@ -76,3 +76,13 @@ node scripts/seo/build-archive.mjs --descubrir
 Agrega el tema (o suma el término a uno existente), corre `bun run archive:refresh`
 y revisa `coverage.json`. Los temas con pasajes revisados a mano siguen en
 `src/data/topics.ts` y se combinan con los detectados en `src/data/archive.ts`.
+
+## Biblioteca digital de la venezolanidad
+
+`npm run biblioteca:build` (o `node scripts/seo/build-biblioteca.mjs`) regenera los fragmentos de `/biblioteca` a partir de las mismas transcripciones versionadas y del índice mínimo de Shorts. Córrelo después de `archive:refresh` cuando haya episodios nuevos.
+
+- Léxico de los nueve temas: `scripts/seo/bibliotecaLexicon.mjs` (términos centrales, de contexto y exclusiones).
+- Curaduría: un tramo entra si nombra un término central y contexto suficiente, y el extracto mismo nombra el tema; se omiten transmisiones en vivo y jornadas; máximo 3 tramos por episodio.
+- Salidas (no se editan a mano): `public/biblioteca/<slug>.json` y `src/data/bibliotecaIndex.json`.
+- `node scripts/seo/build-biblioteca.mjs --muestra` imprime los primeros fragmentos por tema para revisarlos.
+- Los textos de introducción y los artículos relacionados están en `src/data/biblioteca.ts`.

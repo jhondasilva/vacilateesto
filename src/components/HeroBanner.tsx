@@ -6,7 +6,7 @@ const HeroBanner = () => {
       <div className="w-full">
         <img
           src={headerBanner}
-          alt="Vacílate Esto - JuanSofa y JhonSnacks, los hosts dla marca venezolana de entretenimiento y cultura"
+          alt="Vacílate Esto - JuanSofa y JhonSnacks, los hosts de la marca venezolana de entretenimiento y cultura"
           width={1584}
           height={396}
           className="w-full h-auto aspect-[4/1] object-cover"

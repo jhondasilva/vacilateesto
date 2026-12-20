@@ -30,7 +30,7 @@ const VacilateElMundialSection = () => (
             <Archive className="w-3.5 h-3.5" aria-hidden="true" /> Archivo · Mundial 2026
           </p>
           <h2 id="vem-title" className="font-display font-black tracking-[-0.03em] leading-[0.95] text-3xl sm:text-4xl md:text-5xl mt-4">
-            vacílate <span className="text-gradient italic">el fútbol</span>
+            vacílate <span className="text-gradient italic inline-block pr-[0.12em]">el fútbol</span>
           </h2>
           <p className="font-body text-sm sm:text-base text-muted-foreground leading-relaxed mt-4">
             Así cubrimos el Mundial 2026 en México, Estados Unidos y Canadá: el fútbol visto desde la comida, la calle y los cuentos de la ruta. El torneo terminó en julio de 2026 y la cobertura queda aquí como archivo.

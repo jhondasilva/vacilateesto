@@ -8,6 +8,7 @@
     "validate:sections": "node scripts/validate-home-sections.mjs",
     "archive:refresh": "node scripts/seo/regenerate-archive.mjs",
     "archive:build": "node scripts/seo/build-archive.mjs",
+    "biblioteca:build": "node scripts/seo/build-biblioteca.mjs",
     "prebuild": "node scripts/validate-home-sections.mjs",
     "build": "vite build",
     "build:dev": "vite build --mode development",

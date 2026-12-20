@@ -54,7 +54,7 @@ const Header = ({ locale = "es" }: { locale?: "es" | "en" }) => {
           </Link>
 
           {/* Desktop Nav */}
-          <nav aria-label={english ? "Main navigation — other pages in Spanish" : undefined} className="hidden xl:flex items-center gap-3 2xl:gap-4 pl-4">
+          <nav aria-label={english ? "Main navigation — other pages in Spanish" : undefined} className="hidden xl:flex items-center gap-1.5 min-[1360px]:gap-3 2xl:gap-4 pl-3">
             {links.map((link) => {
               const isHashLink = link.href.includes('#') && !link.external;
               

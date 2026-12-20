@@ -21,8 +21,8 @@ const CumbreHomeSection = () => (
     <div className="container mx-auto px-4">
       <div className="grid lg:grid-cols-12 gap-10 items-center max-w-6xl mx-auto">
         <div className="lg:col-span-4">
-          <div className="max-w-[240px] sm:max-w-xs mx-auto rounded-3xl border-2 border-background bg-background p-6 -rotate-2 shadow-[8px_8px_0_hsl(var(--primary))]">
-            <img src={logoCumbre} alt="Podcast en la Cumbre" loading="lazy" decoding="async" className="w-full h-auto" />
+          <div className="max-w-[240px] sm:max-w-xs mx-auto -rotate-2">
+            <img src={logoCumbre} alt="Podcast en la Cumbre" loading="lazy" decoding="async" className="w-full h-auto brightness-0 invert" />
           </div>
         </div>
         <div className="lg:col-span-8">
@@ -30,7 +30,7 @@ const CumbreHomeSection = () => (
             <Mountain className="w-3.5 h-3.5" aria-hidden="true" /> Documental · Tercera expedición
           </p>
           <h2 id="cumbre-title" className="font-display font-black tracking-[-0.04em] leading-[0.92] text-4xl sm:text-6xl md:text-7xl mt-5">
-            pico <span className="text-gradient italic">bolívar</span>
+            pico <span className="text-gradient italic inline-block pr-[0.12em]">bolívar</span>
           </h2>
           <p className="font-body text-base sm:text-lg text-background/85 leading-relaxed mt-6 max-w-2xl">
             El 21 de noviembre de 2026, Podcast en la Cumbre llegó a la montaña más alta de Venezuela. La introducción se grabó en la cima del Pico Bolívar y la conversación en el campamento Albornoz, la base de la cumbre.

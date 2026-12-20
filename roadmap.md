@@ -72,3 +72,9 @@
 - [x] HTML inicial, schema, sitemap, buscador, invitados, comando único de regeneración, documentación y pruebas con muestra aleatoria.
 - [ ] Tras cargar subtítulos nuevos: correr `bun run archive:refresh` y publicar — espera nuevos textos y la publicación del usuario.
 
+
+- [x] Reposicionar como marca venezolana de entretenimiento y cultura; portada reordenada; /biblioteca con 9 temas; negocio y métricas en Media Kit (sin publicar)
+- [x] Verificar build, prerender y sitemap de /biblioteca y sus 9 rutas, llms.txt sin Fun Educaitment, comedia, menús, enlaces y pruebas; conservar los 623 fragmentos
+- [ ] Decidir la cifra única de impresiones (54,98M por cuentas o 21,56M por publicaciones) y la fuente de las cifras de Guerra de Comerciales — espera a Jhon
+- [ ] Regenerar los PDF del Media Kit y actualizar funciones del servidor (feed de episodios, blog automático) con el nuevo posicionamiento — espera autorización, implica desplegar
+- [ ] Actualizar /podcast-en-la-cumbre, que aún describe el Pico Bolívar como plan — espera texto de Jhon
