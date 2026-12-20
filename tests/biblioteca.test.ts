@@ -114,11 +114,11 @@ describe("Biblioteca digital de la venezolanidad", () => {
 describe("posicionamiento público", () => {
   const PUBLIC = ["index.html", "public/llms.txt", "vite.config.ts", "src/pages/Index.tsx", "src/lib/seo.ts", "src/components/HeroSection.tsx", "src/components/Footer.tsx", "src/pages/MediaKit.tsx", "src/pages/Hosts.tsx", "src/components/VacilateElMundialSection.tsx"];
   it("usa el título y la descripción nuevos", () => {
-    expect(BRAND_TITLE).toBe("Vacílate Esto | Entretenimiento y cultura venezolana");
+    expect(BRAND_TITLE).toBe("Vacílate Esto | Entretenimiento y cultura desde Venezuela");
     expect(read("index.html")).toContain(`<title>${BRAND_TITLE}</title>`);
     expect(read("src/lib/seo.ts")).toContain(BRAND_TITLE);
     expect(read("index.html")).toContain(BRAND_SHORT);
-    expect(BRAND_LONG).toMatch(/marca venezolana de entretenimiento y cultura.*2020/);
+    expect(BRAND_LONG).toMatch(/marca de entretenimiento y cultura hecha en Venezuela.*2020/);
     expect(BRAND_LONG).toMatch(/El podcast es uno de sus formatos/);
   });
   it("retira Fun Educaitment, el encuadre anterior, cifras sin fuente y voseo", () => {

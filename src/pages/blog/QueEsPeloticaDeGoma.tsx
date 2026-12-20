@@ -64,7 +64,7 @@ const QueEsPeloticaDeGoma = () => (
 
     <h2 id="historia">Historia: del barrio a la cancha</h2>
     <p>
-      El proyecto nació dentro de <a href="/">Vacílate Esto</a>, una marca venezolana de entretenimiento y cultura, con episodios largos, redes sociales, eventos y una comunidad que consume sus contenidos desde Spotify, YouTube, Instagram y TikTok. La idea fue sencilla: si el béisbol es el deporte nacional de Venezuela, ¿por qué no hay un formato de entretenimiento que lo cuente desde la calle, sin filtros ni solemnidad de estadio?
+      El proyecto nació dentro de <a href="/">Vacílate Esto</a>, una marca de entretenimiento y cultura hecha en Venezuela, con episodios largos, redes sociales, eventos y una comunidad que consume sus contenidos desde Spotify, YouTube, Instagram y TikTok. La idea fue sencilla: si el béisbol es el deporte nacional de Venezuela, ¿por qué no hay un formato de entretenimiento que lo cuente desde la calle, sin filtros ni solemnidad de estadio?
     </p>
     <p>
       De ahí salió la primera versión de la liga. Lo que comenzó como un experimento de contenido se convirtió en un fenómeno local. Equipos con nombres de barrio, chivos —figuras que lideran cada franquicia— y una narración que suena más a conversación de esquina que a transmisión deportiva tradicional.

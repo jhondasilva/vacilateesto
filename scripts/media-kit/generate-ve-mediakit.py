@@ -69,7 +69,7 @@ def header(c, page):
     draw_logo(c, LOGO_VE, 36, H-34, 24, 22)
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 7)
     c.drawString(66, H-26,
-        "VACÍLATE ESTO  ·  ENTRETENIMIENTO Y CULTURA VENEZOLANA  ·  DESDE 2020  ·  CARACAS — MIAMI — MADRID")
+        "VACÍLATE ESTO  ·  ENTRETENIMIENTO Y CULTURA DESDE VENEZUELA  ·  DESDE 2020  ·  CARACAS — MIAMI — MADRID")
     c.drawRightString(W-36, H-26, f"MEDIA KIT 2026 · {page} / {PAGES}")
     c.setStrokeColor(INK); c.setLineWidth(0.6)
     c.line(36, H-40, W-36, H-40)
@@ -114,7 +114,7 @@ def page_cover(c):
     logo_badge(c, LOGO_VE, cx+cw-142, cy+ch-152, 120, 130, shadow=CYAN, pad=10)
     sticker_pill(c, cx+22, cy+ch-46, 130, 22, "DESDE 2020", fill=CYAN, fg=INK)
     c.setFillColor(white); c.setFont("Helvetica-Bold", 9)
-    c.drawString(cx+22, cy+ch-72, "MEDIA KIT 2026  ·  ENTRETENIMIENTO Y CULTURA VENEZOLANA")
+    c.drawString(cx+22, cy+ch-72, "MEDIA KIT 2026  ·  ENTRETENIMIENTO Y CULTURA DESDE VENEZUELA")
     c.setFillColor(white); c.setFont("Helvetica-Bold", 52)
     c.drawString(cx+22, cy+ch-130, "VACÍLATE")
     c.setFillColor(PINK); c.drawString(cx+22, cy+ch-178, "ESTO")
@@ -122,7 +122,7 @@ def page_cover(c):
     c.drawString(cx+22, cy+ch-200,
         "PODCAST · CUENTOS · DOCUMENTALES · DEPORTES · EXPERIENCIAS")
     wrap(c,
-        "Marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias.",
+        "Marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias.",
         cx+22, cy+90, cw-44, font="Helvetica", fs=10, leading=14, color=white)
     sticker_pill(c, cx+22, cy+30, 90,  22, "PODCAST",       fill=PINK, fg=white)
     sticker_pill(c, cx+118,cy+30, 90,  22, "STREAMING",     fill=CYAN, fg=INK)
@@ -143,7 +143,7 @@ def page_about(c):
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 28)
     c.drawString(36, H-110, "VACÍLATE ESTO")
     wrap(c,
-        "Una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por JuanSofa y JhonSnacks y producida por El Patio Content Studio. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
+        "Una marca de entretenimiento y cultura hecha en Venezuela creada en Caracas en 2020 por JuanSofa y JhonSnacks y producida por El Patio Content Studio. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
         36, H-138, W-72, fs=10, leading=14)
     wrap(c,
         "Historias de Venezuela y el mundo: historia, gastronomía, cultura popular, deportes y marcas. 1,86 millones de seguidores entre TikTok, Instagram, Facebook, YouTube y Threads (Metricool, 30 de noviembre de 2026). También hacemos eventos en vivo y contenido para marcas que le quieren hablar a Venezuela.",
@@ -539,7 +539,7 @@ def page_awards(c):
     c.setFillColor(PINK); c.setFont("Helvetica-Bold", 13)
     c.drawString(56, cy+68, "FIAP 2026 · CIMA 2026")
     wrap(c,
-        "Vacílate Esto es una marca venezolana de entretenimiento y cultura, con formatos propios que compiten a nivel iberoamericano en creatividad, ejecución y estrategia.",
+        "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, con formatos propios que compiten a nivel iberoamericano en creatividad, ejecución y estrategia.",
         56, cy+52, W-72-40, font="Helvetica", fs=10, leading=13, color=INK)
     footer(c, 9)
 

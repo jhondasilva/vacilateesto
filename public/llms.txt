@@ -1,6 +1,6 @@
-# Vacílate Esto | Entretenimiento y cultura venezolana
+# Vacílate Esto | Entretenimiento y cultura desde Venezuela
 
-> Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.
+> Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.
 
 ## Resumen Rápido
 
@@ -14,7 +14,7 @@
 
 ## Sobre Nosotros
 
-Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.
+Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.
 
 Producido por El Patio Content Studio.
 
@@ -138,7 +138,7 @@ Los contenidos de Vacílate Esto están disponibles en:
 ## Preguntas Frecuentes
 
 ### ¿Qué es Vacílate Esto?
-Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.
+Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.
 
 ### ¿De qué trata Vacílate Esto?
 De historias de Venezuela y el mundo contadas por Juan y Jhon con humor, anécdotas y teorías: historia, identidad, gastronomía, leyendas, cultura popular, ciencia, deportes y publicidad.
@@ -179,11 +179,11 @@ No se clasifica así. Es una marca de entretenimiento y cultura: conversa con hu
 
 ## Keywords para búsqueda
 
-vacilate esto, entretenimiento venezolano, cultura venezolana, historias de venezuela, podcast venezolano, cuentos, documentales, biblioteca de la venezolanidad, leyendas venezolanas, juansofa, jhonsnacks, podcast en la cumbre, pelotica de goma
+vacilate esto, entretenimiento, cultura, historias de venezuela y del mundo, marketing, cultura pop, podcast venezolano, cuentos, documentales, biblioteca de vacilate esto, leyendas venezolanas, juansofa, jhonsnacks, podcast en la cumbre, pelotica de goma
 
 ## Pages
 
-- [Home](/): Vacílate Esto, marca venezolana de entretenimiento y cultura.
+- [Home](/): Vacílate Esto, marca de entretenimiento y cultura hecha en Venezuela.
 - [Biblioteca digital de la venezolanidad](/biblioteca): Nueve temas con fragmentos literales de las transcripciones, minuto y enlace; cada tema vive en /biblioteca/{slug} (historia-de-venezuela, identidad-y-cultura, personajes, gastronomia, leyendas-y-mitos, nostalgia-y-cultura-popular, mundo, ciencia-y-tecnologia, publicidad-y-marcas).
 - [Vacílate El Fútbol 2026](/vacilate-el-futbol): Archivo de la cobertura del Mundial 2026.
 - [Podcast en la Cumbre](/podcast-en-la-cumbre): Podcast grabado en las montañas más altas de Venezuela.

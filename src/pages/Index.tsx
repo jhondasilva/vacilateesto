@@ -26,8 +26,8 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Vacílate Esto | Entretenimiento y cultura venezolana</title>
-        <meta name="description" content="Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías." />
+        <title>Vacílate Esto | Entretenimiento y cultura desde Venezuela</title>
+        <meta name="description" content="Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías." />
         <meta name="keywords" content={BRAND_KEYWORDS} />
         <link rel="canonical" href="https://www.vacilateesto.com/" />
         
@@ -42,16 +42,16 @@ const Index = () => {
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Vacílate Esto" />
-        <meta property="og:title" content="Vacílate Esto | Entretenimiento y cultura venezolana" />
-        <meta property="og:description" content="Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías." />
+        <meta property="og:title" content="Vacílate Esto | Entretenimiento y cultura desde Venezuela" />
+        <meta property="og:description" content="Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías." />
         <meta property="og:url" content="https://www.vacilateesto.com/" />
         <meta property="og:locale" content="es_VE" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@vacilateesto" />
-        <meta name="twitter:title" content="Vacílate Esto | Entretenimiento y cultura venezolana" />
-        <meta name="twitter:description" content="Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías." />
+        <meta name="twitter:title" content="Vacílate Esto | Entretenimiento y cultura desde Venezuela" />
+        <meta name="twitter:description" content="Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías." />
 
         {/* JSON-LD Structured Data - Organization */}
         <script type="application/ld+json">
@@ -61,7 +61,7 @@ const Index = () => {
             "@id": "https://www.vacilateesto.com/#organization",
             "name": "Vacílate Esto",
             "alternateName": ["Vacilate Esto", "VE"],
-            "description": "Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
+            "description": "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
             "url": "https://www.vacilateesto.com",
             "logo": "https://www.vacilateesto.com/favicon.png",
             "image": "https://www.vacilateesto.com/favicon.png",
@@ -87,7 +87,7 @@ const Index = () => {
               "@type": "Organization",
               "name": "El Patio Content Studio"
             },
-            "slogan": "Entretenimiento y cultura venezolana",
+            "slogan": "Entretenimiento y cultura desde Venezuela",
             "knowsAbout": ["Entertainment", "Venezuelan Culture", "History of Venezuela", "Gastronomy", "Sports", "Advertising", "Podcast", "Documentary"]
           })}
         </script>
@@ -100,7 +100,7 @@ const Index = () => {
             "@id": "https://www.vacilateesto.com/#podcast",
             "name": "Vacílate Esto",
             "creator": HOST_REFERENCES,
-            "description": "Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
+            "description": "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
             "url": "https://www.vacilateesto.com",
             "webFeed": "https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1",
             "inLanguage": "es-VE",
@@ -109,7 +109,7 @@ const Index = () => {
             },
             "genre": ["Entertainment", "Sports", "Food", "History", "Culture"],
             "audience": { "@type": "PeopleAudience", "suggestedMinAge": TARGET_MIN_AGE },
-            "keywords": "entretenimiento venezolano, cultura venezolana, historias de Venezuela, podcast, cuentos, documentales",
+            "keywords": "entretenimiento, cultura, historias de Venezuela y del mundo, marketing, cultura pop, podcast, cuentos, documentales",
             "countryOfOrigin": {
               "@type": "Country",
               "name": "Venezuela"
@@ -140,7 +140,7 @@ const Index = () => {
             "name": "Vacílate Esto",
             "alternateName": "Vacilate Esto",
             "url": "https://www.vacilateesto.com",
-            "description": "Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
+            "description": "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
             "inLanguage": "es-VE",
             "publisher": {
               "@id": "https://www.vacilateesto.com/#organization"
@@ -159,7 +159,7 @@ const Index = () => {
                 "name": "¿Qué es Vacílate Esto?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma."
+                  "text": "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma."
                 }
               },
               {
@@ -239,7 +239,7 @@ const Index = () => {
         <main role="main" aria-label="Contenido principal de Vacílate Esto">
           <article itemScope itemType="https://schema.org/Organization">
             <meta itemProp="name" content="Vacílate Esto" />
-            <meta itemProp="description" content="Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías." />
+            <meta itemProp="description" content="Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías." />
             <meta itemProp="inLanguage" content="es-VE" />
             <HeroBanner />
             <HeroSection />

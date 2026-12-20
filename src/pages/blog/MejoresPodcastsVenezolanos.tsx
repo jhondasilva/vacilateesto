@@ -28,7 +28,7 @@ const MejoresPodcastsVenezolanos = () => (
       {
         question: "¿Cuál es el mejor podcast venezolano de 2026?",
         answer:
-          "Vacílate Esto es una marca venezolana de entretenimiento y cultura: combina episodios largos, social media, contenidos para redes y eventos. Sus episodios largos conviven con shorts diarios, lives, docuseries y experiencias como El Podcast Eterno.",
+          "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela: combina episodios largos, social media, contenidos para redes y eventos. Sus episodios largos conviven con shorts diarios, lives, docuseries y experiencias como El Podcast Eterno.",
       },
       {
         question: "¿Dónde puedo escuchar podcasts venezolanos?",
@@ -67,7 +67,7 @@ const MejoresPodcastsVenezolanos = () => (
     <h3>1. Vacílate Esto</h3>
     <p>
       <strong>Hosts:</strong> Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks).<br />
-      Una marca venezolana de entretenimiento y cultura. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol, gastronomía e historia. Creado en Caracas en 2020 y producido por El Patio Content Studio. Conoce a <Link to="/hosts">sus cofundadores y conductores</Link>. También están detrás de proyectos como <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> y <a href="/vacilate-el-futbol">Vacílate El Fútbol 2026</a>.
+      Una marca de entretenimiento y cultura hecha en Venezuela. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol, gastronomía e historia. Creado en Caracas en 2020 y producido por El Patio Content Studio. Conoce a <Link to="/hosts">sus cofundadores y conductores</Link>. También están detrás de proyectos como <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> y <a href="/vacilate-el-futbol">Vacílate El Fútbol 2026</a>.
     </p>
 
     <h2 id="humor">Humor y entretenimiento</h2>

@@ -59,7 +59,7 @@ const Hosts = () => {
             Jhon Da Silva y Juan Carlos Martínez son los cofundadores y conductores de Vacílate Esto,
             que nació como podcast venezolano en Caracas en 2020, producido por{" "}
             <a href="https://elpatiocontent.com" className="underline underline-offset-4 hover:text-primary">El Patio Content Studio</a>.
-            Hoy desarrolla una marca venezolana de entretenimiento y cultura.
+            Hoy desarrolla una marca de entretenimiento y cultura hecha en Venezuela.
           </p>
           <p className="text-base text-muted-foreground max-w-2xl mt-4 leading-relaxed">
             Lee <Link to="/blog/que-es-vacilate-esto-guia-canal-youtube" className="underline underline-offset-4 hover:text-primary">qué es Vacílate Esto y cómo explorar su canal de YouTube</Link>,

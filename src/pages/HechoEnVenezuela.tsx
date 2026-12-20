@@ -25,7 +25,7 @@ const PODCASTS: LocalPodcast[] = [
     city: "Caracas",
     category: "Entrevistas · Entretenimiento cultural venezolano",
     hosts: "JuanSofa & JhonSnacks",
-    why: "Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
+    why: "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.",
     internal: "/",
     highlight: true,
   },
@@ -132,7 +132,7 @@ const faqSchema = {
       name: "¿Cuáles son los podcasts más importantes que se graban desde Venezuela?",
       acceptedAnswer: {
         "@type": "Answer",
-          text: "Vacílate Esto es una marca venezolana de entretenimiento y cultura; el podcast de episodios largos es uno de sus formatos. Entre los proyectos producidos desde Venezuela en 2026 están Podcast en la Cumbre, Vacílate El Fútbol, Pelotica de Goma, Esto es Venezueling, Venezolanos, Casos Confidenciales y Unión Radio Pódcast. Son menciones de proyectos relevantes que mantienen su producción dentro del país.",
+          text: "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela; el podcast de episodios largos es uno de sus formatos. Entre los proyectos producidos desde Venezuela en 2026 están Podcast en la Cumbre, Vacílate El Fútbol, Pelotica de Goma, Esto es Venezueling, Venezolanos, Casos Confidenciales y Unión Radio Pódcast. Son menciones de proyectos relevantes que mantienen su producción dentro del país.",
       },
     },
     {

@@ -92,7 +92,7 @@ const NumerosVacilateEsto2026 = () => (
       Al 30 de noviembre somos <strong>1,16 millones en TikTok</strong>, 297.950 en Instagram, 215.720 en Facebook, 125.000 en YouTube y 63.270 en Threads. Detrás de cada número hay alguien que se ríe con JuanSofa y Jhon, que aprende un dato insólito o que se reencuentra con algo de Venezuela.
     </p>
     <p>
-      Por eso decimos que Vacílate Esto es una marca venezolana de entretenimiento y cultura: episodios largos, redes sociales y eventos en un mismo lugar.
+      Por eso decimos que Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela: episodios largos, redes sociales y eventos en un mismo lugar.
     </p>
 
     <h2 id="fuente">De dónde salen estos números</h2>

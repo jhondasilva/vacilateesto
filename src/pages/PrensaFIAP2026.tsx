@@ -137,7 +137,7 @@ const PrensaFIAP2026 = () => {
               estrategia digital, lanzamiento de programas, promoción de broadcast y eventos en vivo o híbridos.
             </p>
             <p>
-              Los FIAP 2026 consolidan a Vacílate Esto como una marca venezolana de entretenimiento y cultura
+              Los FIAP 2026 consolidan a Vacílate Esto como una marca de entretenimiento y cultura hecha en Venezuela
               con capacidad de crear formatos propios que compiten a nivel
               iberoamericano en creatividad, ejecución y estrategia.
             </p>

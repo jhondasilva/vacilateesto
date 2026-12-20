@@ -108,7 +108,7 @@ const FiapPremios = () => (
 
     <h2 id="que-significa">Qué significa para Venezuela</h2>
     <p>
-      Estos premios consolidan a Vacílate Esto como <strong>una marca venezolana de entretenimiento y cultura</strong>, con capacidad de crear formatos propios que compiten a nivel iberoamericano en creatividad, ejecución y estrategia.
+      Estos premios consolidan a Vacílate Esto como <strong>una marca de entretenimiento y cultura hecha en Venezuela</strong>, con capacidad de crear formatos propios que compiten a nivel iberoamericano en creatividad, ejecución y estrategia.
     </p>
     <p>
       Detrás de cada Sol hay un formato que nació como contenido digital y terminó compitiendo contra producciones de toda la región: un podcast, una liga de béisbol callejero, una docuserie y una campaña que sacó la publicidad a la calle. Eso es lo que celebramos: que un proyecto hecho en Caracas pueda medirse con lo mejor de Iberoamérica y volver con metales.

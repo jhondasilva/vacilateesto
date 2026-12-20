@@ -44,10 +44,10 @@ const CONTACTS = [
 ];
 
 const BOILERPLATE =
-  "Vacílate Esto es una marca venezolana de entretenimiento y cultura creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.";
+  "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Dos adultos curiosos que cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma.";
 
 const BOILERPLATE_EN =
-  "Vacílate Esto is a Venezuelan entertainment and culture brand: football, gastronomy, history, legends, unusual facts and urban myths told with street smarts and data. Created by JuanSofa and JhonSnacks in 2020 and produced by El Patio Content Studio in Caracas, it combines long-form episodes, daily shorts, live streams, docuseries, experiences and live events. More than 2 million followers across YouTube, TikTok, Instagram, Spotify and Twitch. It also creates content for brands connecting with Venezuela.";
+  "Vacílate Esto is a entertainment and culture brand made in Venezuela: football, gastronomy, history, legends, unusual facts and urban myths told with street smarts and data. Created by JuanSofa and JhonSnacks in 2020 and produced by El Patio Content Studio in Caracas, it combines long-form episodes, daily shorts, live streams, docuseries, experiences and live events. More than 2 million followers across YouTube, TikTok, Instagram, Spotify and Twitch. It also creates content for brands connecting with Venezuela.";
 
 const PressKit = () => (
   <div className="min-h-screen bg-background">

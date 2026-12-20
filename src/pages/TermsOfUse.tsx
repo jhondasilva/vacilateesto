@@ -43,7 +43,7 @@ const TermsOfUse = () => {
                 <section>
                   <h2 className="text-2xl font-bold text-foreground mb-4">2. Descripción del Servicio</h2>
                   <p className="text-muted-foreground leading-relaxed mb-4">
-                    Vacílate Esto es una marca venezolana de entretenimiento y cultura que incluye:
+                    Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela que incluye:
                   </p>
                   <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
                     <li>Episodios largos, shorts, lives, docuseries y experiencias (Podcast en la Cumbre, Pelotica de Goma, Ruta del Ramen, entre otros)</li>

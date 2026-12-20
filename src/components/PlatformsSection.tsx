@@ -73,7 +73,7 @@ const PlatformsSection = () => {
           badgeVariant="outline"
           title="dónde nos"
           highlight="encuentras"
-          description="Una marca venezolana de entretenimiento y cultura presente en múltiples plataformas."
+          description="Una marca de entretenimiento y cultura hecha en Venezuela presente en múltiples plataformas."
           onDark
         />
 

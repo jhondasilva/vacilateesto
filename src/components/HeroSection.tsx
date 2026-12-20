@@ -28,8 +28,8 @@ const HeroSection = () => {
       itemScope
       itemType="https://schema.org/WebPageElement"
     >
-      <meta itemProp="name" content="Vacílate Esto · Entretenimiento y cultura venezolana" />
-      <meta itemProp="description" content="Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías." />
+      <meta itemProp="name" content="Vacílate Esto · Entretenimiento y cultura desde Venezuela" />
+      <meta itemProp="description" content="Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías." />
       <meta itemProp="url" content="https://www.vacilateesto.com/#hero" />
       {/* Background blobs */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -95,7 +95,7 @@ const HeroSection = () => {
                 </Link>
               </div>
               <p className="font-body text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
-                Una <span className="font-bold text-foreground">marca venezolana de entretenimiento y cultura</span> desde 2020. El podcast es uno de nuestros formatos, junto a cuentos, documentales, deportes y experiencias.
+                Una <span className="font-bold text-foreground">marca de entretenimiento y cultura hecha en Venezuela</span> desde 2020. El podcast es uno de nuestros formatos, junto a cuentos, documentales, deportes y experiencias.
               </p>
 
               {latest && (

@@ -18,9 +18,9 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "pwa-192x192.png", "pwa-512x512.png"],
       manifest: {
-        name: "Vacílate Esto | Entretenimiento y cultura venezolana",
+        name: "Vacílate Esto | Entretenimiento y cultura desde Venezuela",
         short_name: "Vacílate Esto",
-        description: "Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías.",
+        description: "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías.",
         theme_color: "#FF4B1F",
         background_color: "#0D0D0D",
         display: "standalone",
