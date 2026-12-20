@@ -130,14 +130,14 @@ const PrensaFIAP2026 = () => {
               de Publicidad), el certamen que reconoce las mejores piezas y estrategias de comunicación de Iberoamérica.
             </p>
             <p>
-              Las nominaciones reconocen el trabajo de tres formatos propios del sistema de contenidos Vacílate Esto: la
+              Las nominaciones reconocen el trabajo de tres formatos propios de Vacílate Esto: la
               docuserie <strong>Streaming from the Lost World</strong>, la campaña{" "}
               <strong>Walking Ads Above the Algorithm</strong> y el evento en vivo{" "}
               <strong>Pelotica de Goma: The Legacy</strong>. Las categorías abarcan técnicas de producción de contenidos,
               estrategia digital, lanzamiento de programas, promoción de broadcast y eventos en vivo o híbridos.
             </p>
             <p>
-              Los FIAP 2026 consolidan a Vacílate Esto como un sistema de contenidos venezolano de Fun Educaitment
+              Los FIAP 2026 consolidan a Vacílate Esto como una marca venezolana de entretenimiento y cultura
               con capacidad de crear formatos propios que compiten a nivel
               iberoamericano en creatividad, ejecución y estrategia.
             </p>

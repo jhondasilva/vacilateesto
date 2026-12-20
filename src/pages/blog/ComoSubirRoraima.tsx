@@ -51,7 +51,7 @@ const ComoSubirRoraima = () => (
       {
         question: "¿Hay señal de celular en el Roraima?",
         answer:
-          "No. Desde Paraitepuy en adelante no hay cobertura. Algunos operadores llevan teléfono satelital para emergencias. Avisá a tu familia que estarás incomunicado al menos 7 días.",
+          "No. Desde Paraitepuy en adelante no hay cobertura. Algunos operadores llevan teléfono satelital para emergencias. Avisa a tu familia que estarás incomunicado al menos 7 días.",
       },
     ]}
   >
@@ -129,17 +129,17 @@ const ComoSubirRoraima = () => (
 
     <h2 id="operadores">Operadores recomendados</h2>
     <p>
-      Algunos de los operadores con más trayectoria son <strong>Tepuy Highlights</strong>, <strong>Eco Aventura Tours</strong>, <strong>Sabanero Tours</strong> y <strong>Viajes Ordaz</strong>. Todos trabajan con guías pemones de la comunidad de Paraitepuy. Pedí siempre referencias actualizadas y verificá que estén autorizados por Inparques.
+      Algunos de los operadores con más trayectoria son <strong>Tepuy Highlights</strong>, <strong>Eco Aventura Tours</strong>, <strong>Sabanero Tours</strong> y <strong>Viajes Ordaz</strong>. Todos trabajan con guías pemones de la comunidad de Paraitepuy. Pide siempre referencias actualizadas y verificá que estén autorizados por Inparques.
     </p>
 
     <h2 id="podcast">El Roraima en Podcast en la Cumbre</h2>
     <p>
-      En noviembre de 2025 grabamos el segundo episodio de <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> en la meseta del Roraima. Duración del episodio editado: 1 h 01 min (1 h 01 min 29 s en el archivo); incluye una introducción desde Santa Elena y no mide el tiempo de grabación en cumbre. No se presenta como primicia mundial. Si querés ver cómo se siente caminar por la "Madre de todas las aguas", el episodio está en <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">nuestro canal de YouTube</a>.
+      En noviembre de 2025 grabamos el segundo episodio de <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> en la meseta del Roraima. Duración del episodio editado: 1 h 01 min (1 h 01 min 29 s en el archivo); incluye una introducción desde Santa Elena y no mide el tiempo de grabación en cumbre. No se presenta como primicia mundial. Si quieres ver cómo se siente caminar por la "Madre de todas las aguas", el episodio está en <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">nuestro canal de YouTube</a>.
     </p>
 
     <blockquote>
       <p>
-        Subir al Roraima cambia algo. Te conectás con un Venezuela que existía mucho antes que nosotros y que va a seguir ahí mucho después.
+        Subir al Roraima cambia algo. Te conectas con un Venezuela que existía mucho antes que nosotros y que va a seguir ahí mucho después.
       </p>
     </blockquote>
   </BlogArticleLayout>

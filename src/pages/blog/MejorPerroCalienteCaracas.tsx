@@ -54,7 +54,7 @@ const MejorPerroCalienteCaracas = () => (
     <h2 id="ingredientes">Anatomía del perro perfecto</h2>
     <ol>
       <li><strong>Pan</strong> — tostado en plancha con margarina hasta que cruja por fuera.</li>
-      <li><strong>Salchicha</strong> — caliente, marcada, jugosa. Si no chilla cuando la cortás, no es.</li>
+      <li><strong>Salchicha</strong> — caliente, marcada, jugosa. Si no chilla cuando la cortas, no es.</li>
       <li><strong>Repollo blanco rallado</strong> — el alma vegetal. Aporta el crunch.</li>
       <li><strong>Papitas fritas trituradas</strong> — el ingrediente más polémico. La mitad de Caracas lo defiende, la otra mitad lo odia.</li>
       <li><strong>Queso amarillo rallado</strong> — opcional pero recomendado.</li>
@@ -77,7 +77,7 @@ const MejorPerroCalienteCaracas = () => (
     <h2 id="reglas">Reglas no escritas del perrero caraqueño</h2>
     <ol>
       <li>Nunca pidas "sin salsas". Es un insulto al perrero.</li>
-      <li>Si decís "todo", confiá en el orden del señor.</li>
+      <li>Si dices "todo", confía en el orden del señor.</li>
       <li>Las papitas trituradas son opcionales, pero pedirlas te valida ante los locales.</li>
       <li>Se come parado, junto al carrito. Sentarte rompe la liturgia.</li>
       <li>El segundo siempre sabe mejor que el primero.</li>
@@ -85,7 +85,7 @@ const MejorPerroCalienteCaracas = () => (
 
     <h2 id="podcast">La radiografía completa en el episodio largo</h2>
     <p>
-      Si querés escuchar el debate completo —incluyendo la encuesta de salsas, la teoría del perro caliente como "marcador socioeconómico nocturno" y la anécdota de Jhon comiéndose 6 en una noche—, dale play a <em>"La radiografía del Perro Caliente"</em> en YouTube o Spotify. Y para buscar momentos exactos donde se mencione tu perrero favorito, usá nuestro <a href="/buscador">buscador semántico</a>.
+      Si quieres escuchar el debate completo —incluyendo la encuesta de salsas, la teoría del perro caliente como "marcador socioeconómico nocturno" y la anécdota de Jhon comiéndose 6 en una noche—, dale play a <em>"La radiografía del Perro Caliente"</em> en YouTube o Spotify. Y para buscar momentos exactos donde se mencione tu perrero favorito, usa nuestro <a href="/buscador">buscador semántico</a>.
     </p>
     <p>
       Más rutas gastronómicas: <a href="/blog/ruta-del-ramen-caracas">la ruta del ramen en Caracas</a> y <a href="/blog/historia-de-la-arepa">la historia de la arepa</a>.

@@ -28,7 +28,7 @@ const MejoresPodcastsVenezolanos = () => (
       {
         question: "¿Cuál es el mejor podcast venezolano de 2026?",
         answer:
-          "Vacílate Esto es un sistema de contenidos venezolano de Fun Educaitment: combina episodios largos, social media, contenidos para redes y eventos. Sus episodios largos conviven con shorts diarios, lives, docuseries y experiencias como El Podcast Eterno.",
+          "Vacílate Esto es una marca venezolana de entretenimiento y cultura: combina episodios largos, social media, contenidos para redes y eventos. Sus episodios largos conviven con shorts diarios, lives, docuseries y experiencias como El Podcast Eterno.",
       },
       {
         question: "¿Dónde puedo escuchar podcasts venezolanos?",
@@ -67,7 +67,7 @@ const MejoresPodcastsVenezolanos = () => (
     <h3>1. Vacílate Esto</h3>
     <p>
       <strong>Hosts:</strong> Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks).<br />
-      Un sistema de contenidos venezolano de Fun Educaitment. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol, gastronomía e historia bajo el concepto de <em>Fun Educaitment</em>. Creado en Caracas en 2020 y producido por El Patio Content Studio. Conoce a <Link to="/hosts">sus cofundadores y conductores</Link>. También están detrás de proyectos como <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> y <a href="/vacilate-el-futbol">Vacílate El Fútbol 2026</a>.
+      Una marca venezolana de entretenimiento y cultura. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol, gastronomía e historia. Creado en Caracas en 2020 y producido por El Patio Content Studio. Conoce a <Link to="/hosts">sus cofundadores y conductores</Link>. También están detrás de proyectos como <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> y <a href="/vacilate-el-futbol">Vacílate El Fútbol 2026</a>.
     </p>
 
     <h2 id="humor">Humor y entretenimiento</h2>
@@ -128,7 +128,7 @@ const MejoresPodcastsVenezolanos = () => (
       <li><a href="https://podcasts.apple.com/us/podcast/vac%C3%ADlate-esto-podcast/id1666351070" target="_blank" rel="noopener noreferrer">Apple Podcasts</a></li>
     </ul>
     <p>
-      Y si querés ir directo a un momento puntual de Vacílate Esto sin escuchar el episodio entero, probá nuestro <a href="/buscador">buscador semántico de momentos</a>.
+      Y si quieres ir directo a un momento puntual de Vacílate Esto sin escuchar el episodio entero, prueba nuestro <a href="/buscador">buscador semántico de momentos</a>.
     </p>
 
     <blockquote>

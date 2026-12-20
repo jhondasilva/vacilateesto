@@ -39,7 +39,7 @@ const ComoSubirPicoNaiguata = () => (
       {
         question: "¿Es necesario ir con guía?",
         answer:
-          "Muy recomendado, sobre todo si no conocés la ruta. Cada año hay senderistas extraviados o accidentados en el Ávila. Inparques exige registro en Sabas Nieves antes de iniciar.",
+          "Muy recomendado, sobre todo si no conoces la ruta. Cada año hay senderistas extraviados o accidentados en el Ávila. Inparques exige registro en Sabas Nieves antes de iniciar.",
       },
     ]}
   >
@@ -69,7 +69,7 @@ const ComoSubirPicoNaiguata = () => (
       <li>Mochila de 35-50 L con cobertor de lluvia.</li>
       <li>Botas de trekking con buen agarre.</li>
       <li>Bolsa de dormir para 5°C o menos.</li>
-      <li>Carpa ligera (si hacés noche).</li>
+      <li>Carpa ligera (si haces noche).</li>
       <li>Linterna frontal.</li>
       <li>Mínimo 3 L de agua por día.</li>
       <li>Ropa de abrigo: la cima puede estar a 8°C con neblina.</li>
@@ -81,15 +81,15 @@ const ComoSubirPicoNaiguata = () => (
     <h2 id="tips">Tips de seguridad</h2>
     <ul>
       <li>Registrate siempre en el puesto de guardaparques de Sabas Nieves.</li>
-      <li>Empezá <strong>antes de las 6:00 a.m.</strong> para evitar el sol fuerte.</li>
-      <li>Avisá a alguien tu plan y hora estimada de regreso.</li>
+      <li>Empieza <strong>antes de las 6:00 a.m.</strong> para evitar el sol fuerte.</li>
+      <li>Avisa a alguien tu plan y hora estimada de regreso.</li>
       <li>No te separes del grupo: la neblina baja sin avisar.</li>
       <li>No bajes por atajos no marcados: la mayoría de accidentes ocurren así.</li>
     </ul>
 
     <h2 id="podcast">Naiguatá en Podcast en la Cumbre</h2>
     <p>
-      El episodio 1 de la serie <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> documenta la expedición y la grabación en la cima del Naiguatá. La duración del video editado no equivale al tiempo grabado en cumbre ni acredita que se grabara íntegramente allí. Si querés ver cómo se hizo y la conversación completa, está en <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">nuestro canal de YouTube</a>.
+      El episodio 1 de la serie <a href="/podcast-en-la-cumbre">Podcast en la Cumbre</a> documenta la expedición y la grabación en la cima del Naiguatá. La duración del video editado no equivale al tiempo grabado en cumbre ni acredita que se grabara íntegramente allí. Si quieres ver cómo se hizo y la conversación completa, está en <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">nuestro canal de YouTube</a>.
     </p>
   </BlogArticleLayout>
 );

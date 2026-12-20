@@ -84,11 +84,11 @@ const QueEsLlaneridad = () => (
       Aunque hoy el 88% de los venezolanos vive en ciudades, la llaneridad se filtró en el ADN nacional. Cuando un caraqueño cumple su palabra, cuando un margariteño te invita a comer sin conocerte, cuando un tachirense madruga sin quejarse: ahí está el código del llano operando bajo la piel.
     </p>
     <p>
-      La llaneridad es, en el fondo, la <strong>dignidad rural de un país que se urbanizó demasiado rápido</strong>. Por eso se enseña en escuelas, se canta en bodas y se rescata en podcasts. Porque sin ella, no entendés Venezuela.
+      La llaneridad es, en el fondo, la <strong>dignidad rural de un país que se urbanizó demasiado rápido</strong>. Por eso se enseña en escuelas, se canta en bodas y se rescata en podcasts. Porque sin ella, no entiendes Venezuela.
     </p>
 
     <p>
-      Para escuchar los episodios completos de Llaneridad o buscar momentos específicos sobre joropo, coplas o faenas, usá nuestro <a href="/buscador">buscador semántico</a>. Y si te interesa la cultura venezolana, no te pierdas <a href="/blog/leyendas-urbanas-venezuela">10 leyendas urbanas de Venezuela</a> ni <a href="/blog/historia-de-la-arepa">la historia de la arepa</a>.
+      Para escuchar los episodios completos de Llaneridad o buscar momentos específicos sobre joropo, coplas o faenas, usa nuestro <a href="/buscador">buscador semántico</a>. Y si te interesa la cultura venezolana, no te pierdas <a href="/blog/leyendas-urbanas-venezuela">10 leyendas urbanas de Venezuela</a> ni <a href="/blog/historia-de-la-arepa">la historia de la arepa</a>.
     </p>
   </BlogArticleLayout>
 );

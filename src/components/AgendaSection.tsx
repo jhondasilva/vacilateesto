@@ -43,7 +43,7 @@ const AgendaSection = () => {
   return (
     <section id="agenda" className="relative overflow-hidden bg-background pt-0 pb-20 md:pb-28" aria-labelledby="agenda-title" itemScope itemType="https://schema.org/WebPageElement">
       <meta itemProp="name" content="Agenda y eventos en vivo de Vacílate Esto" />
-      <meta itemProp="description" content="Próximos shows en vivo, grabaciones públicas y eventos del sistema de contenidos Vacílate Esto en Venezuela y la gira internacional." />
+      <meta itemProp="description" content="Próximos shows en vivo, grabaciones públicas y eventos de Vacílate Esto en Venezuela y la gira internacional." />
       <meta itemProp="url" content="https://www.vacilateesto.com/#agenda" />
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute top-20 left-10 w-[28rem] h-[28rem] bg-primary/10 rounded-full blur-[140px]" />

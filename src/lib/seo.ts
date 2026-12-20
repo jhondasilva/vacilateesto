@@ -4,9 +4,9 @@ export { isPublicRoute, normalizePath, PUBLIC_ROUTES, matchesRoute };
 /** Dominio canónico: el host primario del hosting (www). */
 export const SITE = "https://www.vacilateesto.com";
 export const DEFAULT_OG_IMAGE = `${SITE}/og-image.png`;
-export const DEFAULT_TITLE = "Vacílate Esto | Sistema de contenidos venezolano de Fun Educaitment";
+export const DEFAULT_TITLE = "Vacílate Esto | Entretenimiento y cultura venezolana";
 export const DEFAULT_DESCRIPTION =
-  "Vacílate Esto: sistema de contenidos venezolano de Fun Educaitment. Fútbol, gastronomía, historia, leyendas y mitos urbanos contados con calle y con data.";
+  "Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías.";
 
 /** Elementos del <head> estático que pasan a ser gestionados por ruta. */
 export const MANAGED_HEAD_SELECTORS = [

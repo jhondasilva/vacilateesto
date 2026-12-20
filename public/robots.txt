@@ -1,4 +1,4 @@
-# Vacílate Esto - Sistema de contenidos venezolano de Fun Educaitment
+# Vacílate Esto | Entretenimiento y cultura venezolana
 # https://www.vacilateesto.com
 #
 # Todas las páginas se pueden rastrear. Las zonas privadas (dashboards, gira,

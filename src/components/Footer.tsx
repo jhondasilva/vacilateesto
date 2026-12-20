@@ -102,6 +102,7 @@ const Footer = ({ locale = "es" }: { locale?: "es" | "en" }) => {
         { label: "Media Kit", href: "/media-kit" },
         { label: "Hosts", href: "/hosts" },
         { label: "Invitados", href: "/invitados" },
+        { label: "Biblioteca de la venezolanidad", href: "/biblioteca" },
         { label: "Temas", href: "/temas" },
         { label: "Episodios y transcripciones", href: "/episodios" },
         { label: "Historia", href: "/historia" },
@@ -136,7 +137,7 @@ const Footer = ({ locale = "es" }: { locale?: "es" | "en" }) => {
           {/* Brand Info */}
           <div className="lg:col-span-2">
             <p className="text-background/70 text-sm mb-4 max-w-lg leading-relaxed">
-              {english ? "Vacílate Esto is a Venezuelan Fun Educaitment content system, created by JuanSofa and JhonSnacks in 2020 and produced by " : "Vacílate Esto es un sistema de contenidos venezolano de Fun Educaitment creado por JuanSofa y JhonSnacks en 2020 y producido por "}
+              {english ? "Vacílate Esto is a Venezuelan entertainment and culture brand, created by JuanSofa and JhonSnacks in 2020 and produced by " : "Vacílate Esto es una marca venezolana de entretenimiento y cultura creada por JuanSofa y JhonSnacks en 2020 y producida por "}
               <a
                 href="https://elpatiocontent.com"
                 target="_blank"
@@ -145,7 +146,7 @@ const Footer = ({ locale = "es" }: { locale?: "es" | "en" }) => {
               >
                 El Patio Content Studio
               </a>
-              {english ? ". From Caracas, with street smarts and data." : ". Desde Caracas, con calle y con data."}
+              {english ? ". From Caracas, since 2020." : ". Desde Caracas, desde 2020."}
             </p>
             
             <div className="flex items-center gap-2 text-background/60 text-sm mb-6">

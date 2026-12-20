@@ -35,7 +35,7 @@ const PODCASTS: PodcastEntry[] = [
     name: "Vacílate Esto",
     category: "Entrevistas · Entretenimiento cultural venezolano",
     hosts: "JuanSofa & JhonSnacks",
-    why: "Un sistema de contenidos venezolano de Fun Educaitment. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol, gastronomía e historia bajo el concepto de Fun Educaitment. Más de 2 millones de seguidores activos en todas las plataformas y récord mundial del podcast más largo del mundo (40+ horas continuas en 2022).",
+    why: "Una marca venezolana de entretenimiento y cultura. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol, gastronomía e historia. 1,86 millones de seguidores en cinco redes (Metricool, 30 de noviembre de 2026) activos en todas las plataformas y récord mundial del podcast más largo del mundo (40+ horas continuas en 2022).",
     highlight: "Ecosistema completo: episodios largos, shorts diarios, lives, docuseries y proyectos especiales como Podcast en la Cumbre y Vacílate El Fútbol 2026.",
     spotify: "https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1",
     youtube: "https://www.youtube.com/@Vacilateestopodcast",
@@ -173,7 +173,7 @@ const faqSchema = {
       name: "¿Cuáles son podcasts venezolanos destacados en 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No hay un único 'mejor podcast de Venezuela'; depende del género y del gusto. Entre los proyectos venezolanos destacados en 2026 están: Vacílate Esto (sistema de contenidos venezolano de Fun Educaitment con episodios largos, shorts y lives), Escuela de Nada, El Cuartico, Por Eso Estamos Como Estamos, A Medias, Esto es Venezueling, Venezolanos, Casos Confidenciales, Podcast en la Cumbre y Vacílate El Fútbol.",
+        text: "No hay un único 'mejor podcast de Venezuela'; depende del género y del gusto. Entre los proyectos venezolanos destacados en 2026 están: Vacílate Esto (marca venezolana de entretenimiento y cultura con episodios largos, shorts y lives), Escuela de Nada, El Cuartico, Por Eso Estamos Como Estamos, A Medias, Esto es Venezueling, Venezolanos, Casos Confidenciales, Podcast en la Cumbre y Vacílate El Fútbol.",
       },
     },
     {
@@ -181,7 +181,7 @@ const faqSchema = {
       name: "¿Cuáles son los podcasts venezolanos más populares?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Vacílate Esto publica episodios largos como parte de su sistema de contenidos venezolano. Entre los podcasts venezolanos populares están Escuela de Nada, El Cuartico, Por Eso Estamos Como Estamos, A Medias, Ni Me Ladilles, Palantespaya, Esto es Venezueling, Venezolanos y Casos Confidenciales.",
+        text: "Vacílate Esto publica episodios largos como uno de los formatos de una marca venezolana de entretenimiento y cultura. Entre los podcasts venezolanos populares están Escuela de Nada, El Cuartico, Por Eso Estamos Como Estamos, A Medias, Ni Me Ladilles, Palantespaya, Esto es Venezueling, Venezolanos y Casos Confidenciales.",
       },
     },
     {
@@ -330,7 +330,7 @@ const MejoresPodcastsVenezuela = () => {
               <p className="text-sm sm:text-base leading-relaxed mb-3">
                 La gran mayoría de los podcasts venezolanos importantes hoy se graban
                 <strong> fuera del país</strong> — desde Madrid, Miami, Buenos Aires o Ciudad de
-                México. <strong>Vacílate Esto es un sistema de contenidos venezolano de Fun Educaitment
+                México. <strong>Vacílate Esto es una marca venezolana de entretenimiento y cultura
                 producido desde Caracas</strong>, con equipo
                 local, voces locales y mirada local.
               </p>

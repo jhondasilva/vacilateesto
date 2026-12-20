@@ -52,7 +52,7 @@ const HERO_TICKER = [
   "✦",
   "ENE — AGO 2026",
   "★",
-  "FUN EDUCAITMENT",
+  "ENTRETENIMIENTO Y CULTURA",
   "✦",
 ];
 
@@ -259,7 +259,7 @@ const VacilateElMundial = () => {
         <meta name="twitter:title" content="Vacílate El Mundial 2026" />
         <meta
           name="twitter:description"
-          content="El fútbol del Mundial 2026 visto desde ángulos inesperados. Fun Educaitment por Vacílate Esto."
+          content="El fútbol del Mundial 2026 visto desde ángulos inesperados. Entretenimiento y cultura por Vacílate Esto."
         />
         <meta name="twitter:image" content="https://www.vacilateesto.com/og-image.png" />
 
@@ -356,7 +356,7 @@ const VacilateElMundial = () => {
                     </div>
 
                     <div className="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 z-30 bg-accent text-accent-foreground rounded-2xl px-3 py-2 -rotate-6 hover:rotate-0 transition-transform border-2 border-foreground shadow-[5px_5px_0_hsl(var(--foreground))]">
-                      <div className="font-display font-black text-xl leading-none">2M+</div>
+                      <div className="font-display font-black text-xl leading-none">1,86M</div>
                       <div className="text-[9px] uppercase tracking-widest font-bold mt-0.5">Seguidores</div>
                     </div>
                   </div>
@@ -579,7 +579,7 @@ const VacilateElMundial = () => {
 
             <div className="container mx-auto px-4 relative z-10">
               <StickerHeader
-                badge="Fun Educaitment"
+                badge="Entretenimiento y cultura"
                 badgeIcon={Zap}
                 title="qué fue"
                 highlight="vacílate el mundial"

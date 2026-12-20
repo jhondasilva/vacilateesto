@@ -403,7 +403,7 @@ const Premios = () => {
               <strong> Pelotica de Goma: The Legacy</strong> recibió mención de honor / shortlist en Evento en Vivo o Híbrido.
             </p>
             <p>
-              Estos reconocimientos consolidan a Vacílate Esto como un sistema de contenidos venezolano de Fun Educaitment, con capacidad de producir formatos propios que compiten a nivel
+              Estos reconocimientos consolidan a Vacílate Esto como una marca venezolana de entretenimiento y cultura, con capacidad de producir formatos propios que compiten a nivel
               iberoamericano en creatividad, ejecución y estrategia.
             </p>
           </div>

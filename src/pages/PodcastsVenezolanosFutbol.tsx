@@ -43,12 +43,12 @@ const PodcastsVenezolanosFutbol = () => (
 
     <h2>2. Vacílate Esto (segmentos de fútbol)</h2>
     <p>
-      Los episodios largos de Vacílate Esto se dedican al fútbol venezolano, internacional y a la cultura futbolera. Más de 280 episodios indexados en nuestro <a href="/buscador">buscador semántico</a> donde podés filtrar por tema "fútbol".
+      Los episodios largos de Vacílate Esto se dedican al fútbol venezolano, internacional y a la cultura futbolera. Más de 280 episodios indexados en nuestro <a href="/buscador">buscador semántico</a> donde puedes filtrar por tema "fútbol".
     </p>
 
     <h2>3. Pelotica de Goma</h2>
     <p>
-      Aunque está más enfocado en béisbol y MLB, este podcast del sistema de contenidos Vacílate Esto también cubre la pasión deportiva venezolana en general.
+      Aunque está más enfocado en béisbol y MLB, este podcast de Vacílate Esto también cubre la pasión deportiva venezolana en general.
     </p>
 
     <h2>Otros podcasts deportivos venezolanos</h2>
@@ -58,7 +58,7 @@ const PodcastsVenezolanosFutbol = () => (
     </ul>
 
     <p>
-      ¿Querés más recomendaciones? Mirá también <a href="/podcasts-venezolanos-comedia">podcasts venezolanos de comedia</a> y <a href="/podcasts-venezolanos-spotify">los mejores podcasts venezolanos en Spotify</a>.
+      ¿Quieres más recomendaciones? Mira también <a href="/podcasts-venezolanos-comedia">podcasts venezolanos de comedia</a> y <a href="/podcasts-venezolanos-spotify">los mejores podcasts venezolanos en Spotify</a>.
     </p>
   </BlogArticleLayout>
 );

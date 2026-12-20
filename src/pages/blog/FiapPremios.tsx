@@ -58,7 +58,7 @@ const FiapPremios = () => (
 
     <h2 id="finalistas">Los 5 finalistas de Vacílate Esto</h2>
     <p>
-      Las cinco candidaturas finalistas fueron casos propios del sistema de contenidos de <strong>Vacílate Esto</strong>, repartidos entre tres formatos:
+      Las cinco candidaturas finalistas fueron casos propios de <strong>Vacílate Esto</strong>, repartidos entre tres formatos:
     </p>
     <ul>
       <li><strong>Streaming from the Lost World</strong> — Técnicas de Producción de Contenidos (disciplina Producción).</li>
@@ -80,7 +80,7 @@ const FiapPremios = () => (
       <li><strong>Streaming from the Lost World</strong> ganó <strong>un Sol de Bronce</strong> en Técnicas de Producción de Contenidos.</li>
     </ul>
     <p>
-      <strong>Walking Ads Above the Algorithm</strong> es la campaña de contenido que demuestra cómo las marcas pueden romper la lógica de los algoritmos mediante piezas creativas, calle y conversación auténtica con la comunidad. <strong>Streaming from the Lost World</strong> es la docuserie de viajes y exploración que lleva a Juan y Jhon a lugares fuera del estudio, convirtiendo cada destino en una excusa para contar historias insólitas de Venezuela y el mundo. Si querés conocerlos en detalle, los dos tienen página propia: <a href="/walking-ads">Walking Ads Above the Algorithm</a> y <a href="/streaming-from-the-lost-world">Streaming from the Lost World</a>.
+      <strong>Walking Ads Above the Algorithm</strong> es la campaña de contenido que demuestra cómo las marcas pueden romper la lógica de los algoritmos mediante piezas creativas, calle y conversación auténtica con la comunidad. <strong>Streaming from the Lost World</strong> es la docuserie de viajes y exploración que lleva a Juan y Jhon a lugares fuera del estudio, convirtiendo cada destino en una excusa para contar historias insólitas de Venezuela y el mundo. Si quieres conocerlos en detalle, los dos tienen página propia: <a href="/walking-ads">Walking Ads Above the Algorithm</a> y <a href="/streaming-from-the-lost-world">Streaming from the Lost World</a>.
     </p>
 
     <h2 id="mencion">Mención de honor: Pelotica de Goma: The Legacy</h2>
@@ -103,18 +103,18 @@ const FiapPremios = () => (
       <li><strong>Premios CIMA 2026:</strong> 8 nominaciones para casos de Vacílate Esto, entre ellas Podcast para <em>Podcast en la Cumbre</em> y Creativo del Año para Jhon Da Silva.</li>
     </ul>
     <p>
-      Podés ver el detalle completo de finalistas, resultados y nominaciones en nuestra página de <a href="/premios">premios y reconocimientos</a>, y la nota de prensa histórica de finalistas en <a href="/prensa/fiap-2026">FIAP 2026</a>.
+      Puedes ver el detalle completo de finalistas, resultados y nominaciones en nuestra página de <a href="/premios">premios y reconocimientos</a>, y la nota de prensa histórica de finalistas en <a href="/prensa/fiap-2026">FIAP 2026</a>.
     </p>
 
     <h2 id="que-significa">Qué significa para Venezuela</h2>
     <p>
-      Estos premios consolidan a Vacílate Esto como <strong>un sistema de contenidos venezolano de Fun Educaitment</strong>, con capacidad de crear formatos propios que compiten a nivel iberoamericano en creatividad, ejecución y estrategia.
+      Estos premios consolidan a Vacílate Esto como <strong>una marca venezolana de entretenimiento y cultura</strong>, con capacidad de crear formatos propios que compiten a nivel iberoamericano en creatividad, ejecución y estrategia.
     </p>
     <p>
       Detrás de cada Sol hay un formato que nació como contenido digital y terminó compitiendo contra producciones de toda la región: un podcast, una liga de béisbol callejero, una docuserie y una campaña que sacó la publicidad a la calle. Eso es lo que celebramos: que un proyecto hecho en Caracas pueda medirse con lo mejor de Iberoamérica y volver con metales.
     </p>
     <p>
-      Si querés seguir lo que viene, todo está en <a href="/premios">la página de premios</a>, en el <a href="/media-kit">media kit</a> y, por supuesto, en los episodios largos: <a href="https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1" target="_blank" rel="noopener noreferrer">Spotify</a> y <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">YouTube</a>.
+      Si quieres seguir lo que viene, todo está en <a href="/premios">la página de premios</a>, en el <a href="/media-kit">media kit</a> y, por supuesto, en los episodios largos: <a href="https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1" target="_blank" rel="noopener noreferrer">Spotify</a> y <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">YouTube</a>.
     </p>
   </BlogArticleLayout>
 );

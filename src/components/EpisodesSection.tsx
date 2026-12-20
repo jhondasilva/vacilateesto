@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Play, Clock, Eye, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -37,7 +38,7 @@ const formatRelative = (iso: string | null) => {
   return `Hace ${y} ${y === 1 ? "año" : "años"}`;
 };
 
-const TICKER = ["NUEVO EPISODIO", "", "VACÍLATE ESTO", "✦", "EPISODIOS LARGOS", "", "FUN EDUCAITMENT", "✦"];
+const TICKER = ["EPISODIOS", "★", "VACÍLATE ESTO", "✦", "CONVERSACIONES LARGAS", "★", "CON TRANSCRIPCIÓN", "✦"];
 
 const EpisodesSection = () => {
   const [episodes, setEpisodes] = useState<Episode[] | null>(null);
@@ -67,8 +68,8 @@ const EpisodesSection = () => {
 
   return (
     <section id="episodes" className="relative overflow-hidden bg-background pt-0 pb-20 md:pb-28" aria-labelledby="episodes-title" itemScope itemType="https://schema.org/ItemList">
-      <meta itemProp="name" content="Episodios recientes dVacílate Esto" />
-      <meta itemProp="description" content="Últimos episodios dVacílate Esto con JuanSofa y JhonSnacks: entrevistas, cultura, fútbol, gastronomía e historias venezolanas. Disponibles en Spotify y YouTube." />
+      <meta itemProp="name" content="Episodios recientes de Vacílate Esto" />
+      <meta itemProp="description" content="Últimos episodios de Vacílate Esto con JuanSofa y JhonSnacks: entrevistas, cultura, fútbol, gastronomía e historias venezolanas. Disponibles en Spotify y YouTube." />
       <meta itemProp="url" content="https://www.vacilateesto.com/#episodes" />
       {/* Background blobs */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -164,10 +165,10 @@ const EpisodesSection = () => {
             size="xl"
             className="rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground border-2 border-foreground shadow-[6px_6px_0_hsl(var(--primary))] hover:shadow-[8px_8px_0_hsl(var(--accent))] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all font-display font-black uppercase tracking-wider text-xs"
           >
-            <a href="https://www.youtube.com/@Vacilateestopodcast/videos" target="_blank" rel="noopener noreferrer">
+            <Link to="/episodios">
               Ver todos los episodios
               <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </Link>
           </Button>
         </div>
       </div>

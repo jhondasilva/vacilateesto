@@ -72,7 +72,7 @@ const LeyendasUrbanasVenezuela = () => (
     </ul>
 
     <p>
-      ¿Tenés tu propia historia? Mandala a nuestras redes — varias terminan siendo capítulo de <a href="/podcast-eterno">Podcast Eterno</a>.
+      ¿Tienes tu propia historia? Mándala a nuestras redes — varias terminan siendo capítulo de <a href="/podcast-eterno">Podcast Eterno</a>.
     </p>
   </BlogArticleLayout>
 );

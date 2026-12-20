@@ -6,6 +6,7 @@ import Logo from "@/components/Logo";
 
 const navLinks = [
   { label: "Inicio", href: "/" },
+  { label: "Biblioteca", href: "/biblioteca" },
   { label: "Blog", href: "/blog" },
   { label: "FALI", href: "/fali" },
   { label: "Hosts", href: "/hosts" },
@@ -26,7 +27,7 @@ const navLinks = [
 
 const Header = ({ locale = "es" }: { locale?: "es" | "en" }) => {
   const english = locale === "en";
-  const labels: Record<string, string> = { Inicio: "Home", Blog: "Blog", FALI: "FALI", Hosts: "Hosts", Historia: "History", Prensa: "Press", Premios: "Awards", "Media Kit": "Media Kit", "Podcast en la Cumbre": "Podcast en la Cumbre", "Pelotica de Goma": "Pelotica de Goma", "VEF 2026": "VEF 2026", "Podcast Eterno": "Podcast Eterno", "Guerra de Comerciales": "Guerra de Comerciales", "Creative Hub": "Creative Hub", Dashboard: "Dashboard", Contacto: "Contact" };
+  const labels: Record<string, string> = { Inicio: "Home", Biblioteca: "Library", Blog: "Blog", FALI: "FALI", Hosts: "Hosts", Historia: "History", Prensa: "Press", Premios: "Awards", "Media Kit": "Media Kit", "Podcast en la Cumbre": "Podcast en la Cumbre", "Pelotica de Goma": "Pelotica de Goma", "VEF 2026": "VEF 2026", "Podcast Eterno": "Podcast Eterno", "Guerra de Comerciales": "Guerra de Comerciales", "Creative Hub": "Creative Hub", Dashboard: "Dashboard", Contacto: "Contact" };
   const links = english ? navLinks.map(link => ({ ...link, label: labels[link.label] ?? link.label, href: link.href === "/fali" ? "/en/fali" : link.href })) : navLinks;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

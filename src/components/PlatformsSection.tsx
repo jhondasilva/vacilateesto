@@ -73,7 +73,7 @@ const PlatformsSection = () => {
           badgeVariant="outline"
           title="dónde nos"
           highlight="encuentras"
-          description="Un sistema de contenidos venezolano de Fun Educaitment presente en múltiples plataformas."
+          description="Una marca venezolana de entretenimiento y cultura presente en múltiples plataformas."
           onDark
         />
 

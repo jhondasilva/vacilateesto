@@ -65,7 +65,7 @@ const RutaRamenCaracas = () => (
     </p>
 
     <p>
-      ¿Tenés una ramenera favorita que no aparece? Mandala a nuestras redes para incluirla en la próxima ruta.
+      ¿Tienes una ramenera favorita que no aparece? Mándala a nuestras redes para incluirla en la próxima ruta.
     </p>
   </BlogArticleLayout>
 );

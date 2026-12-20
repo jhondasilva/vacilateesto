@@ -178,7 +178,7 @@ const contentFormats = [
   {
     title: "Proyectos Especiales",
     subtitle: "Producciones Únicas",
-    description: "Proyectos con identidad propia que nacen del sistema de contenidos Vacílate Esto: Podcast Eterno, Podcast en la Cumbre y Pelotica de Goma. Cada uno con su audiencia y comunidad.",
+    description: "Proyectos con identidad propia que nacen de Vacílate Esto: Podcast Eterno, Podcast en la Cumbre y Pelotica de Goma. Cada uno con su audiencia y comunidad.",
     icon: Star,
     color: "bg-primary",
     stats: "3 proyectos realizados",
@@ -505,13 +505,13 @@ const MediaKit = () => {
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Media Kit 2026 | Vacílate Esto" />
-        <meta property="og:description" content="Vacílate Esto: sistema de contenidos venezolano de Fun Educaitment. Fútbol, gastronomía, historia, leyendas y mitos urbanos contados con calle y con data." />
+        <meta property="og:description" content="Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías." />
         <meta property="og:url" content="https://www.vacilateesto.com/media-kit" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Media Kit 2026 | Vacílate Esto" />
-        <meta name="twitter:description" content="Vacílate Esto: sistema de contenidos venezolano de Fun Educaitment. Fútbol, gastronomía, historia, leyendas y mitos urbanos contados con calle y con data." />
+        <meta name="twitter:description" content="Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías." />
 
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
@@ -519,12 +519,12 @@ const MediaKit = () => {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "name": "Media Kit Vacílate Esto 2026",
-            "description": "Media Kit del sistema de contenidos venezolano de Fun Educaitment Vacílate Esto: métricas, formatos y oportunidades de patrocinio.",
+            "description": "Media Kit dla marca venezolana de entretenimiento y cultura Vacílate Esto: métricas, formatos y oportunidades de patrocinio.",
             "url": "https://www.vacilateesto.com/media-kit",
             "mainEntity": {
               "@type": "Organization",
               "name": "Vacílate Esto",
-              "description": "Sistema de contenidos de Fun Educaitment venezolano con más de 1.86 millones de seguidores.",
+              "description": "Marca venezolana de entretenimiento y cultura. 1,86 millones de seguidores en cinco redes (Metricool, 30 de noviembre de 2026).",
               "numberOfEmployees": "2",
               "founder": [
                 { "@type": "Person", "name": "Juan Carlos Martínez" },
@@ -581,13 +581,13 @@ const MediaKit = () => {
                 </div>
                 
                 <h1 className="font-display font-black tracking-[-0.04em] leading-[0.9] text-[10vw] sm:text-5xl md:text-7xl text-background mb-6">
-                  El Sistema de Contenidos{" "}
-                  <span className="italic bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Fun Educaitment</span>
+                  Entretenimiento y cultura{" "}
+                  <span className="italic bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">venezolana</span>
                   .
                 </h1>
                 
                 <p className="font-body text-base md:text-xl text-background/70 mb-10 max-w-2xl mx-auto">
-                  Vacílate Esto: sistema de contenidos venezolano de Fun Educaitment. Fútbol, gastronomía, historia, leyendas y mitos urbanos contados con calle y con data. Creado por JuanSofa y JhonSnacks en 2020 y producido por El Patio Content Studio en Caracas. Más de 2 millones de seguidores entre YouTube, TikTok, Instagram, Spotify y Twitch. Eventos en vivo y contenido para marcas que le quieren hablar a Venezuela. Entre enero y noviembre de 2026 registramos <strong>{audienceData.totalImpressions} de impresiones reportadas</strong>, <strong>{audienceData.totalViews} de vistas</strong> y{" "}
+                  Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías. Producida por El Patio Content Studio en Caracas. 1,86 millones de seguidores entre TikTok, Instagram, Facebook, YouTube y Threads (Metricool, 30 de noviembre de 2026). Eventos en vivo y contenido para marcas que le quieren hablar a Venezuela. Entre enero y noviembre de 2026 registramos <strong>{audienceData.totalImpressions} de impresiones reportadas</strong>, <strong>{audienceData.totalViews} de vistas</strong> y{" "}
                   <strong>{audienceData.totalInteractions} interacciones</strong> (me gusta, comentarios y compartidos) en {audienceData.totalPublications} publicaciones de TikTok, Instagram, Facebook y YouTube. Metricool no reporta impresiones para todas las redes.
                 </p>
 

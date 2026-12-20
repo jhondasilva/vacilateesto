@@ -99,7 +99,7 @@ const MarcasVenezolanasNostalgicas = () => (
     </p>
 
     <p>
-      Si querés escuchar el debate completo sobre fidelidad de marca, branding emocional y publicidad venezolana, dale play al episodio <em>"¿Por qué le eres fiel a una marca?"</em> y a <em>"Marcas que viven en tus recuerdos"</em> en <a href="https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1" target="_blank" rel="noopener noreferrer">Spotify</a> o <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">YouTube</a>.
+      Si quieres escuchar el debate completo sobre fidelidad de marca, branding emocional y publicidad venezolana, dale play al episodio <em>"¿Por qué le eres fiel a una marca?"</em> y a <em>"Marcas que viven en tus recuerdos"</em> en <a href="https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1" target="_blank" rel="noopener noreferrer">Spotify</a> o <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">YouTube</a>.
     </p>
 
     <p>

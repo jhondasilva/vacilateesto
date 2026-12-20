@@ -81,7 +81,7 @@ const RutasSection = () => {
       <meta itemProp="name" content="Rutas · Series gastronómicas de Vacílate Esto" />
       <meta
         itemProp="description"
-        content="Las rutas gastronómicas de Vacílate Esto: la Ruta del Ramen en Caracas y la Ruta del BBQ en Houston, con ranking, reseñas y formato Fun Educaitment."
+        content="Las rutas gastronómicas de Vacílate Esto: la Ruta del Ramen en Caracas y la Ruta del BBQ en Houston, con ranking y reseñas."
       />
       <meta itemProp="url" content="https://www.vacilateesto.com/#rutas" />
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">

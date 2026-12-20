@@ -31,13 +31,13 @@ const hosts = [
   },
 ];
 
-const TICKER = ["LOS HOSTS", "★", "JUANSOFA + JHONSNACKS", "✦", "DESDE 2020", "★", "FUN EDUCAITMENT", "✦"];
+const TICKER = ["LOS HOSTS", "★", "JUANSOFA + JHONSNACKS", "✦", "DESDE 2020", "★", "ENTRETENIMIENTO Y CULTURA", "✦"];
 
 const HostsSection = ({ expanded = false }: { expanded?: boolean }) => {
   return (
     <section id="hosts" className="relative overflow-hidden bg-background pt-0 pb-20 md:pb-28" aria-labelledby="hosts-title" itemScope itemType="https://schema.org/WebPageElement">
       <meta itemProp="name" content="Hosts: JuanSofa y JhonSnacks" />
-      <meta itemProp="description" content="Conoce a Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), co-fundadores y hosts de Vacílate Esto, el sistema de contenidos venezolano de Fun Educaitment." />
+      <meta itemProp="description" content="Conoce a Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks), co-fundadores y hosts de Vacílate Esto, la marca venezolana de entretenimiento y cultura." />
       <meta itemProp="url" content="https://www.vacilateesto.com/#hosts" />
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute top-0 left-0 w-[36rem] h-[36rem] bg-primary/15 rounded-full blur-[140px] -translate-x-1/3 -translate-y-1/3 animate-float" />
@@ -54,7 +54,7 @@ const HostsSection = ({ expanded = false }: { expanded?: boolean }) => {
           badgeIcon={Sparkles}
           title="los"
           highlight="hosts"
-          description="Las voces y rostros detrás de las aventuras que te compartimos cada semana. Creadores de un sistema de contenidos venezolano de Fun Educaitment."
+          description="Juan y Jhon: dos adultos curiosos que cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías."
         />
 
         <div className="grid md:grid-cols-2 gap-6 sm:gap-8 md:gap-10 max-w-5xl mx-auto">

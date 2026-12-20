@@ -944,7 +944,7 @@ const WalkingAds = () => {
                   $44 became a national milestone.
                 </h2>
                 <p className="text-white/65 max-w-xl mx-auto mb-8">
-                  Descubre Vacílate Esto: un sistema de contenidos venezolano de Fun Educaitment con episodios largos, shorts, lives, docuseries y experiencias.
+                  Descubre Vacílate Esto: una marca venezolana de entretenimiento y cultura con episodios largos, shorts, lives, docuseries y experiencias.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <Link

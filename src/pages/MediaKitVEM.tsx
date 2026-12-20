@@ -27,7 +27,7 @@ import {
 import logoVEM from "@/assets/logo-vacilate-futbol.png";
 
 const stats = [
-  { number: "2M+", label: "Seguidores" },
+  { number: "1,86M", label: "Seguidores" },
   { number: "24/7", label: "Presencia" },
   { number: "16", label: "Paradas" },
   { number: "4", label: "Países" },
@@ -178,7 +178,7 @@ const MediaKitVEM = () => {
         <title>Media Kit Vacílate El Fútbol 2026 | Cobertura Mundial FIFA MX·USA·CAN</title>
         <meta
           name="description"
-          content="Media Kit oficial de Vacílate El Fútbol 2026. Cobertura no-oficial del Mundial FIFA con humor, data y calle. 15 ciudades, 4 países, feb-jul 2026. 2M+ seguidores."
+          content="Media Kit oficial de Vacílate El Fútbol 2026. Cobertura no-oficial del Mundial FIFA con humor, data y calle. 15 ciudades, 4 países, feb-jul 2026. 1,86M seguidores (Metricool, nov 2026)."
         />
         <meta
           name="keywords"
@@ -269,7 +269,7 @@ const MediaKitVEM = () => {
                   {/* Subtitle + CTAs */}
                   <div className="mt-6 sm:mt-8 max-w-xl">
                     <p className="font-body text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
-                      El <span className="font-bold text-foreground">sistema de contenidos de Fun Educaitment</span> que cubre el Mundial FIFA 2026 con
+                      La <span className="font-bold text-foreground">cobertura de Vacílate Esto</span> que siguió el Mundial FIFA 2026 con
                       <span className="font-bold text-foreground"> humor, data y calle</span>. MX · USA · CAN · FRA · VEN — feb a jul 2026. ✦
                     </p>
 
@@ -305,7 +305,7 @@ const MediaKitVEM = () => {
                     {/* Quick chips */}
                     <div className="flex flex-wrap items-center gap-2 mt-6">
                       <span className="text-xs uppercase tracking-widest font-bold text-muted-foreground mr-1">Highlights:</span>
-                      {["2M+ Seguidores", "24/7 Presencia", "16 Paradas", "4 Países"].map((p) => (
+                      {["1,86M seguidores", "24/7 Presencia", "16 Paradas", "4 Países"].map((p) => (
                         <span
                           key={p}
                           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-muted border border-border text-xs font-semibold"
@@ -395,7 +395,7 @@ const MediaKitVEM = () => {
                     </span>
                     <span className="mx-6 text-background/70">✦</span>
                     <span className="font-display font-black text-sm md:text-base tracking-[0.15em] uppercase">
-                      Fun Educaitment
+                      Entretenimiento y cultura
                     </span>
                     <span className="mx-6 text-background/70">✦</span>
                     <span className="font-display font-black text-sm md:text-base tracking-[0.15em] uppercase">
@@ -413,7 +413,7 @@ const MediaKitVEM = () => {
               "VACÍLATE EL FÚTBOL 2026",
               "MX · USA · CAN",
               "FEB — JUL 2026",
-              "FUN EDUCAITMENT",
+              "ENTRETENIMIENTO Y CULTURA",
               "16 PARADAS · 4 PAÍSES",
             ]}
             variant="primary"
@@ -483,7 +483,7 @@ const MediaKitVEM = () => {
                 Vacílate El Fútbol
               </h2>
               <p className="mt-6 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-                Es la cobertura no-oficial del Mundial FIFA 2026 desde la mirada de Vacílate Esto. Un sistema de contenidos que mezcla humor, data, gastronomía y calle para hablarle tanto al fanático duro del fútbol como al 80% del mercado que disfruta el Mundial sin ser futbolero.
+                Es la cobertura no-oficial del Mundial FIFA 2026 desde la mirada de Vacílate Esto. Una cobertura que mezcla humor, data, gastronomía y calle para hablarle tanto al fanático duro del fútbol como al 80% del mercado que disfruta el Mundial sin ser futbolero.
               </p>
               <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
                 Reels, Shorts, TikToks, Streaming en vivo y episodios largos — desde Caracas hasta las sedes de México, Estados Unidos, Francia y Venezuela. Todo, todo el tiempo: la locura.

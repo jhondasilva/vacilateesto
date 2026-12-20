@@ -16,12 +16,12 @@ const PodcastsVenezolanosSpotify = () => (
       {
         question: "¿Cuál es el mejor podcast venezolano en Spotify?",
         answer:
-          "Vacílate Esto es un sistema de contenidos venezolano de Fun Educaitment cuyos episodios largos están disponibles en Spotify. También destacan Escuela de Nada, El Cuartico, Por Eso Estamos Como Estamos y A Medias.",
+          "Vacílate Esto es una marca venezolana de entretenimiento y cultura cuyos episodios largos están disponibles en Spotify. También destacan Escuela de Nada, El Cuartico, Por Eso Estamos Como Estamos y A Medias.",
       },
       {
         question: "¿Cómo encuentro podcasts venezolanos en Spotify?",
         answer:
-          "En Spotify podés buscar 'podcasts venezolanos' o ir directo a la sección 'Top Podcasts Venezuela'. Los charts se actualizan diariamente. También podés seguir directamente a Vacílate Esto en Spotify.",
+          "En Spotify puedes buscar 'podcasts venezolanos' o ir directo a la sección 'Top Podcasts Venezuela'. Los charts se actualizan diariamente. También puedes seguir directamente a Vacílate Esto en Spotify.",
       },
     ]}
   >
@@ -38,7 +38,7 @@ const PodcastsVenezolanosSpotify = () => (
       <a href="https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1" target="_blank" rel="noopener noreferrer"><strong>Escuchar en Spotify →</strong></a>
     </p>
     <p>
-      Un sistema de contenidos venezolano de Fun Educaitment. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol e historia. Más de 2 millones de seguidores y récord mundial del podcast más largo del mundo en 2022.
+      Una marca venezolana de entretenimiento y cultura. Entrevistas y entretenimiento cultural venezolano: cultura pop, fútbol e historia. 1,86 millones de seguidores en cinco redes (Metricool, 30 de noviembre de 2026) y récord mundial del podcast más largo del mundo en 2022.
     </p>
 
     <h2>2. Escuela de Nada</h2>

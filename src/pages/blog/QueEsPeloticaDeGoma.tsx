@@ -6,7 +6,7 @@ const QueEsPeloticaDeGoma = () => (
     canonicalPath="/blog/que-es-pelotica-de-goma"
     title="Qué es Pelotica de Goma: historia, equipos y formato de la liga | Vacílate Esto"
     h1="Qué es Pelotica de Goma: el fenómeno del béisbol callejero hecho en Venezuela"
-    description="Pelotica de Goma es el podcast y la liga de béisbol callejero del sistema de contenidos Vacílate Esto. Conoce su historia, los equipos, el formato y por qué trascendió fronteras."
+    description="Pelotica de Goma es el podcast y la liga de béisbol callejero de Vacílate Esto. Conoce su historia, los equipos, el formato y por qué trascendió fronteras."
     keywords="pelotica de goma, que es pelotica de goma, liga pelotica de goma, pelotica de goma equipos, pelotica de goma reglas, podcast beisbol venezuela, vacilate esto pelotica de goma, pelotica de goma historia"
     datePublished="2026-09-14"
     dateModified="2026-09-14"
@@ -17,7 +17,7 @@ const QueEsPeloticaDeGoma = () => (
       {
         question: "¿Qué es Pelotica de Goma?",
         answer:
-          "Pelotica de Goma es el podcast y la liga de béisbol callejero del sistema de contenidos Vacílate Esto. Nació en Venezuela como una forma de contar la pelotica de barrio con reglas propias, equipos con identidad y una narración que mezcla deporte, cultura y entretenimiento.",
+          "Pelotica de Goma es el podcast y la liga de béisbol callejero de Vacílate Esto. Nació en Venezuela como una forma de contar la pelotica de barrio con reglas propias, equipos con identidad y una narración que mezcla deporte, cultura y entretenimiento.",
       },
       {
         question: "¿Cuáles son los equipos de la Liga Pelotica de Goma?",
@@ -37,7 +37,7 @@ const QueEsPeloticaDeGoma = () => (
       {
         question: "¿Dónde puedo ver o escuchar Pelotica de Goma?",
         answer:
-          "La liga tiene su sitio oficial en peloticadegoma.com y el podcast forma parte del sistema de contenidos Vacílate Esto, disponible en Spotify y en el canal de YouTube @Vacilateestopodcast.",
+          "La liga tiene su sitio oficial en peloticadegoma.com y el podcast forma parte de Vacílate Esto, disponible en Spotify y en el canal de YouTube @Vacilateestopodcast.",
       },
     ]}
     toc={[
@@ -64,7 +64,7 @@ const QueEsPeloticaDeGoma = () => (
 
     <h2 id="historia">Historia: del barrio a la cancha</h2>
     <p>
-      El proyecto nació dentro de <a href="/">Vacílate Esto</a>, un sistema de contenidos venezolano de Fun Educaitment, con episodios largos, redes sociales, eventos y una comunidad que consume sus contenidos desde Spotify, YouTube, Instagram y TikTok. La idea fue sencilla: si el béisbol es el deporte nacional de Venezuela, ¿por qué no hay un formato de entretenimiento que lo cuente desde la calle, sin filtros ni solemnidad de estadio?
+      El proyecto nació dentro de <a href="/">Vacílate Esto</a>, una marca venezolana de entretenimiento y cultura, con episodios largos, redes sociales, eventos y una comunidad que consume sus contenidos desde Spotify, YouTube, Instagram y TikTok. La idea fue sencilla: si el béisbol es el deporte nacional de Venezuela, ¿por qué no hay un formato de entretenimiento que lo cuente desde la calle, sin filtros ni solemnidad de estadio?
     </p>
     <p>
       De ahí salió la primera versión de la liga. Lo que comenzó como un experimento de contenido se convirtió en un fenómeno local. Equipos con nombres de barrio, chivos —figuras que lideran cada franquicia— y una narración que suena más a conversación de esquina que a transmisión deportiva tradicional.
@@ -135,7 +135,7 @@ const QueEsPeloticaDeGoma = () => (
       La información oficial de cada split, calendarios, media kit y contacto de prensa están en <a href="https://www.peloticadegoma.com" target="_blank" rel="noopener noreferrer">peloticadegoma.com</a>. El podcast y los contenidos del ecosistema los encuentras en <a href="https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1" target="_blank" rel="noopener noreferrer">Spotify</a> y en el canal de YouTube <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">@Vacilateestopodcast</a>.
     </p>
     <p>
-      Si querés ver cómo se juega, conocer a los equipos y entender por qué una pelotica de goma se convirtió en uno de los fenómenos deportivos más interesantes hechos en Venezuela, el mejor punto de partida es la nota del <a href="/blog/pelotica-de-goma-split-4">4to Split de Pelotica de Goma</a>.
+      Si quieres ver cómo se juega, conocer a los equipos y entender por qué una pelotica de goma se convirtió en uno de los fenómenos deportivos más interesantes hechos en Venezuela, el mejor punto de partida es la nota del <a href="/blog/pelotica-de-goma-split-4">4to Split de Pelotica de Goma</a>.
     </p>
   </BlogArticleLayout>
 );

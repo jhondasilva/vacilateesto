@@ -16,7 +16,7 @@ const contentFormats = [
   { title: "Rutas", subtitle: "Exploraciones Temáticas", description: "Series de exploración donde recorremos lugares con un tema específico. Como la Ruta del Ramen, donde probamos y evaluamos los mejores restaurantes de ramen en la ciudad.", icon: MapPin, color: "accent" as const, stats: "Series temáticas", platforms: "TikTok, Instagram, YouTube" },
   { title: "Newsletter", subtitle: "Semanal", description: "Semanalmente enviamos un boletín informativo donde compartimos contenido curado y lo más visto del ecosistema esa semana.", icon: Mail, color: "primary" as const, stats: "Contenido curado" },
   { title: "Canales de Difusión", subtitle: "Comunidad VIP", description: "Canales exclusivos en Instagram y WhatsApp con contenidos especiales para nuestras comunidades más fieles. Acceso directo y cercano con nuestra audiencia.", icon: MessageCircle, color: "accent" as const, stats: "Instagram y WhatsApp" },
-  { title: "Proyectos Especiales", subtitle: "Producciones Únicas", description: "Proyectos con identidad propia que nacen del sistema de contenidos Vacílate Esto: Podcast Eterno, Podcast en la Cumbre y Pelotica de Goma. Cada uno con su audiencia y comunidad.", icon: Star, color: "primary" as const, stats: "3 proyectos realizados" },
+  { title: "Proyectos Especiales", subtitle: "Producciones Únicas", description: "Proyectos con identidad propia que nacen de Vacílate Esto: Podcast Eterno, Podcast en la Cumbre y Pelotica de Goma. Cada uno con su audiencia y comunidad.", icon: Star, color: "primary" as const, stats: "3 proyectos realizados" },
   { title: "Vacílate El Fútbol", subtitle: "Cobertura Especial 2026", description: "El Mundial de Fútbol 2026 visto desde los ojos de Vacílate Esto. Una cobertura única con nuestro estilo, análisis y entretenimiento de febrero a julio 2026.", icon: Trophy, color: "accent" as const, stats: "Feb - Jul 2026" },
 ];
 
@@ -26,7 +26,7 @@ const EcosystemSection = () => {
   return (
     <section id="ecosistema" className="relative overflow-hidden bg-background pt-0 pb-20 md:pb-28" aria-labelledby="ecosystem-title" itemScope itemType="https://schema.org/WebPageElement">
       <meta itemProp="name" content="Ecosistema de contenido Vacílate Esto" />
-      <meta itemProp="description" content="Formatos del ecosistema: Episodios largos, Cuentos (shorts), Metraje (docuseries), Streaming (lives) y experiencias presenciales. Contenido 24/7 multiplataforma con Fun Educaitment." />
+      <meta itemProp="description" content="Formatos del ecosistema: Episodios largos, Cuentos (shorts), Metraje (docuseries), Streaming (lives) y experiencias presenciales. Contenido multiplataforma." />
       <meta itemProp="url" content="https://www.vacilateesto.com/#ecosistema" />
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute top-20 left-10 w-[32rem] h-[32rem] bg-primary/12 rounded-full blur-[140px]" />

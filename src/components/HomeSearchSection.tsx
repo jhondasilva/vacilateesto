@@ -69,7 +69,7 @@ const HomeSearchSection = () => {
           <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-20 bg-accent text-accent-foreground rounded-full px-4 py-1.5 -rotate-3 hover:rotate-0 transition-transform border-2 border-foreground shadow-[4px_4px_0_hsl(var(--foreground))]">
             <div className="flex items-center gap-1.5 font-display font-black text-[10px] uppercase tracking-widest">
               <Sparkles className="w-3 h-3" />
-              Buscador en vivo
+              Buscador del archivo
             </div>
           </div>
 

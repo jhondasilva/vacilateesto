@@ -18,9 +18,9 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "pwa-192x192.png", "pwa-512x512.png"],
       manifest: {
-        name: "Vacílate Esto - Sistema de contenidos venezolano de Fun Educaitment",
+        name: "Vacílate Esto | Entretenimiento y cultura venezolana",
         short_name: "Vacílate Esto",
-        description: "Vacílate Esto: sistema de contenidos venezolano de Fun Educaitment. Fútbol, gastronomía, historia, leyendas y mitos urbanos contados con calle y con data.",
+        description: "Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías.",
         theme_color: "#FF4B1F",
         background_color: "#0D0D0D",
         display: "standalone",
@@ -65,7 +65,7 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,avif,jpg,jpeg,woff,woff2}"],
         // Las páginas estáticas por episodio/invitado no se precargan en el dispositivo.
-        globIgnores: ["episodios/**", "invitados/**", "temas/**", "venezolanidad/**", "blog/**"],
+        globIgnores: ["episodios/**", "invitados/**", "temas/**", "venezolanidad/**", "blog/**", "biblioteca/**"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // Recursos no-app (robots, sitemaps, llms.txt, verificaciones, descargas,
         // cualquier archivo con extensión) siempre van a la red, nunca al index.html.

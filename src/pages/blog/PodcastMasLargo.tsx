@@ -53,7 +53,7 @@ const PodcastMasLargo = () => (
 
     <h2 id="como-funciona">Cómo funciona el récord</h2>
     <p>
-      Guinness exige reglas estrictas: transmisión continua verificable, máximo 5 minutos de descanso por hora (acumulables), cobertura por jueces independientes, dos testigos presenciales 24/7 y grabación íntegra. Si parás más de lo permitido, el cronómetro vuelve a cero.
+      Guinness exige reglas estrictas: transmisión continua verificable, máximo 5 minutos de descanso por hora (acumulables), cobertura por jueces independientes, dos testigos presenciales 24/7 y grabación íntegra. Si paras más de lo permitido, el cronómetro vuelve a cero.
     </p>
 
     <h2 id="venezuela">El Podcast Eterno de Vacílate Esto</h2>

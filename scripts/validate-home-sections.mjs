@@ -30,18 +30,18 @@ const ROOT = resolve(__dirname, "..");
 const SECTIONS = [
   { file: "src/components/HeroSection.tsx" },
   { file: "src/components/HomeSearchSection.tsx" },
-  { file: "src/components/MediaHoldingSection.tsx" },
-  { file: "src/components/VacilateElMundialSection.tsx", canonicalKind: "internal-page" },
+  { file: "src/components/BibliotecaHomeSection.tsx" },
   { file: "src/components/EpisodesSection.tsx" },
   { file: "src/components/ShortsSection.tsx" },
+  { file: "src/components/CumbreHomeSection.tsx" },
   { file: "src/components/HostsSection.tsx" },
-  { file: "src/components/EcosystemSection.tsx" },
-  { file: "src/components/PlatformsSection.tsx" },
-  { file: "src/components/AgendaSection.tsx" },
+  { file: "src/components/ProjectsIntroSection.tsx" },
+  { file: "src/components/VacilateElMundialSection.tsx", canonicalKind: "internal-page" },
   { file: "src/components/PeloticaSection.tsx", canonicalKind: "external" },
   { file: "src/components/GuerraComercialesSection.tsx" },
   { file: "src/components/RutasSection.tsx" },
   { file: "src/components/NewsletterSection.tsx" },
+  { file: "src/components/BrandsContactSection.tsx" },
 ];
 const SECTION_FILES = SECTIONS.map((s) => s.file);
 

@@ -1,22 +1,25 @@
 import { Button } from "@/components/ui/button";
-import { Play, Headphones, Sparkles, ArrowUpRight, Star } from "lucide-react";
+import { Play, Headphones, Sparkles, ArrowUpRight } from "lucide-react";
 import studioSet from "@/assets/studio-set.jpg";
-import mediaKitMetrics from "@/data/mediaKitMetrics.json";
+import { useLatestEpisode } from "@/hooks/useLatestEpisode";
 import { Link } from "react-router-dom";
 import { HOME_INTRO, VENEZOLANIDAD_PATH } from "@/data/venezolanidad";
 
 const marqueeItems = [
   "VACÍLATE ESTO",
   "★",
-  "FUN EDUCAITMENT",
+  "ENTRETENIMIENTO Y CULTURA",
   "✦",
-  "EPISODIOS · SHORTS · LIVES",
+  "PODCAST · CUENTOS · DOCUMENTALES",
   "★",
   "DESDE VENEZUELA ",
   "✦",
 ];
 
+const BOTTOM_MARQUEE = ["Historias de Venezuela y el mundo", "Humor, anécdotas y teorías", "Juan y Jhon desde 2020"];
+
 const HeroSection = () => {
+  const latest = useLatestEpisode().data;
   return (
     <section
       id="hero"
@@ -25,8 +28,8 @@ const HeroSection = () => {
       itemScope
       itemType="https://schema.org/WebPageElement"
     >
-      <meta itemProp="name" content="Vacílate Esto · Sistema de contenidos venezolano de Fun Educaitment" />
-      <meta itemProp="description" content="Vacílate Esto: sistema de contenidos venezolano de Fun Educaitment. Fútbol, gastronomía, historia, leyendas y mitos urbanos contados con calle y con data." />
+      <meta itemProp="name" content="Vacílate Esto · Entretenimiento y cultura venezolana" />
+      <meta itemProp="description" content="Vacílate Esto es una marca venezolana de entretenimiento y cultura desde 2020. Juan y Jhon cuentan historias de Venezuela y el mundo con humor, anécdotas y teorías." />
       <meta itemProp="url" content="https://www.vacilateesto.com/#hero" />
       {/* Background blobs */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -56,20 +59,9 @@ const HeroSection = () => {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* LEFT — type-as-hero */}
           <div className="lg:col-span-7 relative">
-            {/* Floating sticker: ON AIR */}
+            {/* Sticker: desde 2020 */}
             <div className="absolute -top-2 sm:-top-4 left-0 md:-left-6 z-20 bg-primary text-primary-foreground rounded-full px-3 py-1.5 sm:px-4 sm:py-2 shadow-[0_8px_24px_hsl(var(--primary)/0.4)] -rotate-6 hover:rotate-0 transition-transform duration-300 border-2 border-foreground">
-              <div className="flex items-center gap-2 font-display font-black text-[10px] sm:text-xs uppercase tracking-widest">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-background" />
-                </span>
-                On Air · Live
-              </div>
-            </div>
-
-            {/* Floating sticker: NEW */}
-            <div className="absolute top-0 sm:-top-2 right-0 md:right-12 z-20 bg-accent text-accent-foreground rounded-2xl px-2.5 py-1 sm:px-3 sm:py-1.5 rotate-6 hover:-rotate-3 transition-transform duration-300 border-2 border-foreground shadow-[4px_4px_0_hsl(var(--foreground))] sm:shadow-[6px_6px_0_hsl(var(--foreground))]">
-              <span className="font-display font-black text-[10px] uppercase tracking-widest">★ Nuevo Episodio</span>
+              <span className="font-display font-black text-[10px] sm:text-xs uppercase tracking-widest">Desde 2020 · Caracas</span>
             </div>
 
             <h1 id="hero-title" className="font-display font-black tracking-[-0.04em] leading-[0.92] mt-14 sm:mt-16 md:mt-20 pb-2">
@@ -103,8 +95,31 @@ const HeroSection = () => {
                 </Link>
               </div>
               <p className="font-body text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
-                Un <span className="font-bold text-foreground">sistema de contenidos venezolano de Fun Educaitment</span>: fútbol, gastronomía, historia, leyendas, datos insólitos y mitos urbanos contados con calle y con data. Episodios largos, shorts diarios, lives, docuseries y experiencias.
+                Una <span className="font-bold text-foreground">marca venezolana de entretenimiento y cultura</span> desde 2020. El podcast es uno de nuestros formatos, junto a cuentos, documentales, deportes y experiencias.
               </p>
+
+              {latest && (
+                <Link
+                  to={`/episodios/${latest.video_id}`}
+                  data-testid="ultimo-episodio"
+                  className="group mb-6 flex items-center gap-3 sm:gap-4 rounded-2xl border-2 border-foreground bg-background p-2.5 sm:p-3 shadow-[4px_4px_0_hsl(var(--accent))] hover:shadow-[6px_6px_0_hsl(var(--primary))] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <img
+                    src={latest.thumbnail_url || `https://i.ytimg.com/vi/${latest.video_id}/hqdefault.jpg`}
+                    alt=""
+                    width={160}
+                    height={90}
+                    loading="eager"
+                    decoding="async"
+                    className="w-28 sm:w-36 aspect-video object-cover rounded-xl border-2 border-foreground shrink-0"
+                  />
+                  <span className="min-w-0">
+                    <span className="block font-display font-black text-[10px] uppercase tracking-widest text-primary">Último episodio</span>
+                    <span className="block font-display font-black text-sm sm:text-base leading-snug tracking-tight line-clamp-2 group-hover:text-primary transition-colors">{latest.title}</span>
+                  </span>
+                  <ArrowUpRight className="w-5 h-5 shrink-0 ml-auto" aria-hidden="true" />
+                </Link>
+              )}
 
               <div className="flex flex-wrap items-center gap-3">
                 <Button asChild size="xl" className="group rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground border-2 border-foreground shadow-[4px_4px_0_hsl(var(--primary))] sm:shadow-[6px_6px_0_hsl(var(--primary))] hover:shadow-[8px_8px_0_hsl(var(--accent))] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
@@ -133,7 +148,7 @@ const HeroSection = () => {
 
               {/* Sub-projects chips */}
               <div className="flex flex-wrap items-center gap-2 mt-6">
-                <span className="text-xs uppercase tracking-widest font-bold text-muted-foreground mr-1">Spin-offs:</span>
+                <span className="text-xs uppercase tracking-widest font-bold text-muted-foreground mr-1">Proyectos:</span>
                 {[
                   { label: "En la Cumbre", href: "/podcast-en-la-cumbre" },
                   { label: "Eterno", href: "/podcast-eterno" },
@@ -168,7 +183,7 @@ const HeroSection = () => {
                   </defs>
                   <text className="fill-foreground font-display font-black" style={{ fontSize: "11px", letterSpacing: "2px" }}>
                     <textPath href="#circlePath">
-                      ★ FUN · EDUCAITMENT · DESDE 2020 · ★ FUN · EDUCAITMENT ·
+                      ★ ENTRETENIMIENTO · Y CULTURA · DESDE 2020 · VENEZUELA ·
                     </textPath>
                   </text>
                 </svg>
@@ -191,15 +206,6 @@ const HeroSection = () => {
                 </div>
               </div>
 
-              {/* Floating rating sticker */}
-              <div className="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 z-30 bg-background border-2 border-foreground rounded-2xl px-2.5 py-1.5 sm:px-3 sm:py-2 shadow-[4px_4px_0_hsl(var(--foreground))] sm:shadow-[6px_6px_0_hsl(var(--foreground))] -rotate-6 hover:rotate-0 transition-transform">
-                <div className="flex items-center gap-1.5">
-                  <Star className="w-4 h-4 text-primary" fill="currentColor" />
-                  <span className="font-display font-black text-sm">4.9</span>
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">/5</span>
-                </div>
-              </div>
-
               {/* Floating squiggle */}
               <svg
                 className="hidden sm:block absolute -top-8 right-8 z-20 w-20 h-20 text-accent animate-wiggle"
@@ -212,17 +218,6 @@ const HeroSection = () => {
               >
                 <path d="M10,50 Q30,10 50,50 T90,50" />
               </svg>
-
-              {/* Stats sticker — total comunidad agregada (Metricool, al 30 nov 2026) */}
-              <div
-                className="absolute top-1/2 -left-4 sm:-left-8 md:-left-12 z-30 bg-foreground text-background rounded-2xl px-2.5 py-2 sm:px-3 sm:py-2.5 -rotate-12 hover:rotate-0 transition-transform border-2 border-foreground"
-                title="Comunidad total · TikTok + Instagram + Facebook + YouTube + Threads · Fuente: Metricool"
-                aria-label="1.86 millones de seguidores en total entre TikTok, Instagram, Facebook, YouTube y Threads"
-              >
-                <div className="font-display font-black text-2xl leading-none">1.86M+</div>
-                <div className="text-[9px] uppercase tracking-widest text-background/70 font-bold mt-0.5">Seguidores</div>
-                <div className="text-[8px] uppercase tracking-widest text-background/50 font-semibold mt-0.5">5 plataformas</div>
-              </div>
             </div>
           </div>
         </div>
@@ -233,18 +228,12 @@ const HeroSection = () => {
         <div className="flex whitespace-nowrap animate-marquee-fast" style={{ animationDirection: "reverse" }}>
           {Array.from({ length: 6 }).map((_, idx) => (
             <span key={idx} className="inline-flex items-center mx-6">
-              <span className="font-display font-black text-sm md:text-base tracking-[0.15em] uppercase">
-                1.86M+ Comunidad
-              </span>
-              <span className="mx-6 text-background/70">✦</span>
-              <span className="font-display font-black text-sm md:text-base tracking-[0.15em] uppercase">
-                {mediaKitMetrics.kpis.totalViews} Vistas · ene–nov 2026
-              </span>
-              <span className="mx-6 text-background/70">✦</span>
-              <span className="font-display font-black text-sm md:text-base tracking-[0.15em] uppercase">
-                {mediaKitMetrics.kpis.totalImpressions} Impresiones reportadas · ene–nov 2026
-              </span>
-              <span className="mx-6 text-background/70">✦</span>
+              {BOTTOM_MARQUEE.map((text) => (
+                <span key={text} className="inline-flex items-center">
+                  <span className="font-display font-black text-sm md:text-base tracking-[0.15em] uppercase">{text}</span>
+                  <span className="mx-6 text-background/70">✦</span>
+                </span>
+              ))}
             </span>
           ))}
         </div>

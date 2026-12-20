@@ -91,7 +91,7 @@ const PeloticaSplit4 = () => (
       La nota de prensa completa y el media kit del 4to Split están disponibles en la sala de prensa de la liga: <a href="https://www.peloticadegoma.com/prensa" target="_blank" rel="noopener noreferrer">peloticadegoma.com/prensa</a>. Contacto de prensa: <strong>Andreina Ascención</strong>, Directora — <a href="mailto:andreina.ascension@hacemosloquenosgusta.com">andreina.ascension@hacemosloquenosgusta.com</a>.
     </p>
     <p>
-      Más de nuestro ecosistema: conocé <a href="/premios">los premios y reconocimientos</a> de Vacílate Esto y escucha los episodios largos en <a href="https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1" target="_blank" rel="noopener noreferrer">Spotify</a> o <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">YouTube</a>.
+      Más de nuestro ecosistema: conoce <a href="/premios">los premios y reconocimientos</a> de Vacílate Esto y escucha los episodios largos en <a href="https://open.spotify.com/show/2b2AeZVRxEFkNy1KKYkQG1" target="_blank" rel="noopener noreferrer">Spotify</a> o <a href="https://www.youtube.com/@Vacilateestopodcast" target="_blank" rel="noopener noreferrer">YouTube</a>.
     </p>
   </BlogArticleLayout>
 );

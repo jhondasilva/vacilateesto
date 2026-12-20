@@ -83,6 +83,8 @@ const EpisodePage = lazyPage(() => import("./pages/EpisodePage"));
 const Episodios = lazyPage(() => import("./pages/Episodios"));
 const Invitados = lazyPage(() => import("./pages/Invitados"));
 const InvitadoPage = lazyPage(() => import("./pages/InvitadoPage"));
+const Biblioteca = lazyPage(() => import("./pages/Biblioteca"));
+const BibliotecaTema = lazyPage(() => import("./pages/BibliotecaTema"));
 const Temas = lazyPage(() => import("./pages/Temas"));
 const TemaPage = lazyPage(() => import("./pages/TemaPage"));
 
@@ -133,6 +135,8 @@ const App = () => (
             <Route path="/invitados" element={<Invitados />} />
             <Route path="/invitados/:slug" element={<InvitadoPage />} />
             <Route path="/venezolanidad" element={<Venezolanidad />} />
+            <Route path="/biblioteca" element={<Biblioteca />} />
+            <Route path="/biblioteca/:slug" element={<BibliotecaTema />} />
             <Route path="/temas" element={<Temas />} />
             <Route path="/temas/:slug" element={<TemaPage />} />
             <Route path="/hosts" element={<Hosts />} />

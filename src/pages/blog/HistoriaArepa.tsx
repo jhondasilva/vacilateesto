@@ -68,7 +68,7 @@ const HistoriaArepa = () => (
     </p>
 
     <p>
-      Si querés escuchar conversaciones venezolanísimas sobre comida, identidad y nostalgia, suscribite a <a href="/podcast-eterno">Podcast Eterno</a>.
+      Si quieres escuchar conversaciones venezolanísimas sobre comida, identidad y nostalgia, suscríbete a <a href="/podcast-eterno">Podcast Eterno</a>.
     </p>
   </BlogArticleLayout>
 );

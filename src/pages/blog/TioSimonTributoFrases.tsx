@@ -86,12 +86,12 @@ const TioSimonTributoFrases = () => (
       Para celebrar el episodio número 200, <a href="/hosts">JuanSofa y JhonSnacks</a> decidieron hacer algo que no se había hecho en el podcast venezolano: un tributo de dos partes a Tío Simón con invitados, anécdotas, tonadas en vivo y el formato clásico de <em>Contesta por Tío Simón</em>. El episodio acumuló más de 95.000 reproducciones combinadas y se convirtió en uno de los más comentados del año.
     </p>
     <p>
-      Si querés encontrar momentos exactos donde se mencionan canciones, anécdotas o frases del Tío, usá nuestro <a href="/buscador">buscador semántico</a> y escribí "Tío Simón" o el nombre de cualquier tonada.
+      Si quieres encontrar momentos exactos donde se mencionan canciones, anécdotas o frases del Tío, usa nuestro <a href="/buscador">buscador semántico</a> y escribe "Tío Simón" o el nombre de cualquier tonada.
     </p>
 
     <h2 id="legado">Por qué sigue siendo el alma de Venezuela</h2>
     <p>
-      Porque Tío Simón hizo algo que muy pocos artistas logran: convirtió la identidad de un país en una melodía que cualquiera puede tararear. En tiempos donde la diáspora venezolana se desparrama por el mundo, sus tonadas funcionan como pasaporte emocional: las escuchás en Buenos Aires, en Madrid, en Lima, y de repente estás otra vez en el patio de la casa de la abuela.
+      Porque Tío Simón hizo algo que muy pocos artistas logran: convirtió la identidad de un país en una melodía que cualquiera puede tararear. En tiempos donde la diáspora venezolana se desparrama por el mundo, sus tonadas funcionan como pasaporte emocional: las escuchas en Buenos Aires, en Madrid, en Lima, y de repente estás otra vez en el patio de la casa de la abuela.
     </p>
     <p>
       La <a href="/blog/historia-de-la-arepa">arepa nos alimenta</a>, el <a href="/podcasts-venezolanos-futbol">fútbol nos une</a> y Tío Simón nos canta. Esa es la santísima trinidad de la venezolanidad contemporánea.

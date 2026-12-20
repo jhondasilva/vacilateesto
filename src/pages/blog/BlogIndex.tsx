@@ -76,7 +76,7 @@ const POSTS = [
     slug: "que-es-pelotica-de-goma",
     title: "Qué es Pelotica de Goma: historia, equipos y formato de la liga",
     excerpt:
-      "Pelotica de Goma es el podcast y la liga de béisbol callejero de Vacílate Esto. Descubrí su historia, los 8 equipos y cómo se juega cada split.",
+      "Pelotica de Goma es el podcast y la liga de béisbol callejero de Vacílate Esto. Descubre su historia, los 8 equipos y cómo se juega cada split.",
     category: "Deporte",
     minutes: 9,
     date: "2026-09-14",

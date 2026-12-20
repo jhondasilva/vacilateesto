@@ -287,7 +287,7 @@ const BlogArticleLayout = ({
                 Vacílate Esto
               </p>
               <h3 className="text-2xl font-bold text-foreground mb-3">
-                Descubre Vacílate Esto, sistema de contenidos venezolano de Fun Educaitment
+                Descubre Vacílate Esto, marca venezolana de entretenimiento y cultura
               </h3>
               <p className="text-foreground/75 mb-5">
                 Entrevistas y entretenimiento cultural venezolano todas las semanas con JuanSofa y JhonSnacks.

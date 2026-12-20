@@ -49,7 +49,7 @@ const MundialDesdeVenezuela = () => (
       <li><strong>Telemundo Deportes (vía VPN):</strong> opción popular para venezolanos en el exterior.</li>
     </ul>
     <p>
-      <em>Nota:</em> los derechos de transmisión pueden cambiar. Verificá oficialmente más cerca de junio 2026.
+      <em>Nota:</em> los derechos de transmisión pueden cambiar. Verifica oficialmente más cerca de junio 2026.
     </p>
 
     <h2 id="horarios">Diferencia horaria con las sedes</h2>
@@ -62,7 +62,7 @@ const MundialDesdeVenezuela = () => (
 
     <h2 id="vacilate">Vacílate El Fútbol: el podcast del Mundial 2026</h2>
     <p>
-      Toda la cobertura, análisis y locura del torneo la vas a tener en <a href="/vacilate-el-futbol">Vacílate El Fútbol</a>, nuestro podcast diario durante todo el torneo. Recordá también marcar el <a href="/">countdown del Mundial</a> en nuestra home.
+      Toda la cobertura, análisis y locura del torneo la vas a tener en <a href="/vacilate-el-futbol">Vacílate El Fútbol</a>, nuestro podcast diario durante todo el torneo. Recuerda también marcar el <a href="/">countdown del Mundial</a> en nuestra home.
     </p>
   </BlogArticleLayout>
 );
