@@ -587,9 +587,9 @@ const DRAFTS: Draft[] = [
     entry: "Abrimos con una idea que nos gusta repetir: al venezolano le tocan las historias de David contra Goliat.",
     explanation: [
       "Lo contamos desde la costumbre de un país que celebra jonrones: ver a Venezuela en una final de baloncesto del más alto nivel era otra cosa. Insistimos en que no fue suerte.",
-      "Después pasamos lista. En el video nombramos a Gabriel Estaba, Iván Olivares, Víctor David Díaz, Rostyn González, Carl Herrera, Luis Jiménez, Armando Becker y Alexander Nelcha. De Herrera recordamos sus dos anillos de la NBA.",
+      "En el Cuento recordamos a Carl Herrera y sus dos anillos de la NBA. También nos detenemos en Rostyn González: su gancho y el estilo de jugar con el pelo largo se llevan su propio comentario.",
     ],
-    anecdote: "La lista se interrumpió para elogiar el gancho y el pelo largo de uno de los jugadores. Cerramos con una frase que nos sirve para más de una cosa: cuando decimos que Venezuela está a la altura, hablamos de la altura de Jordan.",
+    anecdote: "Nos quedamos hablando del gancho de Rostyn González y de su pelo largo; después recordamos los dos anillos de Carl Herrera. Cerramos con una frase que nos sirve para más de una cosa: cuando decimos que Venezuela está a la altura, hablamos de la altura de Jordan.",
     related: [ficha("como-llego-el-beisbol-a-venezuela", "Cómo llegó el béisbol a Venezuela"), cuento("c7NcJVRyXzM", "Michael Jordan estuvo en Guatire"), tema("deportes-y-atletas", "Deportes y atletas"), tema("pelotica-de-goma", "Pelotica de Goma")],
   },
   {
