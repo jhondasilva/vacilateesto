@@ -3,16 +3,16 @@ import { ArrowUpRight, LibraryBig } from "lucide-react";
 import StickerMarquee from "@/components/StickerMarquee";
 import StickerHeader from "@/components/StickerHeader";
 import { BIBLIOTECA_PATH, bibliotecaPath, COLLECTION_NAME, LIBRARY_THEMES } from "@/data/biblioteca";
-import { AREAS, fichaPath, fichasByArea } from "@/data/fichas";
+import { AREAS, fichaPath, mixedByArea } from "@/data/fichas";
 
-const TICKER = ["BIBLIOTECA DE VACÍLATE ESTO", "★", "VENEZUELA", "✦", "MARKETING", "★", "CULTURA POP", "✦", "HISTORIAS DEL MUNDO", "★"];
+const TICKER = ["BIBLIOTECA DE VACÍLATE ESTO", "★", "HISTORIAS", "✦", "GASTRONOMÍA", "★", "VIAJES", "✦", "DEPORTES", "★", "MARKETING", "✦", "CULTURA POP", "★"];
 /** Fichas a la vista por área en la portada: la misma cantidad para cada una. */
 const PER_AREA = 3;
 
 const BibliotecaHomeSection = () => (
   <section id="biblioteca" className="relative overflow-hidden bg-background pt-0 pb-20 md:pb-28" aria-labelledby="biblioteca-title" itemScope itemType="https://schema.org/WebPageElement">
     <meta itemProp="name" content="Biblioteca de Vacílate Esto" />
-    <meta itemProp="description" content="Fichas sobre Venezuela, marketing, cultura pop global e historias del mundo, y una colección de nueve temas con fragmentos reales de las conversaciones de Vacílate Esto." />
+    <meta itemProp="description" content="Fichas de Venezuela y del mundo sobre historias, gastronomía, viajes, deportes, marketing y cultura pop, y una colección de nueve temas con fragmentos reales de las conversaciones de Vacílate Esto." />
     <meta itemProp="url" content="https://www.vacilateesto.com/#biblioteca" />
     <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
       <div className="absolute top-1/4 -left-32 w-[32rem] h-[32rem] bg-accent/15 rounded-full blur-[140px]" />
@@ -28,10 +28,10 @@ const BibliotecaHomeSection = () => (
         badgeIcon={LibraryBig}
         title="la biblioteca de"
         highlight="vacílate esto"
-        description="Lo que hemos contado sobre Venezuela y el mundo, para consultarlo cuando quieras. Cada ficha responde una pregunta y te lleva al minuto del video."
+        description="Lo que hemos contado sobre Venezuela y el mundo: historias, comida, viajes, deportes, marketing y cultura pop. Cada ficha responde una pregunta y te lleva al minuto del video."
       />
 
-      <ul className="grid gap-4 sm:gap-5 sm:grid-cols-2 max-w-6xl mx-auto" data-testid="biblioteca-home">
+      <ul className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto" data-testid="biblioteca-home">
         {AREAS.map((a, i) => (
           <li key={a.slug} className={`flex h-full flex-col rounded-3xl border-2 border-foreground bg-background p-5 sm:p-6 sticker-shadow-${i % 2 === 0 ? "primary" : "accent"}`}>
             <h3 className="font-display font-black text-2xl tracking-tight leading-tight">
@@ -39,7 +39,7 @@ const BibliotecaHomeSection = () => (
             </h3>
             <p className="font-body text-sm text-muted-foreground leading-relaxed mt-2">{a.summary}</p>
             <ul className="mt-4 space-y-2 font-body text-sm sm:text-base">
-              {fichasByArea(a.slug).slice(0, PER_AREA).map((f) => (
+              {mixedByArea(a.slug).slice(0, PER_AREA).map((f) => (
                 <li key={f.slug}>
                   <Link to={fichaPath(f.slug)} className="group inline-flex items-start gap-1 underline decoration-primary decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
                     {f.title}
@@ -50,9 +50,7 @@ const BibliotecaHomeSection = () => (
             </ul>
           </li>
         ))}
-      </ul>
-
-      <div className="max-w-6xl mx-auto mt-8 rounded-3xl border-2 border-foreground bg-background p-5 sm:p-6">
+        <li className="sm:col-span-2 rounded-3xl border-2 border-foreground bg-background p-5 sm:p-6">
         <p className="font-display font-black text-[10px] uppercase tracking-widest text-muted-foreground">Colección</p>
         <h3 className="font-display font-black text-xl sm:text-2xl tracking-tight mt-1">{COLLECTION_NAME}</h3>
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-body text-sm sm:text-base">
@@ -60,7 +58,8 @@ const BibliotecaHomeSection = () => (
             <Link key={t.slug} to={bibliotecaPath(t.slug)} className="underline decoration-primary decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">{t.name}</Link>
           ))}
         </p>
-      </div>
+        </li>
+      </ul>
 
       <p className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 font-body font-semibold text-sm sm:text-base">
         <Link to={BIBLIOTECA_PATH} className="underline decoration-primary decoration-2 underline-offset-4 hover:text-primary">Entrar a la biblioteca</Link>

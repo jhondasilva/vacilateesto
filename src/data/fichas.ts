@@ -1,5 +1,6 @@
 /**
- * Fichas de la Biblioteca de Vacílate Esto: 25 páginas individuales en cuatro áreas.
+ * Fichas de la Biblioteca de Vacílate Esto: páginas individuales clasificadas por tema (area)
+ * y, aparte, por ámbito geográfico (scope: Venezuela o el mundo).
  * El texto editorial vive aquí; los fragmentos literales (video, fecha, segundo y texto) los
  * genera scripts/seo/build-ficha-fragments.mjs en fichaFragments.json y no se editan a mano.
  * Cada ficha cuenta lo que se dijo en el programa y lo atribuye al programa: no añade datos
@@ -7,12 +8,16 @@
  */
 import fragments from "./fichaFragments.json";
 
-export type AreaSlug = "venezuela" | "marketing" | "cultura-pop" | "historias-del-mundo";
+/** Tema de la ficha. El ámbito geográfico (scope) se clasifica aparte. */
+export type AreaSlug = "historias-y-personajes" | "tradiciones-y-expresiones" | "marketing" | "cultura-pop" | "gastronomia" | "viajes" | "deportes";
+export type ScopeSlug = "venezuela" | "mundo";
 export interface FichaFragment { kind: "episodio" | "short"; id: string; title: string; date: string; block: number; t: number; x: string }
 export interface FichaLink { label: string; href: string }
 export interface Ficha {
   slug: string;
   area: AreaSlug;
+  /** Ámbito geográfico del asunto, independiente del tema. */
+  scope: ScopeSlug;
   /** Tipo de ficha dentro del área: Personaje, Tradición, Marca... */
   kind: string;
   title: string;
@@ -37,11 +42,19 @@ export const FICHA_NOTE =
   "Esta ficha cuenta lo que se dijo en Vacílate Esto. Las cifras y versiones son las del video; los fragmentos son extractos literales de la transcripción automática, que puede tener errores y no indica quién habla. El minuto del enlace es aproximado.";
 
 export const AREAS: Area[] = [
-  { slug: "venezuela", name: "Venezuela", summary: "Personajes, acontecimientos, tradiciones, expresiones y marcas del país." },
-  { slug: "marketing", name: "Marketing", summary: "Casos de publicidad y comunicación de fuera de Venezuela, analizados en la mesa." },
+  { slug: "historias-y-personajes", name: "Historias y personajes", summary: "Personajes y acontecimientos de Venezuela, y cuentos de otros países: inventos, experimentos, leyes y leyendas." },
+  { slug: "gastronomia", name: "Gastronomía", summary: "De dónde vienen los platos: recetas venezolanas y comidas de otros países con una historia detrás." },
+  { slug: "viajes", name: "Viajes", summary: "Lugares de Venezuela y del mundo, y lo que pasa cuando uno sale de casa." },
+  { slug: "deportes", name: "Deportes", summary: "Hazañas, apodos y cuentos de cancha: baloncesto y béisbol en Venezuela, fútbol en el mundo." },
+  { slug: "marketing", name: "Marketing y marcas", summary: "Casos de publicidad y comunicación de fuera de Venezuela, y dos marcas emblemáticas del país." },
   { slug: "cultura-pop", name: "Cultura pop global", summary: "Películas, series, videojuegos y creadores que todo el mundo comenta." },
-  { slug: "historias-del-mundo", name: "Historias del mundo", summary: "Cuentos de otros países: inventos, experimentos, leyes y leyendas." },
+  { slug: "tradiciones-y-expresiones", name: "Tradiciones y expresiones", summary: "Fiestas, costumbres y palabras venezolanas, con el cuento de dónde salen." },
 ];
+export interface Scope { slug: ScopeSlug; name: string }
+export const SCOPES: Scope[] = [{ slug: "venezuela", name: "Venezuela" }, { slug: "mundo", name: "El mundo" }];
+export const scopeName = (slug: ScopeSlug) => SCOPES.find((x) => x.slug === slug)!.name;
+/** Etiqueta de una ficha: su tipo y su ámbito, sin repetir el ámbito cuando el tipo ya lo nombra. */
+export const fichaLabel = (f: Pick<Ficha, "kind" | "scope">) => (/mundo|venezolana/i.test(f.kind) ? f.kind : `${f.kind} · ${scopeName(f.scope)}`);
 
 const ficha = (slug: string, label: string): FichaLink => ({ label, href: fichaPath(slug) });
 const coleccion = (slug: string, label: string): FichaLink => ({ label: `Colección: ${label}`, href: `/biblioteca/${slug}` });
@@ -54,7 +67,7 @@ type Draft = Omit<Ficha, "fragments">;
 const DRAFTS: Draft[] = [
   // ───────── Venezuela · personajes ─────────
   {
-    slug: "jose-gregorio-hernandez", area: "venezuela", kind: "Personaje",
+    slug: "jose-gregorio-hernandez", area: "historias-y-personajes", scope: "venezuela", kind: "Personaje",
     title: "José Gregorio Hernández: el médico antes que el santo",
     question: "¿Quién fue José Gregorio Hernández como médico?",
     answer:
@@ -70,7 +83,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("francisco-de-miranda", "Francisco de Miranda fuera del campo de batalla"), coleccion("personajes", "Personajes"), tema("caracas-y-sus-lugares", "Caracas y sus lugares")],
   },
   {
-    slug: "francisco-de-miranda", area: "venezuela", kind: "Personaje",
+    slug: "francisco-de-miranda", area: "historias-y-personajes", scope: "venezuela", kind: "Personaje",
     title: "Francisco de Miranda fuera del campo de batalla",
     question: "¿Qué hizo Francisco de Miranda además de pelear guerras?",
     answer:
@@ -88,7 +101,7 @@ const DRAFTS: Draft[] = [
   },
   // ───────── Venezuela · acontecimientos ─────────
   {
-    slug: "terremoto-de-caracas-1967", area: "venezuela", kind: "Acontecimiento histórico",
+    slug: "terremoto-de-caracas-1967", area: "historias-y-personajes", scope: "venezuela", kind: "Acontecimiento histórico",
     title: "El terremoto de Caracas de 1967",
     question: "¿Qué pasó en el terremoto de Caracas de 1967?",
     answer:
@@ -103,7 +116,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("batalla-de-las-queseras-del-medio", "Las Queseras del Medio y el «vuelvan caras»"), coleccion("historia-de-venezuela", "Historia de Venezuela"), tema("caracas-y-sus-lugares", "Caracas y sus lugares")],
   },
   {
-    slug: "batalla-de-las-queseras-del-medio", area: "venezuela", kind: "Acontecimiento histórico",
+    slug: "batalla-de-las-queseras-del-medio", area: "historias-y-personajes", scope: "venezuela", kind: "Acontecimiento histórico",
     title: "Las Queseras del Medio y el «vuelvan caras»",
     question: "¿Qué pasó en la batalla de Las Queseras del Medio?",
     answer:
@@ -118,7 +131,7 @@ const DRAFTS: Draft[] = [
   },
   // ───────── Venezuela · tradiciones ─────────
   {
-    slug: "fiestas-de-elorza", area: "venezuela", kind: "Tradición",
+    slug: "fiestas-de-elorza", area: "tradiciones-y-expresiones", scope: "venezuela", kind: "Tradición",
     title: "Las fiestas de Elorza",
     question: "¿Por qué son tan importantes las fiestas de Elorza?",
     answer:
@@ -132,7 +145,7 @@ const DRAFTS: Draft[] = [
     related: [episodio("mlVzj7OIZtA", "Llaneridad pura"), episodio("ZlP8pC6wCYA", "Llaneridad, parte 2"), blog("que-es-la-llaneridad", "Qué es la llaneridad"), coleccion("identidad-y-cultura", "Identidad y cultura")],
   },
   {
-    slug: "visita-a-los-siete-templos", area: "venezuela", kind: "Tradición",
+    slug: "visita-a-los-siete-templos", area: "tradiciones-y-expresiones", scope: "venezuela", kind: "Tradición",
     title: "La visita a los siete templos en Caracas",
     question: "¿Qué es la visita a los siete templos?",
     answer:
@@ -148,7 +161,7 @@ const DRAFTS: Draft[] = [
   },
   // ───────── Venezuela · expresiones ─────────
   {
-    slug: "chevere", area: "venezuela", kind: "Expresión venezolana",
+    slug: "chevere", area: "tradiciones-y-expresiones", scope: "venezuela", kind: "Expresión venezolana",
     title: "De dónde viene la palabra «chévere»",
     question: "¿Cuál es el origen de la palabra «chévere»?",
     answer:
@@ -162,7 +175,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("echarse-los-palos", "«Echarse los palos»: dos versiones de un mismo trago"), cuento("7p_yWt1N8ws", "La palabra «ahorita»"), coleccion("identidad-y-cultura", "Identidad y cultura")],
   },
   {
-    slug: "echarse-los-palos", area: "venezuela", kind: "Expresión venezolana",
+    slug: "echarse-los-palos", area: "tradiciones-y-expresiones", scope: "venezuela", kind: "Expresión venezolana",
     title: "«Echarse los palos»: dos versiones de un mismo trago",
     question: "¿De dónde viene la expresión «echarse los palos»?",
     answer:
@@ -178,7 +191,7 @@ const DRAFTS: Draft[] = [
   },
   // ───────── Venezuela · marcas ─────────
   {
-    slug: "harina-pan", area: "venezuela", kind: "Marca emblemática",
+    slug: "harina-pan", area: "marketing", scope: "venezuela", kind: "Marca emblemática",
     title: "Harina P.A.N.: la mujer del empaque y el significado del nombre",
     question: "¿Quién es la mujer del empaque de Harina P.A.N.?",
     answer:
@@ -193,7 +206,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("el-comercial-de-toddy-y-la-nina", "El comercial de Toddy y la niña del fondo"), blog("historia-de-la-arepa", "Historia de la arepa"), blog("marcas-venezolanas-nostalgicas", "Marcas venezolanas nostálgicas"), coleccion("publicidad-y-marcas", "Publicidad y marcas")],
   },
   {
-    slug: "el-comercial-de-toddy-y-la-nina", area: "venezuela", kind: "Marca emblemática",
+    slug: "el-comercial-de-toddy-y-la-nina", area: "marketing", scope: "venezuela", kind: "Marca emblemática",
     title: "El comercial de Toddy y la niña del fondo",
     question: "¿Qué es la leyenda de la niña del comercial de Toddy?",
     answer:
@@ -208,7 +221,7 @@ const DRAFTS: Draft[] = [
   },
   // ───────── Marketing ─────────
   {
-    slug: "anuncios-del-super-bowl", area: "marketing", kind: "Marketing",
+    slug: "anuncios-del-super-bowl", area: "marketing", scope: "mundo", kind: "Marketing",
     title: "Cuánto cuesta anunciar en el Super Bowl",
     question: "¿Cuánto cuesta un comercial en el Super Bowl?",
     answer:
@@ -223,7 +236,7 @@ const DRAFTS: Draft[] = [
     related: [episodio("naP5KWPPTwk", "Super Bowl 2024: aciertos y desaciertos"), ficha("campanas-para-ganar-un-oscar", "El marketing detrás de un Oscar"), coleccion("publicidad-y-marcas", "Publicidad y marcas"), tema("publicidad", "Publicidad")],
   },
   {
-    slug: "campanas-para-ganar-un-oscar", area: "marketing", kind: "Marketing",
+    slug: "campanas-para-ganar-un-oscar", area: "marketing", scope: "mundo", kind: "Marketing",
     title: "El marketing detrás de un Oscar",
     question: "¿Cómo se hace campaña para ganar un Oscar?",
     answer:
@@ -237,7 +250,7 @@ const DRAFTS: Draft[] = [
     related: [episodio("n5sTCpjti_0", "DeMentes 31: marcas, cine y los Oscar"), ficha("anuncios-del-super-bowl", "Cuánto cuesta anunciar en el Super Bowl"), cuento("4MMwFT8bAR4", "Secretos de las votaciones en los Oscars"), tema("cine-y-series", "Cine y series")],
   },
   {
-    slug: "baby-yoda-y-disney", area: "marketing", kind: "Marketing",
+    slug: "baby-yoda-y-disney", area: "marketing", scope: "mundo", kind: "Marketing",
     title: "Baby Yoda y el día que Disney quiso frenar un meme",
     question: "¿Qué pasó entre Disney y los GIF de Baby Yoda?",
     answer:
@@ -251,7 +264,7 @@ const DRAFTS: Draft[] = [
     related: [episodio("-nc2pXVn5jA", "DeMentes 27: la importancia de hackear la cultura pop"), ficha("game-of-thrones", "Game of Thrones como fenómeno de conversación"), tema("marcas-y-branding", "Marcas y branding")],
   },
   {
-    slug: "messi-al-psg", area: "marketing", kind: "Marketing",
+    slug: "messi-al-psg", area: "marketing", scope: "mundo", kind: "Marketing",
     title: "La llegada de Messi al PSG como caso de comunicación",
     question: "¿Qué enseñó la llegada de Messi al PSG sobre comunicación y marketing?",
     answer:
@@ -265,7 +278,7 @@ const DRAFTS: Draft[] = [
     related: [episodio("Z13NjqNVA8o", "¿Qué podemos aprender de la llegada de Messi al PSG?"), ficha("baby-yoda-y-disney", "Baby Yoda y el día que Disney quiso frenar un meme"), tema("marketing-y-estrategia", "Marketing y estrategia"), tema("futbol", "Fútbol")],
   },
   {
-    slug: "desinfluencia", area: "marketing", kind: "Marketing",
+    slug: "desinfluencia", area: "marketing", scope: "mundo", kind: "Marketing",
     title: "La desinfluencia",
     question: "¿Qué es la desinfluencia?",
     answer:
@@ -281,7 +294,7 @@ const DRAFTS: Draft[] = [
   },
   // ───────── Cultura pop global ─────────
   {
-    slug: "mrbeast", area: "cultura-pop", kind: "Cultura pop",
+    slug: "mrbeast", area: "cultura-pop", scope: "mundo", kind: "Cultura pop",
     title: "MrBeast y su fórmula a la vista de todos",
     question: "¿Por qué MrBeast es un caso de estudio?",
     answer:
@@ -295,7 +308,7 @@ const DRAFTS: Draft[] = [
     related: [episodio("82nODfJ-gss", "MrBeast, eres nuestro Big Boss"), episodio("snnVvelQty8", "Ibai Llanos y MrBeast: cómo dominar el entretenimiento digital"), ficha("desinfluencia", "La desinfluencia"), tema("creacion-de-contenido", "Creación de contenido")],
   },
   {
-    slug: "game-of-thrones", area: "cultura-pop", kind: "Cultura pop",
+    slug: "game-of-thrones", area: "cultura-pop", scope: "mundo", kind: "Cultura pop",
     title: "Game of Thrones como fenómeno de conversación",
     question: "¿Por qué Game of Thrones dominaba la conversación en redes?",
     answer:
@@ -309,7 +322,7 @@ const DRAFTS: Draft[] = [
     related: [episodio("0IFPsmGCeN0", "DeMentes 10: ¿por qué Game of Thrones?"), ficha("baby-yoda-y-disney", "Baby Yoda y el día que Disney quiso frenar un meme"), tema("cine-y-series", "Cine y series")],
   },
   {
-    slug: "toy-story-2", area: "cultura-pop", kind: "Cultura pop",
+    slug: "toy-story-2", area: "cultura-pop", scope: "mundo", kind: "Cultura pop",
     title: "El día que casi se borra Toy Story 2",
     question: "¿Es verdad que Toy Story 2 casi se pierde?",
     answer:
@@ -323,7 +336,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("volver-al-futuro", "Volver al futuro, la película que rechazaron"), cuento("cJ4Zy4q-Tpc", "La verdadera historia de Woody"), tema("cine-y-series", "Cine y series")],
   },
   {
-    slug: "volver-al-futuro", area: "cultura-pop", kind: "Cultura pop",
+    slug: "volver-al-futuro", area: "cultura-pop", scope: "mundo", kind: "Cultura pop",
     title: "Volver al futuro, la película que rechazaron",
     question: "¿Por qué rechazaron «Volver al futuro»?",
     answer:
@@ -337,7 +350,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("toy-story-2", "El día que casi se borra Toy Story 2"), ficha("pac-man-nivel-256", "El nivel 256 de Pac-Man"), tema("cine-y-series", "Cine y series")],
   },
   {
-    slug: "pac-man-nivel-256", area: "cultura-pop", kind: "Cultura pop",
+    slug: "pac-man-nivel-256", area: "cultura-pop", scope: "mundo", kind: "Cultura pop",
     title: "El nivel 256 de Pac-Man",
     question: "¿Por qué nadie puede pasar el nivel 256 de Pac-Man?",
     answer:
@@ -352,7 +365,7 @@ const DRAFTS: Draft[] = [
   },
   // ───────── Historias del mundo ─────────
   {
-    slug: "universo-25", area: "historias-del-mundo", kind: "Historia del mundo",
+    slug: "universo-25", area: "historias-y-personajes", scope: "mundo", kind: "Historia del mundo",
     title: "Universo 25, el experimento de la ciudad de ratones",
     question: "¿Qué fue el experimento Universo 25?",
     answer:
@@ -366,7 +379,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("teclado-qwerty", "Por qué el teclado es QWERTY"), ficha("slinky", "Slinky, el juguete que salió de un resorte caído"), coleccion("ciencia-y-tecnologia", "Ciencia y tecnología")],
   },
   {
-    slug: "teclado-qwerty", area: "historias-del-mundo", kind: "Historia del mundo",
+    slug: "teclado-qwerty", area: "historias-y-personajes", scope: "mundo", kind: "Historia del mundo",
     title: "Por qué el teclado es QWERTY",
     question: "¿Por qué las letras del teclado están en ese orden?",
     answer:
@@ -380,7 +393,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("slinky", "Slinky, el juguete que salió de un resorte caído"), ficha("pac-man-nivel-256", "El nivel 256 de Pac-Man"), coleccion("ciencia-y-tecnologia", "Ciencia y tecnología")],
   },
   {
-    slug: "slinky", area: "historias-del-mundo", kind: "Historia del mundo",
+    slug: "slinky", area: "historias-y-personajes", scope: "mundo", kind: "Historia del mundo",
     title: "Slinky, el juguete que salió de un resorte caído",
     question: "¿Cómo se inventó el Slinky?",
     answer:
@@ -394,7 +407,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("teclado-qwerty", "Por qué el teclado es QWERTY"), ficha("universo-25", "Universo 25, el experimento de la ciudad de ratones"), coleccion("ciencia-y-tecnologia", "Ciencia y tecnología")],
   },
   {
-    slug: "chicle-en-singapur", area: "historias-del-mundo", kind: "Historia del mundo",
+    slug: "chicle-en-singapur", area: "historias-y-personajes", scope: "mundo", kind: "Historia del mundo",
     title: "Por qué en Singapur está prohibido el chicle",
     question: "¿Es verdad que el chicle está prohibido en Singapur?",
     answer:
@@ -408,7 +421,7 @@ const DRAFTS: Draft[] = [
     related: [ficha("reloj-astronomico-de-praga", "La leyenda del reloj astronómico de Praga"), ficha("universo-25", "Universo 25, el experimento de la ciudad de ratones"), coleccion("mundo", "Mundo")],
   },
   {
-    slug: "reloj-astronomico-de-praga", area: "historias-del-mundo", kind: "Historia del mundo",
+    slug: "reloj-astronomico-de-praga", area: "historias-y-personajes", scope: "mundo", kind: "Historia del mundo",
     title: "La leyenda del reloj astronómico de Praga",
     question: "¿Qué dice la leyenda del reloj astronómico de Praga?",
     answer:
@@ -421,6 +434,220 @@ const DRAFTS: Draft[] = [
     anecdote: "A la pregunta de si existe un reloj que da pánico, la primera respuesta en la mesa fue inmediata: el despertador.",
     related: [ficha("chicle-en-singapur", "Por qué en Singapur está prohibido el chicle"), coleccion("leyendas-y-mitos", "Leyendas y mitos"), coleccion("mundo", "Mundo")],
   },
+  // ───────── Gastronomía ─────────
+  {
+    slug: "pan-de-jamon", area: "gastronomia", scope: "venezuela", kind: "Gastronomía",
+    title: "El pan de jamón: una receta caraqueña de 1905",
+    question: "¿De dónde viene el pan de jamón?",
+    answer:
+      "Según el Cuento, la teoría más aceptada lo fecha en 1905 y se lo atribuye a un italiano, Gustavo Ramella, que lo hizo en su panadería de la esquina de Gradillas, en Caracas. La primera receta no llevaba aceitunas ni pasas.",
+    entry: "Arrancamos en pleno diciembre, con varios panes ya probados, y con una sorpresa: una receta que parece ancestral tiene poco más de un siglo.",
+    explanation: [
+      "Contamos la fecha y el lugar como la teoría más aceptada, que así la presentamos en el video. De ahí salió la conclusión de la mesa: el pan de jamón, más que venezolano, es caraqueño. Las aceitunas y las pasas llegaron después, y para uno de nosotros eso lo mejoró.",
+      "En otro Cuento hablamos del jamón. Ahí se dijo que el de los primeros panes era jamón de York que venía en barco de Estados Unidos e Inglaterra, envuelto en un paño para conservarlo porque no viajaba refrigerado. Un chef invitado defendió el jamón ahumado y explicó por qué deja las pasas y las aceitunas: una aporta lo dulce y la otra lo salado.",
+    ],
+    anecdote: "Cuando salió el dato de los 120 años, la respuesta en la mesa fue la de una abuela: «un pavo». Y al adivinar que la panadería quedaba cerca de la Plaza Bolívar, hubo que preguntar quién estaba leyendo el guion del otro.",
+    related: [ficha("guasacaca", "La guasacaca nació sin aguacate"), cuento("bLKDX1MlKaU", "La historia del tequeño"), coleccion("gastronomia", "Gastronomía"), tema("gastronomia-venezolana", "Gastronomía venezolana")],
+  },
+  {
+    slug: "guasacaca", area: "gastronomia", scope: "venezuela", kind: "Gastronomía",
+    title: "La guasacaca nació sin aguacate",
+    question: "¿La guasacaca original llevaba aguacate?",
+    answer:
+      "En el Cuento contamos que la guasacaca original era una salsa picante para carnes asadas, nacida en la región central del país, con ají, perejil, cilantro, ajo, cebolla, pimentón y vinagre. El aguacate llegó en una versión más reciente.",
+    entry: "Empezamos con una afirmación que a uno de los dos le pareció una ofensa personal: la guasacaca, sin aguacate.",
+    explanation: [
+      "La explicación que dimos es de cocina. El aguacate le da cremosidad y le baja la intensidad al picante, y con eso la salsa pasó a acompañar empanadas y parrillas. En la mesa se preguntó si aquello había sido una estrategia de marketing y la respuesta fue que se parece más a una evolución culinaria: gente probando en su cocina.",
+      "También dijimos que mucha gente la confunde con el guacamole mexicano y que la nuestra se distingue por el ají criollo. Quedamos en que hoy conviven dos: la tradicional, sin aguacate, y la que conoce todo el mundo.",
+    ],
+    anecdote: "A la noticia le siguió una queja que repetimos varias veces: «he vivido en la mentira toda mi vida». El cierre fue una tregua, porque no encontramos nada a lo que el aguacate le quede mal.",
+    related: [ficha("pan-de-jamon", "El pan de jamón: una receta caraqueña de 1905"), blog("historia-de-la-arepa", "Historia de la arepa"), coleccion("gastronomia", "Gastronomía"), tema("gastronomia-venezolana", "Gastronomía venezolana")],
+  },
+  {
+    slug: "ensalada-cesar", area: "gastronomia", scope: "mundo", kind: "Gastronomía",
+    title: "La ensalada César nació en Tijuana",
+    question: "¿Dónde se inventó la ensalada César?",
+    answer:
+      "Según el Cuento, nació en Tijuana, México, en los años veinte. La preparó un inmigrante italiano, Caesar Cardini, un 4 de julio en que su cocina se estaba quedando sin suministros, con lo que tenía a mano y frente a los clientes.",
+    entry: "El punto de partida fue la ensalada que uno pide en un restaurante italiano, y la defensa inmediata de que venía de Roma y del gran César.",
+    explanation: [
+      "Contamos que aquel día los estadounidenses celebraban su independencia del otro lado de la frontera, en tiempos de ley seca, y que a Cardini se le acababa la despensa. Juntó lechuga, crutones, aceite de oliva, queso parmesano y pan, y armó el plato en la sala como un espectáculo.",
+      "El pollo y las anchoas de la salsa los presentamos como añadidos posteriores. La descripción que quedó en la mesa fue la de una improvisación mexicana con mano italiana.",
+    ],
+    anecdote: "La resistencia duró poco: «¿tú conoces algún mexicano que se llame César?». Terminamos recomendando pedirla la próxima vez junto con un taco.",
+    related: [ficha("sushi-de-salmon", "El sushi de salmón y la campaña de Noruega"), ficha("pollo-frito", "De dónde viene el pollo frito"), coleccion("mundo", "Mundo"), tema("ramen-y-the-rameniers", "Ramen y The Rameniers")],
+  },
+  {
+    slug: "sushi-de-salmon", area: "gastronomia", scope: "mundo", kind: "Gastronomía",
+    title: "El sushi de salmón y la campaña de Noruega",
+    question: "¿El sushi de salmón es japonés?",
+    answer:
+      "En el Cuento contamos que el sushi con salmón fue una iniciativa de empresarios noruegos en los años ochenta para vender más salmón. Hasta entonces en Japón ese pescado se consideraba peligroso por los parásitos y no se comía crudo.",
+    entry: "Partimos del sushi que más se pide en Venezuela, el de salmón, y de la sospecha de que detrás había una estrategia de mercadeo.",
+    explanation: [
+      "Según lo que dijimos, los noruegos demostraron que su cultivo era seguro y remataron con una campaña en Tokio en la que regalaban sushi de salmón. En el video damos una cifra: hoy el 80% del sushi con salmón viene de Noruega.",
+      "La otra mitad de la conversación fue una recomendación de viajero: en Japón el sushi que uno encuentra es de atún. La comparación que hicimos para explicarlo en criollo fue la de repartir desde Mérida arepas de trigo por toda Venezuela.",
+    ],
+    anecdote: "Uno de los dos llamó a aquello «qué asco de estrategia de marketing», dicho con admiración. El veredicto final sobre el de salmón fue de dos palabras: puro marketing.",
+    related: [ficha("ensalada-cesar", "La ensalada César nació en Tijuana"), ficha("desinfluencia", "La desinfluencia"), tema("ramen-y-the-rameniers", "Ramen y The Rameniers"), coleccion("publicidad-y-marcas", "Publicidad y marcas")],
+  },
+  {
+    slug: "pollo-frito", area: "gastronomia", scope: "mundo", kind: "Gastronomía",
+    title: "De dónde viene el pollo frito",
+    question: "¿El pollo frito es un invento de Estados Unidos?",
+    answer:
+      "En el Cuento dijimos que las primeras recetas conocidas vienen de Escocia. Muchos escoceses se mudaron al sur de Estados Unidos y de ahí salió la receta del pollo sureño que después se hizo famosa con Kentucky Fried Chicken.",
+    entry: "Abrimos con una frase que sonó a herejía: el pollo frito no es gringo.",
+    explanation: [
+      "Además de la ruta de Escocia al sur de Estados Unidos, mencionamos que hay registros de pollo frito en la antigua Grecia y en el Imperio Romano. Enseguida vino un nombre en latín para el plato, y la aclaratoria en el mismo video: los registros existen y el nombre fue un invento nuestro para el chiste.",
+      "En otro Cuento seguimos el hilo hasta Venezuela. Ahí contamos que el primer KFC del país abrió en Maracaibo, en la avenida Bella Vista, y que fue la primera franquicia de comida rápida que llegó.",
+    ],
+    anecdote: "La comparación de la mesa fue con la pizza hawaiana y el rollo Alaska, por aquello de los nombres que engañan. Y como pasa cada vez que hablamos de comida, terminamos con antojo y discutiendo si pedíamos unos nuggets.",
+    related: [ficha("ensalada-cesar", "La ensalada César nació en Tijuana"), cuento("s1wOMpAy4tI", "La primera franquicia"), coleccion("gastronomia", "Gastronomía"), coleccion("mundo", "Mundo")],
+  },
+  // ───────── Viajes ─────────
+  {
+    slug: "salto-angel", area: "viajes", scope: "venezuela", kind: "Viajes",
+    title: "El Salto Ángel antes de Jimmy Angel",
+    question: "¿Quién reportó primero el Salto Ángel?",
+    answer:
+      "En el Cuento contamos que Ernesto Sánchez La Cruz, un explorador de Ciudad Bolívar, reportó en 1910 una caída de agua monumental en esa zona, 23 años antes del sobrevuelo de Jimmy Angel. Los pemones la conocen desde siempre como Kerepakupai Vená.",
+    entry: "Empezamos por la versión que conoce todo el mundo: el piloto estadounidense que vio el salto desde su avioneta en 1933 y que en 1937 se estrelló arriba y tuvo que bajar a pie.",
+    explanation: [
+      "Luego vino el otro nombre. Según lo que dijimos, Sánchez La Cruz notificó su hallazgo en el boletín de la Casa Blohm, una casa comercial importante de la época. Fue un reporte local, sin la difusión que tuvo la aventura de Angel.",
+      "La lectura de la mesa fue de mercadeo: la historia de la avioneta era más épica y acaparó las noticias. Aclaramos que nadie le quita el mérito a Jimmy Angel como piloto, y que el asunto es darle su puesto a Sánchez La Cruz y a los pemones.",
+    ],
+    anecdote: "Antes de saber la historia, la primera teoría sobre el nombre fue que el hombre era un querubín. Cerramos proponiendo, medio en serio, que «La Cruz Falls» tampoco suena mal.",
+    related: [ficha("los-roques", "Los Roques antes del turismo"), tema("turismo-en-venezuela", "Turismo en Venezuela"), tema("montana-y-aventura", "Montaña y aventura"), coleccion("historia-de-venezuela", "Historia de Venezuela")],
+  },
+  {
+    slug: "los-roques", area: "viajes", scope: "venezuela", kind: "Viajes",
+    title: "Los Roques antes del turismo",
+    question: "¿Desde cuándo va gente a Los Roques?",
+    answer:
+      "Según el Cuento, desde antes de la colonia: los indígenas iban al archipiélago a pescar, cazar tortugas y buscar sal. Después los españoles llegaron por las perlas y tomaron el control de la zona.",
+    entry: "Partimos de Los Roques como uno de los destinos turísticos más importantes del país y nos devolvimos varios siglos.",
+    explanation: [
+      "La parte que más nos gustó es la de los nombres. Contamos que también llegó mucha gente de Bonaire, Curazao y Aruba, que hablaba papiamento, y que en buena medida fueron ellos quienes nombraron los cayos.",
+      "En el video explicamos que la palabra para cayo sonaba como «ki», y que por eso tantos nombres del archipiélago terminan así, como Francisquí y Madrisquí. Es la explicación que dimos en el programa, contada de oído.",
+    ],
+    anecdote: "A la noticia de que en la colonia ya se iba a Los Roques, la respuesta en la mesa fue que en ese momento los pasajes eran más baratos. También hubo una versión con indígenas tomando cocadas frías, que le cargamos enseguida al guionista.",
+    related: [ficha("salto-angel", "El Salto Ángel antes de Jimmy Angel"), cuento("gXUA-2YP19E", "Las mejores playas de Venezuela"), tema("turismo-en-venezuela", "Turismo en Venezuela"), coleccion("historia-de-venezuela", "Historia de Venezuela")],
+  },
+  {
+    slug: "viaje-en-taxi-mas-largo", area: "viajes", scope: "mundo", kind: "Viajes",
+    title: "El viaje en taxi más largo del mundo",
+    question: "¿Cuál es el viaje en taxi más largo que se ha hecho?",
+    answer:
+      "En el Cuento contamos el récord de tres amigos que recorrieron 50 países en taxi: unos 70.000 kilómetros en 15 meses. Según el video, la carrera costó 100.000 dólares y en China marcaron además la mayor altitud alcanzada por un automóvil, 5.224 metros.",
+    entry: "La pregunta con que abrimos fue práctica: si esa carrera se pagó al principio o al final.",
+    explanation: [
+      "Para dimensionar la distancia hicimos una cuenta casera: de Caracas al Polo Norte hay unos 9.000 kilómetros, así que el taxi dio varias veces esa vuelta. En el Cuento mencionamos a los tres viajeros por su nombre, empezando por Paul Archer.",
+      "El dato de la altitud fue el que más sorprendió en la mesa, porque es un segundo récord dentro del mismo viaje.",
+    ],
+    anecdote: "El remate fue un consejo para los tres: poner una universidad como destino final para que les saliera el descuento. Con la cuenta que hicimos, se habrían ahorrado 10.000 dólares.",
+    disclosure: "El Cuento incluye una mención comercial de la aplicación Yummy Rides.",
+    related: [ficha("tienda-de-equipaje-perdido", "La tienda que vende el equipaje perdido"), ficha("mina-de-sal-de-slanic-prahova", "La mina de sal de Slănic Prahova"), cuento("AbALqWDE7mU", "Países más visitados"), coleccion("mundo", "Mundo")],
+  },
+  {
+    slug: "mina-de-sal-de-slanic-prahova", area: "viajes", scope: "mundo", kind: "Viajes",
+    title: "La mina de sal de Slănic Prahova",
+    question: "¿Qué es la «París subterránea» de Rumanía?",
+    answer:
+      "Es una mina de sal a unos 100 kilómetros de Bucarest que se visita como atracción. En el Cuento dijimos que mantiene unos 12 grados y 50% de humedad, sin alérgenos, y que mucha gente va a tratarse enfermedades respiratorias.",
+    entry: "Cuando salió lo de una París bajo tierra, la primera respuesta fue «las catacumbas». De eso ya habíamos hablado, y esto era otra cosa.",
+    explanation: [
+      "Contamos que el apodo viene de los juegos de luces dentro de la mina. La comparamos con dos sitios que conocemos mejor: la catedral de sal de Colombia y la catedral de cuarzo de Margarita, a la que fuimos.",
+      "Lo de las propiedades curativas lo dijimos así en el Cuento: temperatura estable, humedad media y aire sin alérgenos. Es la razón que dimos para que tanta gente la visite.",
+    ],
+    anecdote: "Hubo una pausa para evaluar la pronunciación del nombre en rumano, con resultado discutible. Y una defensa de la catedral de sal de Bogotá, donde nos contaron que al menos hacen masajes de pie.",
+    related: [ficha("reloj-astronomico-de-praga", "La leyenda del reloj astronómico de Praga"), ficha("viaje-en-taxi-mas-largo", "El viaje en taxi más largo del mundo"), cuento("WD8D8ykFNOI", "La catedral de cuarzo"), coleccion("mundo", "Mundo")],
+  },
+  {
+    slug: "tienda-de-equipaje-perdido", area: "viajes", scope: "mundo", kind: "Viajes",
+    title: "La tienda que vende el equipaje perdido",
+    question: "¿Qué pasa con las maletas que nadie reclama?",
+    answer:
+      "En el Cuento contamos que las aerolíneas devuelven casi todas las maletas perdidas y que, pasados 90 días sin reclamo, el equipaje deja de ser de su dueño y va a una tienda llamada Unclaimed Baggage, que lo abre y vende su contenido.",
+    entry: "La primera reacción en la mesa fue que eso tendría que ser ilegal.",
+    explanation: [
+      "Según el video, las aerolíneas rastrean las maletas y en el 99% de los casos logran devolverlas. Lo que llega a la tienda es el resto, y ahí se vende ropa, joyas, electrónica y libros.",
+      "Dijimos que no todo se pone a la venta y que han aparecido piezas de Louis Vuitton o Gucci hasta por 20 dólares. Lo presentamos también como una forma de reciclar ropa.",
+    ],
+    anecdote: "Uno de nosotros contó que ha perdido como quince maletas y prefirió no dar nombres de aerolíneas. La única condición que pusimos para comprar ahí fue que la ropa venga lavada.",
+    related: [ficha("viaje-en-taxi-mas-largo", "El viaje en taxi más largo del mundo"), ficha("chicle-en-singapur", "Por qué en Singapur está prohibido el chicle"), cuento("jPaypCQWMZ0", "Hotel de un dólar"), coleccion("mundo", "Mundo")],
+  },
+  // ───────── Deportes ─────────
+  {
+    slug: "heroes-de-portland-1992", area: "deportes", scope: "venezuela", kind: "Deportes",
+    title: "Los Héroes de Portland de 1992",
+    question: "¿Quiénes fueron los Héroes de Portland?",
+    answer:
+      "Así se conoce al equipo venezolano de baloncesto que en 1992 se codeó con el Dream Team de Michael Jordan y Magic Johnson. En el Cuento hablamos de ver a Venezuela en una final del más alto nivel y recordamos que le ganó a Brasil, un rival dificilísimo en esa época.",
+    entry: "Abrimos con una idea que nos gusta repetir: al venezolano le tocan las historias de David contra Goliat.",
+    explanation: [
+      "Lo contamos desde la costumbre de un país que celebra jonrones: ver a Venezuela en una final de baloncesto del más alto nivel era otra cosa. Insistimos en que no fue suerte.",
+      "Después pasamos lista. En el video nombramos a Gabriel Estaba, Iván Olivares, Víctor David Díaz, Rostyn González, Carl Herrera, Luis Jiménez, Armando Becker y Alexander Nelcha. De Herrera recordamos sus dos anillos de la NBA.",
+    ],
+    anecdote: "La lista se interrumpió para elogiar el gancho y el pelo largo de uno de los jugadores. Cerramos con una frase que nos sirve para más de una cosa: cuando decimos que Venezuela está a la altura, hablamos de la altura de Jordan.",
+    related: [ficha("como-llego-el-beisbol-a-venezuela", "Cómo llegó el béisbol a Venezuela"), cuento("c7NcJVRyXzM", "Michael Jordan estuvo en Guatire"), tema("deportes-y-atletas", "Deportes y atletas"), tema("pelotica-de-goma", "Pelotica de Goma")],
+  },
+  {
+    slug: "como-llego-el-beisbol-a-venezuela", area: "deportes", scope: "venezuela", kind: "Deportes",
+    title: "Cómo llegó el béisbol a Venezuela",
+    question: "¿Cómo llegó el béisbol a Venezuela?",
+    answer:
+      "Según el Cuento, lo trajeron a finales del siglo XIX los hijos de familias con dinero que estudiaban en Estados Unidos y volvían con guante, pelota y bate. En 1895 ya existía el Caracas Base Ball Club, el primer equipo del país.",
+    entry: "Empezamos con una provocación: el béisbol, al principio, era cosa de sifrinos.",
+    explanation: [
+      "La comparación que hicimos fue con el pádel o el karting de hoy. Como nadie más tenía los implementos, el primer partido de aquel club lo jugaron ellos contra ellos.",
+      "Contamos que la fiebre se fue regando y que en 1917 llegó a Catia, donde se fundó el Magallanes. En el video decimos que la zona empezó a conocerse así por el equipo, y no al revés.",
+    ],
+    anecdote: "Alguien recordó haber oído que aquellas pelotas eran más duras que el corazón de una suegra. La defensa de la suegra propia llegó de inmediato y hubo que pedir que siguiera el cuento.",
+    related: [ficha("heroes-de-portland-1992", "Los Héroes de Portland de 1992"), cuento("tj-drziQ59E", "Países con más jugadores de la MLB"), tema("beisbol", "Béisbol"), tema("pelotica-de-goma", "Pelotica de Goma")],
+  },
+  {
+    slug: "carlos-kaiser", area: "deportes", scope: "mundo", kind: "Deportes",
+    title: "Carlos Kaiser, el futbolista que no jugaba",
+    question: "¿Quién fue Carlos Henrique «el Kaiser»?",
+    answer:
+      "En el Cuento lo presentamos como un futbolista con 26 años de carrera y ningún gol. Su talento, dijimos, era la labia: amigos como Romário y Bebeto lo recomendaban a clubes grandes y él evitaba jugar alegando lesiones.",
+    entry: "La primera duda en la mesa fue la lógica: un jugador así se cae solo en cuanto lo ponen en la cancha.",
+    explanation: [
+      "Ahí estaba el truco. Según lo que contamos, apenas empezaban los entrenamientos salía con una lesión, y como en esa época no había resonancias magnéticas, pasaba meses cobrando su sueldo.",
+      "El episodio que más nos gustó es el de Francia, donde lo obligaron a entrar. En el video decimos que pateó todos los balones a la grada y lo explicó como un regalo para la afición.",
+    ],
+    anecdote: "Antes de oír el nombre, la apuesta en la mesa fue por un eterno suplente conocido. La calificación que le dimos al Kaiser fue «genialidad orientada a la maldad».",
+    related: [ficha("origen-del-apodo-cule", "Por qué a los del Barça les dicen culés"), ficha("final-del-mundial-de-1930", "La final de 1930 se jugó con dos balones"), tema("futbol", "Fútbol"), tema("deportes-y-atletas", "Deportes y atletas")],
+  },
+  {
+    slug: "origen-del-apodo-cule", area: "deportes", scope: "mundo", kind: "Deportes",
+    title: "Por qué a los del Barça les dicen culés",
+    question: "¿De dónde viene el apodo «culé»?",
+    answer:
+      "Según el Cuento, a principios del siglo pasado el Barcelona jugaba en un campo pequeño de la calle Indústria. Cuando se llenaba, la gente se sentaba sobre el muro y quien pasaba por la calle veía una fila de traseros. De «cul», en catalán, salió el apodo.",
+    entry: "Avisamos desde el principio que los apodos del fútbol salen de las cosas más locas, y este cumple.",
+    explanation: [
+      "Para ubicarlo, comparamos aquel campo con el estadio Johan Cruyff y recordamos que el fútbol de entonces estaba lejos de los estadios gigantes de hoy.",
+      "Lo que nos interesó fue la vuelta que dio la palabra. Empezó como burla de los transeúntes y terminó como identidad que la afición lleva con orgullo. Lo resumimos así en el video: de un vacilón salió una identidad cultural.",
+    ],
+    anecdote: "Al terminar, uno de los dos se negó a opinar del Barcelona: «en ese terreno yo no me meto». Lo dejamos en manos de los comentarios.",
+    related: [ficha("carlos-kaiser", "Carlos Kaiser, el futbolista que no jugaba"), ficha("messi-al-psg", "La llegada de Messi al PSG como caso de comunicación"), tema("futbol", "Fútbol"), coleccion("mundo", "Mundo")],
+  },
+  {
+    slug: "final-del-mundial-de-1930", area: "deportes", scope: "mundo", kind: "Deportes",
+    title: "La final de 1930 se jugó con dos balones",
+    question: "¿Por qué la final del Mundial de 1930 se jugó con dos balones?",
+    answer:
+      "En el Cuento contamos que Uruguay y Argentina desconfiaban cada uno de la pelota del otro, y que el árbitro resolvió usar la argentina en el primer tiempo y la uruguaya en el segundo. Argentina se fue al descanso ganando 2 a 1 y Uruguay terminó ganando 4 a 2.",
+    entry: "Lo comparamos con el niño que es dueño de la pelota: si no juega con la suya, se la lleva y no juega nadie.",
+    explanation: [
+      "Según el relato del video, la pelota uruguaya era más pesada y más dura. Con ella en la cancha, Uruguay metió tres goles seguidos y le dio la vuelta al partido.",
+      "Que el cambio de balón decidiera el resultado es la explicación que dimos en el programa. Es un cuento de fútbol y así lo echamos.",
+    ],
+    anecdote: "Quedó dicho en la mesa que, contado fuera de cámara, ese cuento no se lo habría creído nadie. La respuesta fue corta: «mitad y mitad».",
+    related: [ficha("carlos-kaiser", "Carlos Kaiser, el futbolista que no jugaba"), cuento("4cUUN56HUR4", "Ganaron porque tenían Adidas"), tema("futbol", "Fútbol"), { label: "Vacílate El Fútbol 2026", href: "/vacilate-el-futbol" }],
+  },
 ];
 
 const FRAGMENTS = fragments as Record<string, FichaFragment[]>;
@@ -431,6 +658,12 @@ export const FICHAS: Ficha[] = DRAFTS.map((d) => {
 });
 export const fichaBySlug = (slug: string) => FICHAS.find((f) => f.slug === slug);
 export const fichasByArea = (area: AreaSlug) => FICHAS.filter((f) => f.area === area);
+export const fichasByScope = (scope: ScopeSlug) => FICHAS.filter((f) => f.scope === scope);
+/** Fichas de un tema alternando ámbitos, para vitrinas cortas como la de la portada. */
+export const mixedByArea = (area: AreaSlug) => {
+  const [a, b] = [fichasByArea(area).filter((f) => f.scope === "mundo"), fichasByArea(area).filter((f) => f.scope === "venezuela")];
+  return Array.from({ length: Math.max(a.length, b.length) }).flatMap((_, i) => [a[i], b[i]].filter(Boolean)) as Ficha[];
+};
 export const areaBySlug = (slug: AreaSlug) => AREAS.find((a) => a.slug === slug)!;
 
 /** Título del video sin etiquetas ni la firma del canal. */
@@ -448,7 +681,7 @@ export const fichaJsonLd = (f: Ficha) => ({
   "@graph": [
     {
       "@type": "Article", "@id": `${SITE}${fichaPath(f.slug)}#ficha`, url: `${SITE}${fichaPath(f.slug)}`, mainEntityOfPage: `${SITE}${fichaPath(f.slug)}`,
-      headline: f.title, description: fichaDescription(f), inLanguage: "es-VE", articleSection: areaBySlug(f.area).name, about: { "@type": "Thing", name: f.title },
+      headline: f.title, description: fichaDescription(f), inLanguage: "es-VE", articleSection: areaBySlug(f.area).name, about: { "@type": "Thing", name: f.title }, keywords: `${areaBySlug(f.area).name}, ${scopeName(f.scope)}`,
       author: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Vacílate Esto", url: `${SITE}/` },
       publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Vacílate Esto", url: `${SITE}/` },
       isPartOf: { "@id": `${SITE}${FICHAS_PATH}#pagina` },

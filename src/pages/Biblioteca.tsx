@@ -1,22 +1,36 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, LibraryBig } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/seo";
 import {
-  BIBLIOTECA_DESCRIPTION, BIBLIOTECA_NAME, BIBLIOTECA_NOTE, BIBLIOTECA_PATH, bibliotecaJsonLd, bibliotecaPath, COLLECTION_DESCRIPTION, COLLECTION_NAME, LIBRARY_THEMES,
+  BIBLIOTECA_DESCRIPTION, BIBLIOTECA_NAME, BIBLIOTECA_NOTE, BIBLIOTECA_TITLE, BIBLIOTECA_PATH, bibliotecaJsonLd, bibliotecaPath, COLLECTION_DESCRIPTION, COLLECTION_NAME, LIBRARY_THEMES,
 } from "@/data/biblioteca";
-import { AREAS, FICHAS, fichaPath, fichasByArea } from "@/data/fichas";
+import { AREAS, FICHAS, fichaPath, fichasByArea, fichasByScope, fichaLabel, SCOPES, type ScopeSlug } from "@/data/fichas";
 import { EXPLORE_LINKS, YOUTUBE_FORMATS } from "@/data/bibliotecaExtras";
 
 const URL_PAGE = `${SITE}${BIBLIOTECA_PATH}`;
-const TITLE = `${BIBLIOTECA_NAME} | Venezuela, marketing, cultura pop e historias del mundo`;
+const TITLE = BIBLIOTECA_TITLE;
+const SCOPE_PARAM = "ambito";
 const link =
   "underline decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
 const TOTAL_FRAGMENTS = LIBRARY_THEMES.reduce((n, t) => n + t.total, 0);
 
-const Biblioteca = () => (
+const Biblioteca = () => {
+  const [params, setParams] = useSearchParams();
+  const scope = SCOPES.find((s) => s.slug === params.get(SCOPE_PARAM))?.slug as ScopeSlug | undefined;
+  const setScope = (next?: ScopeSlug) =>
+    setParams((prev) => {
+      const p = new URLSearchParams(prev);
+      if (next) p.set(SCOPE_PARAM, next);
+      else p.delete(SCOPE_PARAM);
+      return p;
+    }, { replace: true });
+  const visible = (area: (typeof AREAS)[number]["slug"]) => fichasByArea(area).filter((f) => !scope || f.scope === scope);
+  const chip = (active: boolean) =>
+    `inline-flex rounded-full border-2 border-foreground px-4 py-2 font-display font-black text-xs uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${active ? "bg-foreground text-background" : "bg-background text-foreground hover:bg-primary hover:text-primary-foreground"}`;
+  return (
   <div className="min-h-screen bg-background">
     <Helmet>
       <title>{TITLE}</title>
@@ -35,7 +49,7 @@ const Biblioteca = () => (
             <Link to="/" className="hover:text-primary">Inicio</Link>
           </nav>
           <p className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-primary text-primary-foreground border-2 border-background rounded-full font-display font-black text-xs uppercase tracking-widest">
-            <LibraryBig className="w-4 h-4" aria-hidden="true" /> {FICHAS.length} fichas · {AREAS.length} áreas · {LIBRARY_THEMES.length} temas
+            <LibraryBig className="w-4 h-4" aria-hidden="true" /> {FICHAS.length} fichas · {AREAS.length} áreas · {LIBRARY_THEMES.length} temas de colección
           </p>
           <h1 className="font-display font-black text-4xl sm:text-6xl tracking-[-0.045em] leading-[0.98]">{BIBLIOTECA_NAME}</h1>
           <p className="font-body text-background/80 text-base sm:text-xl leading-relaxed mt-6 max-w-3xl">{BIBLIOTECA_DESCRIPTION}</p>
@@ -57,14 +71,23 @@ const Biblioteca = () => (
       </section>
 
       <div className="container mx-auto px-4 max-w-5xl py-14 sm:py-16 space-y-14" data-testid="areas-biblioteca">
-        {AREAS.map((a) => (
+        <div role="group" aria-label="Filtrar las fichas por ámbito" className="flex flex-wrap items-center gap-3" data-testid="filtro-ambito">
+          <span className="font-body text-sm font-bold uppercase tracking-widest text-muted-foreground">Ámbito</span>
+          <button type="button" aria-pressed={!scope} onClick={() => setScope()} className={chip(!scope)}>Todo ({FICHAS.length})</button>
+          {SCOPES.map((s) => (
+            <button key={s.slug} type="button" aria-pressed={scope === s.slug} onClick={() => setScope(s.slug)} className={chip(scope === s.slug)}>
+              {s.name} ({fichasByScope(s.slug).length})
+            </button>
+          ))}
+        </div>
+        {AREAS.filter((a) => visible(a.slug).length).map((a) => (
           <section key={a.slug} id={a.slug} aria-labelledby={`area-${a.slug}`} className="scroll-mt-24">
             <h2 id={`area-${a.slug}`} className="font-display font-black text-3xl sm:text-4xl tracking-[-0.04em] leading-tight">{a.name}</h2>
             <p className="font-body text-base sm:text-lg text-foreground/80 leading-relaxed mt-2 max-w-3xl">{a.summary}</p>
             <ul className="grid gap-4 sm:grid-cols-2 mt-6">
-              {fichasByArea(a.slug).map((f) => (
+              {visible(a.slug).map((f) => (
                 <li key={f.slug} className="rounded-2xl border-2 border-foreground bg-card p-5">
-                  <p className="font-body text-xs font-bold uppercase tracking-widest text-muted-foreground">{f.kind}</p>
+                  <p className="font-body text-xs font-bold uppercase tracking-widest text-muted-foreground">{fichaLabel(f)}</p>
                   <h3 className="font-display font-black text-xl tracking-[-0.02em] leading-snug mt-1.5">
                     <Link to={fichaPath(f.slug)} className={link}>{f.title}</Link>
                   </h3>
@@ -102,9 +125,9 @@ const Biblioteca = () => (
         </section>
 
         <section aria-labelledby="mas-por-explorar">
-          <h2 id="mas-por-explorar" className="font-display font-black text-2xl sm:text-3xl tracking-[-0.03em]">Gastronomía, viajes y deportes</h2>
+          <h2 id="mas-por-explorar" className="font-display font-black text-2xl sm:text-3xl tracking-[-0.03em]">Más de gastronomía, viajes y deportes</h2>
           <p className="font-body text-base text-foreground/80 leading-relaxed mt-2 max-w-3xl">
-            Tres asuntos que aparecen todo el tiempo en la mesa. Todavía no tienen fichas propias; esto es lo que ya puedes consultar.
+            Además de sus fichas, estos tres asuntos tienen temas enteros en el archivo de episodios.
           </p>
           <ul className="grid gap-4 sm:grid-cols-3 mt-5" data-testid="explorar-biblioteca">
             {EXPLORE_LINKS.map((g) => (
@@ -144,6 +167,7 @@ const Biblioteca = () => (
     </main>
     <Footer />
   </div>
-);
+  );
+};
 
 export default Biblioteca;

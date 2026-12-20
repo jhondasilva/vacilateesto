@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/seo";
 import { BIBLIOTECA_NAME, BIBLIOTECA_PATH, fragmentClock, fragmentDate } from "@/data/biblioteca";
-import { areaBySlug, FICHA_NOTE, fichaDescription, fichaFragmentUrl, fichaJsonLd, fichaPath, fichasByArea, fichaTitle, videoTitle, type Ficha } from "@/data/fichas";
+import { areaBySlug, fichaLabel, FICHA_NOTE, fichaDescription, fichaFragmentUrl, fichaJsonLd, fichaPath, fichasByArea, fichaTitle, videoTitle, type Ficha } from "@/data/fichas";
 
 const link =
   "underline decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
@@ -39,7 +39,7 @@ const BibliotecaFicha = ({ ficha }: { ficha: Ficha }) => {
                 <Link to={`${BIBLIOTECA_PATH}#${area.slug}`} className="hover:text-primary">{area.name}</Link>
               </nav>
               <p className="inline-flex px-3 py-1.5 mb-5 bg-primary text-primary-foreground border-2 border-background rounded-full font-display font-black text-[10px] uppercase tracking-widest">
-                {ficha.kind}
+                {fichaLabel(ficha)}
               </p>
               <h1 className="font-display font-black text-3xl sm:text-5xl tracking-[-0.04em] leading-[1.02]">{ficha.title}</h1>
             </div>

@@ -147,7 +147,7 @@ De historias de Venezuela y del mundo contadas por Juan y Jhon con humor, anécd
 El podcast de episodios largos es uno de sus formatos. También hace cuentos en video corto, documentales, deportes como Pelotica de Goma y experiencias como Podcast en la Cumbre.
 
 ### ¿Qué es la Biblioteca de Vacílate Esto?
-La sección de consulta del sitio (/biblioteca). Tiene 25 fichas individuales en cuatro áreas: Venezuela (personajes, acontecimientos históricos, tradiciones, expresiones y marcas), marketing, cultura pop global e historias del mundo. Cada ficha responde una pregunta, cuenta lo que se dijo en el programa y lleva un fragmento literal de la transcripción con el título del video y el enlace a YouTube en ese minuto. Incluye además la colección «Biblioteca digital de la venezolanidad»: nueve temas (historia de Venezuela, identidad y cultura, personajes, gastronomía, leyendas y mitos, nostalgia y cultura popular, mundo, ciencia y tecnología, publicidad y marcas) con 623 fragmentos literales de las transcripciones automáticas.
+La sección de consulta del sitio (/biblioteca). Tiene 40 fichas individuales, 16 sobre Venezuela y 24 sobre el resto del mundo, en siete áreas: historias y personajes, gastronomía, viajes, deportes, marketing y marcas, cultura pop global, y tradiciones y expresiones. El tema y el ámbito geográfico se clasifican por separado. Cada ficha responde una pregunta, cuenta lo que se dijo en el programa y lleva un fragmento literal de la transcripción con el título del video y el enlace a YouTube en ese minuto. Incluye además la colección «Biblioteca digital de la venezolanidad»: nueve temas (historia de Venezuela, identidad y cultura, personajes, gastronomía, leyendas y mitos, nostalgia y cultura popular, mundo, ciencia y tecnología, publicidad y marcas) con 623 fragmentos literales de las transcripciones automáticas.
 
 ### ¿Qué es Vacílate El Fútbol 2026?
 Fue la cobertura de Vacílate Esto del Mundial de Fútbol 2026, con fútbol, gastronomía y cultura. Hoy se conserva como archivo.
@@ -184,7 +184,7 @@ vacilate esto, entretenimiento, cultura, historias de venezuela y del mundo, mar
 ## Pages
 
 - [Home](/): Vacílate Esto, marca de entretenimiento y cultura hecha en Venezuela.
-- [Biblioteca de Vacílate Esto](/biblioteca): 25 fichas en cuatro áreas (Venezuela, marketing, cultura pop global, historias del mundo) y la colección «Biblioteca digital de la venezolanidad», con nueve temas en /biblioteca/{slug} (historia-de-venezuela, identidad-y-cultura, personajes, gastronomia, leyendas-y-mitos, nostalgia-y-cultura-popular, mundo, ciencia-y-tecnologia, publicidad-y-marcas).
+- [Biblioteca de Vacílate Esto](/biblioteca): 40 fichas de Venezuela y del mundo en siete áreas (historias y personajes, gastronomía, viajes, deportes, marketing y marcas, cultura pop global, tradiciones y expresiones) y la colección «Biblioteca digital de la venezolanidad», con nueve temas en /biblioteca/{slug} (historia-de-venezuela, identidad-y-cultura, personajes, gastronomia, leyendas-y-mitos, nostalgia-y-cultura-popular, mundo, ciencia-y-tecnologia, publicidad-y-marcas).
   - [José Gregorio Hernández: el médico antes que el santo](/biblioteca/jose-gregorio-hernandez)
   - [Francisco de Miranda fuera del campo de batalla](/biblioteca/francisco-de-miranda)
   - [El terremoto de Caracas de 1967](/biblioteca/terremoto-de-caracas-1967)
@@ -210,6 +210,21 @@ vacilate esto, entretenimiento, cultura, historias de venezuela y del mundo, mar
   - [Slinky, el juguete que salió de un resorte caído](/biblioteca/slinky)
   - [Por qué en Singapur está prohibido el chicle](/biblioteca/chicle-en-singapur)
   - [La leyenda del reloj astronómico de Praga](/biblioteca/reloj-astronomico-de-praga)
+  - [El pan de jamón: una receta caraqueña de 1905](/biblioteca/pan-de-jamon)
+  - [La guasacaca nació sin aguacate](/biblioteca/guasacaca)
+  - [La ensalada César nació en Tijuana](/biblioteca/ensalada-cesar)
+  - [El sushi de salmón y la campaña de Noruega](/biblioteca/sushi-de-salmon)
+  - [De dónde viene el pollo frito](/biblioteca/pollo-frito)
+  - [El Salto Ángel antes de Jimmy Angel](/biblioteca/salto-angel)
+  - [Los Roques antes del turismo](/biblioteca/los-roques)
+  - [El viaje en taxi más largo del mundo](/biblioteca/viaje-en-taxi-mas-largo)
+  - [La mina de sal de Slănic Prahova](/biblioteca/mina-de-sal-de-slanic-prahova)
+  - [La tienda que vende el equipaje perdido](/biblioteca/tienda-de-equipaje-perdido)
+  - [Los Héroes de Portland de 1992](/biblioteca/heroes-de-portland-1992)
+  - [Cómo llegó el béisbol a Venezuela](/biblioteca/como-llego-el-beisbol-a-venezuela)
+  - [Carlos Kaiser, el futbolista que no jugaba](/biblioteca/carlos-kaiser)
+  - [Por qué a los del Barça les dicen culés](/biblioteca/origen-del-apodo-cule)
+  - [La final de 1930 se jugó con dos balones](/biblioteca/final-del-mundial-de-1930)
 - [Vacílate El Fútbol 2026](/vacilate-el-futbol): Archivo de la cobertura del Mundial 2026.
 - [Podcast en la Cumbre](/podcast-en-la-cumbre): Podcast grabado en las montañas más altas de Venezuela.
 - [El Podcast Eterno](/podcast-eterno): 40 horas, 16 minutos y 22 segundos en julio de 2022, contados como récord por la prensa de ese año.

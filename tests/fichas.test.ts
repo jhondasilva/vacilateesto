@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
-import { AREAS, FICHAS, fichaBySlug, fichaDescription, fichaFragmentUrl, fichaPath, fichasByArea, videoTitle } from "../src/data/fichas";
+import { AREAS, FICHAS, fichaBySlug, fichaDescription, fichaFragmentUrl, fichaPath, fichasByArea, fichasByScope, mixedByArea, videoTitle } from "../src/data/fichas";
 import { BIBLIOTECA_NAME, COLLECTION_NAME, LIBRARY_THEMES } from "../src/data/biblioteca";
 import { EXPLORE_LINKS, YOUTUBE_FORMATS } from "../src/data/bibliotecaExtras";
 import { findSearchShortcuts } from "../src/lib/searchShortcuts";
@@ -14,18 +14,27 @@ const spec = JSON.parse(read("scripts/seo/data/fichaFragmentSpec.json")) as Reco
 const app = read("src/App.tsx");
 
 describe("fichas de la Biblioteca de Vacílate Esto", () => {
-  it("son 25 con el reparto pedido y slugs propios", () => {
-    expect(FICHAS.length).toBe(25);
-    expect(AREAS.map((a) => fichasByArea(a.slug).length)).toEqual([10, 5, 5, 5]);
-    const kinds = fichasByArea("venezuela").reduce<Record<string, number>>((n, f) => ({ ...n, [f.kind]: (n[f.kind] ?? 0) + 1 }), {});
-    expect(kinds).toEqual({ Personaje: 2, "Acontecimiento histórico": 2, "Tradición": 2, "Expresión venezolana": 2, "Marca emblemática": 2 });
+  it("son 40: 16 de Venezuela y 24 del mundo, con tema y ámbito clasificados por separado", () => {
+    expect(FICHAS.length).toBe(40);
+    expect([fichasByScope("venezuela").length, fichasByScope("mundo").length]).toEqual([16, 24]);
+    const count = (list: typeof FICHAS, key: "kind" | "area") => list.reduce<Record<string, number>>((n, f) => ({ ...n, [f[key]]: (n[f[key]] ?? 0) + 1 }), {});
+    expect(count(fichasByScope("venezuela"), "kind")).toEqual({
+      Personaje: 2, "Acontecimiento histórico": 2, "Tradición": 2, "Expresión venezolana": 2, "Marca emblemática": 2, "Gastronomía": 2, Viajes: 2, Deportes: 2,
+    });
+    expect(count(fichasByScope("mundo"), "area")).toEqual({ marketing: 5, "cultura-pop": 5, "historias-y-personajes": 5, gastronomia: 3, viajes: 3, deportes: 3 });
+    expect(AREAS.map((a) => a.slug)).toEqual(["historias-y-personajes", "gastronomia", "viajes", "deportes", "marketing", "cultura-pop", "tradiciones-y-expresiones"]);
+    expect(AREAS.reduce((n, a) => n + fichasByArea(a.slug).length, 0)).toBe(40);
+    // Los 25 slugs anteriores se conservan.
+    for (const s of ["jose-gregorio-hernandez", "harina-pan", "anuncios-del-super-bowl", "mrbeast", "universo-25", "reloj-astronomico-de-praga"]) expect(fichaBySlug(s), s).toBeDefined();
+    // La vitrina de portada mezcla ámbitos donde el tema tiene los dos.
+    for (const a of ["gastronomia", "viajes", "deportes"] as const) expect(new Set(mixedByArea(a).slice(0, 3).map((f) => f.scope)).size).toBe(2);
     const slugs = FICHAS.map((f) => f.slug);
-    expect(new Set(slugs).size).toBe(25);
+    expect(new Set(slugs).size).toBe(40);
     for (const s of slugs) {
       expect(LIBRARY_THEMES.some((t) => t.slug === s), s).toBe(false);
       expect(isPublicRoute(fichaPath(s)), s).toBe(true);
     }
-    expect(new Set(FICHAS.map((f) => f.title)).size).toBe(25);
+    expect(new Set(FICHAS.map((f) => f.title)).size).toBe(40);
   });
 
   it("conserva la colección de la venezolanidad con sus nueve rutas y 623 referencias", () => {
@@ -116,6 +125,8 @@ describe("fichas de la Biblioteca de Vacílate Esto", () => {
     }
     expect(findSearchShortcuts("mrbeast").some((s) => s.path === "/biblioteca/mrbeast")).toBe(true);
     expect(findSearchShortcuts("universo 25").some((s) => s.path === "/biblioteca/universo-25")).toBe(true);
+    expect(findSearchShortcuts("guasacaca").some((s) => s.path === "/biblioteca/guasacaca")).toBe(true);
+    expect(findSearchShortcuts("salto ángel").some((s) => s.path === "/biblioteca/salto-angel")).toBe(true);
     expect(new Set([...pages.values()].map((p) => p.description)).size).toBe(pages.size);
   });
 

@@ -39,7 +39,7 @@ const nearness = (query: string, target: string): 0 | 1 | 2 => {
 const near = (query: string, target: string) => nearness(query, target) > 0;
 
 /** Palabras de los slugs de fichas que son demasiado generales para llevar a una sola ficha. */
-const FICHA_STOPWORDS = new Set(["batalla", "fiestas", "visita", "templos", "comercial", "anuncios", "campanas", "ganar", "story", "volver", "futuro", "nivel", "universo", "teclado", "chicle", "reloj", "astronomico", "echarse", "palos", "harina", "medio", "siete", "caracas", "super"]);
+const FICHA_STOPWORDS = new Set(["batalla", "fiestas", "visita", "templos", "comercial", "anuncios", "campanas", "ganar", "story", "volver", "futuro", "nivel", "universo", "teclado", "chicle", "reloj", "astronomico", "echarse", "palos", "harina", "medio", "siete", "caracas", "super", "beisbol", "venezuela", "llego", "mundial", "final", "viaje", "largo", "origen", "apodo", "tienda", "equipaje", "perdido", "heroes", "ensalada", "frito", "pollo", "salto", "angel"]);
 
 export function findSearchShortcuts(rawQuery: string): SearchShortcut[] {
   const query = fold(rawQuery);

@@ -27,7 +27,9 @@ export const BIBLIOTECA_NAME = "Biblioteca de Vacílate Esto";
 /** Colección de nueve temas dentro de la biblioteca. */
 export const COLLECTION_NAME = "Biblioteca digital de la venezolanidad";
 export const BIBLIOTECA_DESCRIPTION =
-  "Lo que Vacílate Esto ha contado sobre Venezuela y el mundo: fichas de Venezuela, marketing, cultura pop e historias del mundo, y nueve temas con fragmentos reales de las transcripciones y el minuto para oírlos.";
+  "Lo que Vacílate Esto ha contado sobre Venezuela y el mundo: fichas de historias, gastronomía, viajes, deportes, marketing y cultura pop, y nueve temas con fragmentos reales y el minuto para oírlos.";
+/** Título de la portada de la biblioteca, compartido por la página y el HTML inicial. */
+export const BIBLIOTECA_TITLE = `${BIBLIOTECA_NAME} | Fichas sobre Venezuela y el mundo`;
 export const COLLECTION_DESCRIPTION =
   "Nueve temas con fragmentos reales de las transcripciones de episodios y Shorts: cada uno lleva el título del video, el minuto y el enlace para oírlo.";
 export const BIBLIOTECA_NOTE =
