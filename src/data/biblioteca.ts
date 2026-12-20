@@ -1,10 +1,12 @@
 /**
- * Biblioteca digital de la venezolanidad: nueve temas con introducción propia, artículos
+ * Biblioteca de Vacílate Esto. Reúne las fichas individuales (src/data/fichas.ts) y la colección
+ * «Biblioteca digital de la venezolanidad»: nueve temas con introducción propia, artículos
  * relacionados y fragmentos literales de transcripciones públicas (episodio o short,
  * segundo y enlace reproducible). Los fragmentos los genera scripts/seo/build-biblioteca.mjs;
  * este archivo no se edita para cambiarlos. Módulo sin dependencias de React.
  */
 import index from "./bibliotecaIndex.json";
+import { AREAS, FICHAS, fichaPath } from "./fichas";
 
 export interface Fragment { kind: "episodio" | "short"; id: string; title: string; date: string; t: number; x: string }
 export interface ThemeIndex { slug: string; name: string; episodeCount: number; shortCount: number; total: number; preview: Fragment[] }
@@ -21,9 +23,13 @@ export interface LibraryTheme extends ThemeIndex {
 }
 
 export const BIBLIOTECA_PATH = "/biblioteca";
-export const BIBLIOTECA_NAME = "Biblioteca digital de la venezolanidad";
+export const BIBLIOTECA_NAME = "Biblioteca de Vacílate Esto";
+/** Colección de nueve temas dentro de la biblioteca. */
+export const COLLECTION_NAME = "Biblioteca digital de la venezolanidad";
 export const BIBLIOTECA_DESCRIPTION =
-  "Nueve temas para recorrer lo que Vacílate Esto ha conversado sobre Venezuela y el mundo: fragmentos reales de las transcripciones, con el episodio, el minuto y el enlace para oírlo.";
+  "Lo que Vacílate Esto ha contado sobre Venezuela y el mundo: fichas de Venezuela, marketing, cultura pop e historias del mundo, y nueve temas con fragmentos reales de las transcripciones y el minuto para oírlos.";
+export const COLLECTION_DESCRIPTION =
+  "Nueve temas con fragmentos reales de las transcripciones de episodios y Shorts: cada uno lleva el título del video, el minuto y el enlace para oírlo.";
 export const BIBLIOTECA_NOTE =
   "Los fragmentos son extractos literales de la transcripción automática: pueden tener errores, no indican quién habla y sus tiempos son aproximados.";
 export const bibliotecaPath = (slug: string) => `${BIBLIOTECA_PATH}/${slug}`;
@@ -124,7 +130,7 @@ const EDITORIAL: Record<string, Omit<LibraryTheme, keyof ThemeIndex>> = {
   mundo: {
     summary: "Japón, Europa, Estados Unidos, Asia y África: cómo se vive y se piensa en otros lugares.",
     intro: [
-      "Vacílate Esto conversa sobre Venezuela mirando hacia afuera: cómo se celebra la Navidad en otros países, qué trae un viajero japonés a Caracas, qué pasa con la población de Europa o de África.",
+      "En Vacílate Esto se conversa tanto de Venezuela como de lo que pasa afuera: cómo se celebra la Navidad en otros países, qué trae un viajero japonés a Caracas, qué pasa con la población de Europa o de África.",
       "Este tema reúne los tramos donde aparecen otros países y culturas. Dejamos fuera a propósito las conversaciones de fútbol entre selecciones, que tienen su propio tema en el archivo.",
     ],
     articles: [
@@ -166,7 +172,7 @@ export const LIBRARY_THEMES: LibraryTheme[] = (index as ThemeIndex[]).map((t) =>
   return { ...t, ...e };
 });
 export const libraryThemeBySlug = (slug: string) => LIBRARY_THEMES.find((t) => t.slug === slug);
-export const themeTitle = (t: Pick<LibraryTheme, "name">) => `${t.name} | ${BIBLIOTECA_NAME}`;
+export const themeTitle = (t: Pick<LibraryTheme, "name">) => `${t.name} | ${COLLECTION_NAME}`;
 export const themeDescription = (t: LibraryTheme) =>
   `${t.summary} ${t.total} fragmentos de ${t.episodeCount} episodios${t.shortCount ? ` y ${t.shortCount} shorts` : ""} de Vacílate Esto, con el minuto y el enlace para oírlos.`;
 
@@ -181,7 +187,9 @@ export const bibliotecaJsonLd = () => ({
     {
       "@type": "CollectionPage", "@id": `${SITE}${BIBLIOTECA_PATH}#pagina`, url: `${SITE}${BIBLIOTECA_PATH}`, name: BIBLIOTECA_NAME, description: BIBLIOTECA_DESCRIPTION, inLanguage: "es-VE",
       publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Vacílate Esto", url: `${SITE}/` },
-      mainEntity: { "@type": "ItemList", numberOfItems: LIBRARY_THEMES.length, itemListElement: LIBRARY_THEMES.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `${SITE}${bibliotecaPath(t.slug)}` })) },
+      about: AREAS.map((a) => ({ "@type": "Thing", name: a.name })),
+      hasPart: { "@type": "Collection", name: COLLECTION_NAME, description: COLLECTION_DESCRIPTION, hasPart: LIBRARY_THEMES.map((t) => ({ "@type": "CollectionPage", name: t.name, url: `${SITE}${bibliotecaPath(t.slug)}` })) },
+      mainEntity: { "@type": "ItemList", numberOfItems: FICHAS.length, itemListElement: FICHAS.map((f, i) => ({ "@type": "ListItem", position: i + 1, name: f.title, url: `${SITE}${fichaPath(f.slug)}` })) },
     },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: BIBLIOTECA_NAME, item: `${SITE}${BIBLIOTECA_PATH}` }] },
   ],

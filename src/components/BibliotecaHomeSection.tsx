@@ -2,14 +2,17 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, LibraryBig } from "lucide-react";
 import StickerMarquee from "@/components/StickerMarquee";
 import StickerHeader from "@/components/StickerHeader";
-import { BIBLIOTECA_PATH, bibliotecaPath, LIBRARY_THEMES } from "@/data/biblioteca";
+import { BIBLIOTECA_PATH, bibliotecaPath, COLLECTION_NAME, LIBRARY_THEMES } from "@/data/biblioteca";
+import { AREAS, fichaPath, fichasByArea } from "@/data/fichas";
 
-const TICKER = ["BIBLIOTECA DIGITAL", "★", "VENEZOLANIDAD", "✦", "FRAGMENTOS CON MINUTO", "★", "NUEVE TEMAS", "✦"];
+const TICKER = ["BIBLIOTECA DE VACÍLATE ESTO", "★", "VENEZUELA", "✦", "MARKETING", "★", "CULTURA POP", "✦", "HISTORIAS DEL MUNDO", "★"];
+/** Fichas a la vista por área en la portada: la misma cantidad para cada una. */
+const PER_AREA = 3;
 
 const BibliotecaHomeSection = () => (
   <section id="biblioteca" className="relative overflow-hidden bg-background pt-0 pb-20 md:pb-28" aria-labelledby="biblioteca-title" itemScope itemType="https://schema.org/WebPageElement">
-    <meta itemProp="name" content="Biblioteca digital de la venezolanidad" />
-    <meta itemProp="description" content="Nueve temas con fragmentos reales de las conversaciones de Vacílate Esto: historia de Venezuela, identidad, personajes, gastronomía, leyendas, nostalgia, mundo, ciencia y publicidad." />
+    <meta itemProp="name" content="Biblioteca de Vacílate Esto" />
+    <meta itemProp="description" content="Fichas sobre Venezuela, marketing, cultura pop global e historias del mundo, y una colección de nueve temas con fragmentos reales de las conversaciones de Vacílate Esto." />
     <meta itemProp="url" content="https://www.vacilateesto.com/#biblioteca" />
     <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
       <div className="absolute top-1/4 -left-32 w-[32rem] h-[32rem] bg-accent/15 rounded-full blur-[140px]" />
@@ -21,29 +24,43 @@ const BibliotecaHomeSection = () => (
     <div className="container mx-auto px-4 relative z-10">
       <StickerHeader
         titleId="biblioteca-title"
-        badge="Temas"
+        badge="Biblioteca"
         badgeIcon={LibraryBig}
-        title="biblioteca de la"
-        highlight="venezolanidad"
-        description="Lo que hemos conversado sobre Venezuela y el mundo, ordenado por tema. Cada fragmento sale de la transcripción y te lleva al minuto exacto."
+        title="la biblioteca de"
+        highlight="vacílate esto"
+        description="Lo que hemos contado sobre Venezuela y el mundo, para consultarlo cuando quieras. Cada ficha responde una pregunta y te lleva al minuto del video."
       />
 
-      <ul className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto" data-testid="biblioteca-home">
-        {LIBRARY_THEMES.map((t, i) => (
-          <li key={t.slug}>
-            <Link
-              to={bibliotecaPath(t.slug)}
-              className={`group flex h-full flex-col rounded-3xl border-2 border-foreground bg-background p-5 sm:p-6 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sticker-shadow-${i % 2 === 0 ? "primary" : "accent"}`}
-            >
-              <h3 className="font-display font-black text-xl tracking-tight leading-tight group-hover:text-primary transition-colors">{t.name}</h3>
-              <p className="font-body text-sm text-muted-foreground leading-relaxed mt-2 flex-1">{t.summary}</p>
-              <span className="mt-4 inline-flex items-center gap-1 font-display font-black text-[10px] uppercase tracking-widest">
-                {t.total} fragmentos <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
-              </span>
-            </Link>
+      <ul className="grid gap-4 sm:gap-5 sm:grid-cols-2 max-w-6xl mx-auto" data-testid="biblioteca-home">
+        {AREAS.map((a, i) => (
+          <li key={a.slug} className={`flex h-full flex-col rounded-3xl border-2 border-foreground bg-background p-5 sm:p-6 sticker-shadow-${i % 2 === 0 ? "primary" : "accent"}`}>
+            <h3 className="font-display font-black text-2xl tracking-tight leading-tight">
+              <Link to={`${BIBLIOTECA_PATH}#${a.slug}`} className="hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">{a.name}</Link>
+            </h3>
+            <p className="font-body text-sm text-muted-foreground leading-relaxed mt-2">{a.summary}</p>
+            <ul className="mt-4 space-y-2 font-body text-sm sm:text-base">
+              {fichasByArea(a.slug).slice(0, PER_AREA).map((f) => (
+                <li key={f.slug}>
+                  <Link to={fichaPath(f.slug)} className="group inline-flex items-start gap-1 underline decoration-primary decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+                    {f.title}
+                    <ArrowUpRight className="w-3.5 h-3.5 mt-1 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>
+
+      <div className="max-w-6xl mx-auto mt-8 rounded-3xl border-2 border-foreground bg-background p-5 sm:p-6">
+        <p className="font-display font-black text-[10px] uppercase tracking-widest text-muted-foreground">Colección</p>
+        <h3 className="font-display font-black text-xl sm:text-2xl tracking-tight mt-1">{COLLECTION_NAME}</h3>
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-body text-sm sm:text-base">
+          {LIBRARY_THEMES.map((t) => (
+            <Link key={t.slug} to={bibliotecaPath(t.slug)} className="underline decoration-primary decoration-2 underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">{t.name}</Link>
+          ))}
+        </p>
+      </div>
 
       <p className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 font-body font-semibold text-sm sm:text-base">
         <Link to={BIBLIOTECA_PATH} className="underline decoration-primary decoration-2 underline-offset-4 hover:text-primary">Entrar a la biblioteca</Link>

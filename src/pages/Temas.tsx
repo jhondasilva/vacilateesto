@@ -61,6 +61,10 @@ const Temas = () => {
               Cada tema reúne extractos de las transcripciones con el enlace al episodio y al minuto donde se conversa, además
               de shorts relacionados. Solo se publican temas que aparecen en varios episodios; el orden es alfabético.
             </p>
+            <p className="font-body text-background/80 text-base leading-relaxed mt-4 max-w-3xl">
+              Para leer un asunto ya resumido, con su pregunta y su respuesta, están las fichas de la{" "}
+              <Link to="/biblioteca" className="underline decoration-2 underline-offset-4 hover:text-primary">Biblioteca de Vacílate Esto</Link>.
+            </p>
           </div>
         </section>
 

@@ -16,7 +16,7 @@ const marqueeItems = [
   "✦",
 ];
 
-const BOTTOM_MARQUEE = ["Historias de Venezuela y el mundo", "Humor, anécdotas y teorías", "Juan y Jhon desde 2020"];
+const BOTTOM_MARQUEE = ["Historias de Venezuela y del mundo", "Marketing · cultura pop · historia", "Gastronomía · viajes · deportes", "Juan y Jhon desde 2020"];
 
 const HeroSection = () => {
   const latest = useLatestEpisode().data;
@@ -29,7 +29,7 @@ const HeroSection = () => {
       itemType="https://schema.org/WebPageElement"
     >
       <meta itemProp="name" content="Vacílate Esto · Entretenimiento y cultura desde Venezuela" />
-      <meta itemProp="description" content="Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías." />
+      <meta itemProp="description" content="Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo sobre marketing, cultura pop, historia, gastronomía, viajes y deportes, con humor, anécdotas y teorías." />
       <meta itemProp="url" content="https://www.vacilateesto.com/#hero" />
       {/* Background blobs */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -95,7 +95,7 @@ const HeroSection = () => {
                 </Link>
               </div>
               <p className="font-body text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
-                Una <span className="font-bold text-foreground">marca de entretenimiento y cultura hecha en Venezuela</span> desde 2020. El podcast es uno de nuestros formatos, junto a cuentos, documentales, deportes y experiencias.
+                Una <span className="font-bold text-foreground">marca de entretenimiento y cultura hecha en Venezuela</span> desde 2020, sobre Venezuela y el mundo: marketing, cultura pop, historia, gastronomía, viajes y deportes. El podcast es uno de nuestros formatos, junto a cuentos, documentales, deportes y experiencias.
               </p>
 
               {latest && (

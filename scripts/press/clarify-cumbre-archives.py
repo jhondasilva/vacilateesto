@@ -20,11 +20,11 @@ FILES = ["Podcast_en_la_Cumbre_NOTA_DE_PRENSA.pdf", "Nota_de_Prensa_Vacilate_Est
 
 BOILERPLATE_HEAD = (
     "VACÍLATE ESTO — PRESS KIT 2026\n\nBOILERPLATE (ESPAÑOL)\n"
-    "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma. 1,86 millones de seguidores entre TikTok, Instagram, Facebook, YouTube y Threads (Metricool, 30 de noviembre de 2026).\n\n"
+    "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela, creada en Caracas en 2020 por Juan Carlos Martínez (JuanSofa) y Jhon Da Silva (JhonSnacks) y producida por El Patio Content Studio. Juan y Jhon cuentan historias de Venezuela y del mundo sobre marketing, cultura pop, historia, gastronomía, viajes y deportes, con humor, anécdotas y teorías. El podcast es uno de sus formatos, junto a cuentos, documentales, deportes y experiencias como Podcast en la Cumbre, la Ruta del Ramen y Pelotica de Goma. 1,86 millones de seguidores entre TikTok, Instagram, Facebook, YouTube y Threads (Metricool, 30 de noviembre de 2026).\n\n"
     "BOILERPLATE CORTO\n"
     "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020, creada por JuanSofa y JhonSnacks y producida por El Patio Content Studio en Caracas.\n\n"
     "BOILERPLATE (ENGLISH)\n"
-    "Vacílate Esto is an entertainment and culture brand made in Venezuela created in Caracas in 2020 by Juan Carlos Martínez (JuanSofa) and Jhon Da Silva (JhonSnacks) and produced by El Patio Content Studio. Juan and Jhon tell stories about Venezuela and the world with humor, anecdotes and theories. The podcast is one of its formats, alongside stories, documentaries, sports and experiences such as Podcast en la Cumbre, Ruta del Ramen and Pelotica de Goma.\n\n"
+    "Vacílate Esto is an entertainment and culture brand made in Venezuela, created in Caracas in 2020 by Juan Carlos Martínez (JuanSofa) and Jhon Da Silva (JhonSnacks) and produced by El Patio Content Studio. Juan and Jhon tell stories about Venezuela and the world (marketing, pop culture, history, food, travel and sports) with humor, anecdotes and theories. The podcast is one of its formats, alongside stories, documentaries, sports and experiences such as Podcast en la Cumbre, Ruta del Ramen and Pelotica de Goma.\n\n"
 )
 CUMBRE_CRITERION = (
     "\nCRITERIO EDITORIAL DE CUMBRE\n"

@@ -6,7 +6,7 @@ export const SITE = "https://www.vacilateesto.com";
 export const DEFAULT_OG_IMAGE = `${SITE}/og-image.png`;
 export const DEFAULT_TITLE = "Vacílate Esto | Entretenimiento y cultura desde Venezuela";
 export const DEFAULT_DESCRIPTION =
-  "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo, del marketing y la cultura pop a la historia, con humor, anécdotas y teorías.";
+  "Vacílate Esto es una marca de entretenimiento y cultura hecha en Venezuela desde 2020. Juan y Jhon cuentan historias de Venezuela y del mundo sobre marketing, cultura pop, historia, gastronomía, viajes y deportes, con humor, anécdotas y teorías.";
 
 /** Elementos del <head> estático que pasan a ser gestionados por ruta. */
 export const MANAGED_HEAD_SELECTORS = [

@@ -98,6 +98,7 @@ describe("Biblioteca digital de la venezolanidad", () => {
     const pages = new Map(buildStaticPages(process.cwd()).map((p) => [p.path, p]));
     const home = pages.get(BIBLIOTECA_PATH)!;
     expect(home.bodyHtml).toContain("Biblioteca digital de la venezolanidad");
+    expect(home.bodyHtml).toContain("<h1>Biblioteca de Vacílate Esto</h1>");
     for (const t of LIBRARY_THEMES) {
       expect(home.bodyHtml).toContain(`href="${bibliotecaPath(t.slug)}"`);
       const page = pages.get(bibliotecaPath(t.slug))!;

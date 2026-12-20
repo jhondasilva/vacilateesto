@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import NotFound from "./NotFound";
 import { SITE } from "@/lib/seo";
 import {
-  BIBLIOTECA_NAME, BIBLIOTECA_NOTE, BIBLIOTECA_PATH, bibliotecaPath, filterFragments, LIBRARY_THEMES, libraryThemeBySlug, themeDescription, themeJsonLd, themeTitle,
+  BIBLIOTECA_NAME, BIBLIOTECA_NOTE, BIBLIOTECA_PATH, COLLECTION_NAME, bibliotecaPath, filterFragments, LIBRARY_THEMES, libraryThemeBySlug, themeDescription, themeJsonLd, themeTitle,
   type Fragment, type ThemeFile,
 } from "@/data/biblioteca";
 
@@ -69,7 +69,7 @@ const BibliotecaTema = () => {
         <section className="bg-foreground text-background border-b-4 border-foreground pt-28 pb-14 sm:pt-32 sm:pb-16">
           <div className="container mx-auto px-4 max-w-4xl">
             <nav aria-label="Ruta de navegación" className="mb-6 font-body text-sm text-background/70">
-              <Link to="/" className="hover:text-primary">Inicio</Link> · <Link to={BIBLIOTECA_PATH} className="hover:text-primary">{BIBLIOTECA_NAME}</Link>
+              <Link to="/" className="hover:text-primary">Inicio</Link> · <Link to={BIBLIOTECA_PATH} className="hover:text-primary">{BIBLIOTECA_NAME}</Link> · <Link to={`${BIBLIOTECA_PATH}#coleccion-venezolanidad`} className="hover:text-primary">{COLLECTION_NAME}</Link>
             </nav>
             <h1 className="font-display font-black text-4xl sm:text-6xl tracking-[-0.045em] leading-[0.98]">{theme.name}</h1>
             {theme.intro.map((p) => (
@@ -143,7 +143,7 @@ const BibliotecaTema = () => {
               </ul>
             </div>
             <div className="sm:col-span-2">
-              <h2 className="font-display font-black text-xl tracking-[-0.02em]">Otros temas de la biblioteca</h2>
+              <h2 className="font-display font-black text-xl tracking-[-0.02em]">Otros temas de la colección</h2>
               <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-body text-base">
                 {LIBRARY_THEMES.filter((t) => t.slug !== theme.slug).map((t) => <Link key={t.slug} to={bibliotecaPath(t.slug)} className={link}>{t.name}</Link>)}
               </p>

@@ -78,3 +78,8 @@
 - [ ] Decidir la cifra única de impresiones (54,98M por cuentas o 21,56M por publicaciones) y la fuente de las cifras de Guerra de Comerciales — espera a Jhon
 - [ ] Regenerar los PDF del Media Kit y actualizar funciones del servidor (feed de episodios, blog automático) con el nuevo posicionamiento — espera autorización, implica desplegar
 - [ ] Actualizar /podcast-en-la-cumbre, que aún describe el Pico Bolívar como plan — espera texto de Jhon
+
+- [x] Biblioteca de Vacílate Esto: rutas, navegación, buscador, sitemap y HTML inicial de las 25 fichas; compilación y vistas
+- [x] Gastronomía, viajes y deportes en la presentación de la marca y accesos en la biblioteca
+- [ ] Fichas propias de gastronomía, viajes y deportes — espera el detalle del pedido en cola, que no llegó al chat
+- [x] Formatos reales de YouTube (episodios largos, Shorts, transmisiones en vivo) en la biblioteca — confirmar con el usuario si el pedido en cola pedía algo más

@@ -1,5 +1,5 @@
 {
-  "version": "20261220",
+  "version": "20261220b",
   "period": {
     "label": "ene – nov 2026",
     "from": "2026-01-01",
@@ -36,7 +36,7 @@
     "impressions": "395.4K",
     "note": "En Facebook, la API reporta las interacciones de Reels como reacciones (postVideoReactions) y no devuelve comentarios, por lo que las interacciones corresponden a reacciones verificadas."
   },
-  "generatedAt": "2026-12-20T18:18:53.023Z",
+  "generatedAt": "2026-12-20T18:48:07.429Z",
   "monthly": [
     {
       "label": "ENE",

@@ -15,9 +15,11 @@ import {
   youtubeAt, type Block, type Inline,
 } from "../../src/data/venezolanidad";
 import {
-  BIBLIOTECA_DESCRIPTION, BIBLIOTECA_NAME, BIBLIOTECA_NOTE, BIBLIOTECA_PATH, bibliotecaJsonLd, bibliotecaPath, fragmentClock, fragmentDate, fragmentUrl,
+  BIBLIOTECA_DESCRIPTION, BIBLIOTECA_NAME, BIBLIOTECA_NOTE, BIBLIOTECA_PATH, COLLECTION_DESCRIPTION, COLLECTION_NAME, bibliotecaJsonLd, bibliotecaPath, fragmentClock, fragmentDate, fragmentUrl,
   LIBRARY_THEMES, themeDescription, themeJsonLd, themeTitle, type Fragment,
 } from "../../src/data/biblioteca";
+import { AREAS, FICHA_NOTE, FICHAS, areaBySlug, fichaDescription, fichaFragmentUrl, fichaJsonLd, fichaPath, fichasByArea, fichaTitle, videoTitle } from "../../src/data/fichas";
+import { EXPLORE_LINKS, YOUTUBE_FORMATS } from "../../src/data/bibliotecaExtras";
 import { escapeHtml, renderStaticPage, type StaticPage } from "./staticHtml";
 
 const SITE = "https://www.vacilateesto.com";
@@ -270,16 +272,35 @@ export const buildStaticPages = (root: string): StaticPage[] => {
     `<li><h3>${f.kind === "episodio" ? a(`/episodios/${f.id}`, f.title) : escapeHtml(f.title)}</h3><p>${f.kind === "episodio" ? "Episodio" : "Short"} · ${escapeHtml(fragmentDate(f.date))} · minuto ${fragmentClock(f.t)}</p><blockquote><p>${escapeHtml(f.x)}</p></blockquote><p>${a(fragmentUrl(f), `Oír desde el minuto ${fragmentClock(f.t)}`)}</p></li>`;
   editorial.push({
     path: BIBLIOTECA_PATH,
-    title: `${BIBLIOTECA_NAME} | Vacílate Esto`,
+    title: `${BIBLIOTECA_NAME} | Venezuela, marketing, cultura pop e historias del mundo`,
     description: BIBLIOTECA_DESCRIPTION,
     canonical: `${SITE}${BIBLIOTECA_PATH}`,
     jsonLd: bibliotecaJsonLd(),
     bodyHtml: shell(
-      `<h1>${escapeHtml(BIBLIOTECA_NAME)}</h1><p>${escapeHtml(BIBLIOTECA_DESCRIPTION)}</p><p>${escapeHtml(BIBLIOTECA_NOTE)}</p><ul>${LIBRARY_THEMES.map(
-        (t) => `<li><h2>${a(bibliotecaPath(t.slug), t.name)}</h2><p>${escapeHtml(t.summary)} ${t.total} fragmentos.</p>${t.preview[0] ? `<blockquote><p>${escapeHtml(t.preview[0].x)}</p></blockquote>` : ""}</li>`,
-      ).join("")}</ul><p>${a("/temas", "Todos los temas del archivo")} · ${a("/buscador", "Buscador")} · ${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</p>`,
+      `<h1>${escapeHtml(BIBLIOTECA_NAME)}</h1><p>${escapeHtml(BIBLIOTECA_DESCRIPTION)}</p>${AREAS.map(
+        (area) => `<section id="${area.slug}"><h2>${escapeHtml(area.name)}</h2><p>${escapeHtml(area.summary)}</p><ul>${fichasByArea(area.slug).map((f) => `<li><h3>${a(fichaPath(f.slug), f.title)}</h3><p>${escapeHtml(f.kind)}. ${escapeHtml(f.question)}</p></li>`).join("")}</ul></section>`,
+      ).join("")}<section id="coleccion-venezolanidad"><h2>${escapeHtml(COLLECTION_NAME)}</h2><p>${escapeHtml(COLLECTION_DESCRIPTION)} ${escapeHtml(BIBLIOTECA_NOTE)}</p><ul>${LIBRARY_THEMES.map(
+        (t) => `<li><h3>${a(bibliotecaPath(t.slug), t.name)}</h3><p>${escapeHtml(t.summary)} ${t.total} fragmentos.</p>${t.preview[0] ? `<blockquote><p>${escapeHtml(t.preview[0].x)}</p></blockquote>` : ""}</li>`,
+      ).join("")}</ul></section><section><h2>Gastronomía, viajes y deportes</h2><ul>${EXPLORE_LINKS.map((g) => `<li>${escapeHtml(g.name)}: ${g.links.map((l) => a(l.href, l.label)).join(" · ")}</li>`).join("")}</ul></section><section><h2>De dónde sale el material</h2><ul>${YOUTUBE_FORMATS.map((f) => `<li>${escapeHtml(f.name)}. ${escapeHtml(f.text)} ${a(f.href, f.cta)}</li>`).join("")}</ul></section><p>${a("/temas", "Todos los temas del archivo")} · ${a("/buscador", "Buscador")} · ${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</p>`,
     ),
   });
+  // Fichas individuales: pregunta, respuesta, relato y fragmentos literales con enlace al minuto.
+  for (const f of FICHAS) {
+    const area = areaBySlug(f.area);
+    editorial.push({
+      path: fichaPath(f.slug),
+      title: fichaTitle(f),
+      description: fichaDescription(f),
+      canonical: `${SITE}${fichaPath(f.slug)}`,
+      ogType: "article",
+      jsonLd: fichaJsonLd(f),
+      bodyHtml: shell(
+        `<article><p>${a(BIBLIOTECA_PATH, BIBLIOTECA_NAME)} · ${a(`${BIBLIOTECA_PATH}#${area.slug}`, area.name)} · ${escapeHtml(f.kind)}</p><h1>${escapeHtml(f.title)}</h1><h2>${escapeHtml(f.question)}</h2><p>${escapeHtml(f.answer)}</p><h2>Cómo lo contamos</h2><p>${escapeHtml(f.entry)}</p>${f.explanation.map((x) => `<p>${escapeHtml(x)}</p>`).join("")}<h2>En la mesa</h2><p>${escapeHtml(f.anecdote)}</p><h2>Tal como se dijo</h2><ol>${f.fragments.map(
+          (x) => `<li><h3>${x.kind === "episodio" ? a(`/episodios/${x.id}`, videoTitle(x.title)) : escapeHtml(videoTitle(x.title))}</h3><p>${x.kind === "episodio" ? "Episodio" : "Short"} · ${escapeHtml(fragmentDate(x.date))} · minuto ${fragmentClock(x.t)}</p><blockquote><p>${escapeHtml(x.x)}</p></blockquote><p>${a(fichaFragmentUrl(x), `Ver en YouTube desde el minuto ${fragmentClock(x.t)}`)}</p></li>`,
+        ).join("")}</ol><p>${escapeHtml(FICHA_NOTE)}${f.disclosure ? ` ${escapeHtml(f.disclosure)}` : ""}</p><h2>Sigue por aquí</h2><ul>${f.related.map((r) => `<li>${a(r.href, r.label)}</li>`).join("")}${fichasByArea(f.area).filter((o) => o.slug !== f.slug).map((o) => `<li>${a(fichaPath(o.slug), o.title)}</li>`).join("")}</ul></article>`,
+      ),
+    });
+  }
   for (const t of LIBRARY_THEMES) {
     editorial.push({
       path: bibliotecaPath(t.slug),
@@ -289,7 +310,7 @@ export const buildStaticPages = (root: string): StaticPage[] => {
       ogType: "article",
       jsonLd: themeJsonLd(t),
       bodyHtml: shell(
-        `<article><p>${a(BIBLIOTECA_PATH, BIBLIOTECA_NAME)}</p><h1>${escapeHtml(t.name)}</h1>${t.intro.map((x) => `<p>${escapeHtml(x)}</p>`).join("")}<h2>Fragmentos de las transcripciones</h2><p>${escapeHtml(BIBLIOTECA_NOTE)} Aquí van los primeros ${t.preview.length} de ${t.total}.</p><ol>${t.preview.map(fragmentHtml).join("")}</ol><h2>Artículos relacionados</h2><ul>${t.articles.map((l) => `<li>${a(l.href, l.label)}</li>`).join("")}</ul><h2>Sigue por aquí</h2><ul>${t.related.map((l) => `<li>${a(l.href, l.label)}</li>`).join("")}</ul><h2>Otros temas de la biblioteca</h2><p>${LIBRARY_THEMES.filter((o) => o.slug !== t.slug).map((o) => a(bibliotecaPath(o.slug), o.name)).join(", ")}</p></article>`,
+        `<article><p>${a(BIBLIOTECA_PATH, BIBLIOTECA_NAME)} · ${escapeHtml(COLLECTION_NAME)}</p><h1>${escapeHtml(t.name)}</h1>${t.intro.map((x) => `<p>${escapeHtml(x)}</p>`).join("")}<h2>Fragmentos de las transcripciones</h2><p>${escapeHtml(BIBLIOTECA_NOTE)} Aquí van los primeros ${t.preview.length} de ${t.total}.</p><ol>${t.preview.map(fragmentHtml).join("")}</ol><h2>Artículos relacionados</h2><ul>${t.articles.map((l) => `<li>${a(l.href, l.label)}</li>`).join("")}</ul><h2>Sigue por aquí</h2><ul>${t.related.map((l) => `<li>${a(l.href, l.label)}</li>`).join("")}</ul><h2>Otros temas de la biblioteca</h2><p>${LIBRARY_THEMES.filter((o) => o.slug !== t.slug).map((o) => a(bibliotecaPath(o.slug), o.name)).join(", ")}</p></article>`,
       ),
     });
   }

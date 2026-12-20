@@ -442,7 +442,7 @@ export const fichaTitle = (f: Pick<Ficha, "title">) => `${f.title} | Biblioteca 
 export const fichaDescription = (f: Ficha) => (f.answer.length <= 158 ? f.answer : `${f.answer.slice(0, 155).replace(/\s+\S*$/, "")}…`);
 
 const SITE = "https://www.vacilateesto.com";
-const latest = (f: Ficha) => f.fragments.map((x) => x.date).sort().at(-1)!;
+const latest = (f: Ficha) => f.fragments.map((x) => x.date).sort().slice(-1)[0];
 export const fichaJsonLd = (f: Ficha) => ({
   "@context": "https://schema.org",
   "@graph": [

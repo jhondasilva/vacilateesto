@@ -3,9 +3,10 @@ import { GUESTS, guestPath } from "@/data/guests";
 import { topicPath } from "@/data/topics";
 import { ARCHIVE_TOPICS } from "@/data/archive";
 import { EDITORIAL_SHORTCUTS } from "@/data/venezolanidad";
+import { FICHAS, fichaPath } from "@/data/fichas";
 
-export type SearchShortcut = { kind: "tema" | "invitado" | "guía" | "artículo"; label: string; path: string };
-export const SHORTCUT_KIND_LABELS: Record<SearchShortcut["kind"], string> = { tema: "Tema", invitado: "Invitado", "guía": "Guía", "artículo": "Artículo" };
+export type SearchShortcut = { kind: "tema" | "invitado" | "guía" | "artículo" | "ficha"; label: string; path: string };
+export const SHORTCUT_KIND_LABELS: Record<SearchShortcut["kind"], string> = { tema: "Tema", invitado: "Invitado", "guía": "Guía", "artículo": "Artículo", ficha: "Ficha" };
 
 const fold = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -37,6 +38,9 @@ const nearness = (query: string, target: string): 0 | 1 | 2 => {
 };
 const near = (query: string, target: string) => nearness(query, target) > 0;
 
+/** Palabras de los slugs de fichas que son demasiado generales para llevar a una sola ficha. */
+const FICHA_STOPWORDS = new Set(["batalla", "fiestas", "visita", "templos", "comercial", "anuncios", "campanas", "ganar", "story", "volver", "futuro", "nivel", "universo", "teclado", "chicle", "reloj", "astronomico", "echarse", "palos", "harina", "medio", "siete", "caracas", "super"]);
+
 export function findSearchShortcuts(rawQuery: string): SearchShortcut[] {
   const query = fold(rawQuery);
   if (query.length < 2) return [];
@@ -51,6 +55,13 @@ export function findSearchShortcuts(rawQuery: string): SearchShortcut[] {
   // Guía de venezolanidad y sus cuentos: por título o por sus variantes de búsqueda.
   for (const item of EDITORIAL_SHORTCUTS) {
     if ([item.label, ...item.aliases].some((alias) => near(query, fold(alias)))) out.push({ kind: item.kind, label: item.label, path: item.path });
+  }
+  // Fichas de la biblioteca: por título completo o por sus palabras propias (nombres y términos).
+  const queryWords = new Set(query.split(" "));
+  for (const f of FICHAS) {
+    const title = fold(f.title);
+    const names = fold(f.slug.replace(/-/g, " ")).split(" ").filter((w) => w.length >= 5 && !FICHA_STOPWORDS.has(w));
+    if (near(query, title) || near(query, fold(f.slug.replace(/-/g, " "))) || names.some((w) => queryWords.has(w))) out.push({ kind: "ficha", label: f.title, path: fichaPath(f.slug) });
   }
   return out;
 }
