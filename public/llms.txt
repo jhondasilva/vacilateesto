@@ -22,6 +22,7 @@ Producido por El Patio Content Studio.
 
 - **Juan Carlos Martínez (JuanSofa)**: Cofundador y conductor. Instagram: @juansofa
 - **Jhon Da Silva (JhonSnacks)**: Cofundador y conductor. Instagram: @jhonsnacks
+- Perfiles individuales: https://www.vacilateesto.com/hosts/juan-carlos-martinez y https://www.vacilateesto.com/hosts/jhon-da-silva (web personal: https://juansofa.com/ y https://jhonsnacks.com/)
 
 ### Cifras con fecha y fuente
 
@@ -248,6 +249,19 @@ vacilate esto, entretenimiento, cultura, historias de venezuela y del mundo, mar
 - [Episodios con transcripción](/episodios): Archivo de 321 episodios largos con transcripción automática completa y marcas de tiempo; cada episodio vive en /episodios/{videoId}. Las transcripciones pueden contener errores y no identifican quién habla.
 - [Invitados](/invitados): Directorio inicial de 23 invitados con ficha en /invitados/{slug}, basado en los títulos de los episodios y, en algunas fichas, en tramos revisados de la transcripción resumidos sin citas textuales.
 - [Temas](/temas): 34 temas del archivo (arte y diseño, béisbol, caracas y sus lugares, cine y series, creación de contenido, cultura e identidad venezolana, deportes y atletas, economía y dinero, educación y aprendizaje, emprendimiento y negocios, fotografía y producción audiovisual, fútbol y más) con extractos literales de la transcripción automática de episodios y shorts, y enlace al minuto en YouTube; cada tema vive en /temas/{slug} y cada episodio en /episodios/{id} lleva un índice de pasajes con anclas.
+
+## Formatos
+
+Cada página reúne un texto propio, los videos más recientes de la lista oficial de YouTube (pertenencia tomada de la lista, comprobada el 21 de diciembre de 2026), las fichas de la biblioteca relacionadas y enlaces de colección.
+
+- [Vacílate Esto Podcast](https://www.vacilateesto.com/podcast): Conversaciones largas de Juan y Jhon sobre historias, misterios y curiosidades de Venezuela y del mundo.
+- [Charlas](https://www.vacilateesto.com/charlas): Conversaciones con invitados.
+- [Marketing Edition](https://www.vacilateesto.com/marketing-edition): Publicidad, marcas y tendencias, con casos de Venezuela y de otros países.
+- [Cuentos](https://www.vacilateesto.com/cuentos): Videos cortos de cultura pop e historias de todo el mundo.
+- [Comiendo](https://www.vacilateesto.com/comiendo): Rutas gastronómicas.
+- [Metraje](https://www.vacilateesto.com/metraje): Lugares fuera del estudio y sus historias.
+- [Deportes](https://www.vacilateesto.com/deportes): Pelotica de Goma, el archivo de Vacílate El Mundial y cuentos de cancha.
+- [Investigaciones](https://www.vacilateesto.com/investigaciones): Observatorio del podcast venezolano, FALI, cronología documentada y archivo de prensa.
 
 ## Listas verificadas del canal
 

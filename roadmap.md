@@ -87,3 +87,14 @@
 ## Navegación por formatos del canal
 - [x] Separar temas y diez formatos confirmados en biblioteca y home; listas de apoyo aparte.
 - [x] Verificar enlaces oficiales, HTML inicial, pruebas, escritorio, móvil y compilación final; guardar sin publicar.
+
+## SEO y GEO · 21/12/2026
+- [x] Monitor GEO v2 independiente: 50 preguntas, 4 plataformas, tres señales, cobertura y cuota, exportación e importación validada
+- [x] Ocho páginas de formato con videos de la lista oficial, perfiles de Juan y Jhon, HTML inicial, sitemap, canonical y llms
+- [x] Cola editorial interna hacia 150 fichas (165 candidatos, control humano)
+- [ ] Abrir el primer periodo del Monitor GEO v2 y cargar respuestas — lo hace Jhon (no se ejecutan consultas de pago sin su orden)
+- [ ] Leer Search Console — espera que una cuenta con vacilateesto.com verificado esté conectada
+- [ ] Decidir qué hacer con los enlaces entrantes de baja calidad detectados (desautorizar es decisión y gestión de Jhon)
+- [ ] HTML inicial propio para /hosts, /historia, /prensa, /premios y artículos del blog — espera decisión de Jhon
+- [ ] Revisar y aprobar candidatos de la cola editorial — espera al editor
+

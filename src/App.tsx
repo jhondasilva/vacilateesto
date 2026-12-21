@@ -12,6 +12,7 @@ import DashboardSessionBoundary from "./components/DashboardSessionBoundary";
 import { lazyPage, PageBoundary } from "./components/PageBoundary";
 
 import { CUENTOS, cuentoPath } from "./data/venezolanidad";
+import { FORMAT_SLUGS, HOST_SLUGS } from "./data/publicRoutes";
 const PodcastEnLaCumbre = lazyPage(() => import("./pages/PodcastEnLaCumbre"));
 const PrensaPicoBolivar = lazyPage(() => import("./pages/PrensaPicoBolivar"));
 const PressKit = lazyPage(() => import("./pages/PressKit"));
@@ -43,6 +44,8 @@ const AdminMediaKitVEM = lazyPage(() => import("./pages/AdminMediaKitVEM"));
 const DashboardComunidad = lazyPage(() => import("./pages/DashboardComunidad"));
 const IngestHealth = lazyPage(() => import("./pages/IngestHealth"));
 const AdminGeo = lazyPage(() => import("./pages/AdminGeo"));
+const FormatPage = lazyPage(() => import("./pages/FormatPage"));
+const HostProfilePage = lazyPage(() => import("./pages/HostProfilePage"));
 const AdminGeoV2 = lazyPage(() => import("./pages/AdminGeoV2"));
 const ResetPassword = lazyPage(() => import("./pages/ResetPassword"));
 const MejoresPodcastsVenezuela = lazyPage(() => import("./pages/MejoresPodcastsVenezuela"));
@@ -141,6 +144,8 @@ const App = () => (
             <Route path="/temas" element={<Temas />} />
             <Route path="/temas/:slug" element={<TemaPage />} />
             <Route path="/hosts" element={<Hosts />} />
+            {HOST_SLUGS.map((slug) => <Route key={slug} path={`/hosts/${slug}`} element={<HostProfilePage slug={slug} />} />)}
+            {FORMAT_SLUGS.map((slug) => <Route key={slug} path={`/${slug}`} element={<FormatPage slug={slug} />} />)}
             <Route path="/lab/hosts" element={<Navigate to="/hosts" replace />} />
             <Route path="/lab/host" element={<Navigate to="/hosts" replace />} />
             <Route path="/dashboard/login" element={<DashboardLogin />} />

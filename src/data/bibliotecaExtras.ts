@@ -40,14 +40,14 @@ function format(slug: string, name: string, playlistTitle: string, text: string,
   return { slug, name, playlistTitle, text, cta: `Ver ${name} en YouTube`, href: playlist.href, siteLink };
 }
 export const YOUTUBE_FORMATS: YoutubeFormat[] = [
-  format("podcast", "Vacílate Esto Podcast", "Vacílate Esto Podcast", "Historias, misterios y curiosidades en las conversaciones de Juan y Jhon."),
-  format("charlas", "Charlas", "Vacílate Esto Charlas", "Conversaciones con invitados.", { label: "Explorar invitados en el sitio", href: "/invitados" }),
-  format("marketing-edition", "Marketing Edition", "Vacílate Esto Marketing Edition", "Publicidad, marcas y tendencias."),
-  format("cuentos", "Cuentos", "Vacílate Esto Cuentos", "Cortos de cultura pop e historias de todo el mundo."),
-  format("comiendo", "Comiendo", "Vacílate Esto Comiendo", "Rutas gastronómicas: lugares, platos y experiencias alrededor de la comida."),
-  format("metraje", "Metraje", "Vacílate Esto Metraje", "Juan lleva a Jhon o Jhon lleva a Juan a un lugar fuera del estudio para contar sus historias."),
+  format("podcast", "Vacílate Esto Podcast", "Vacílate Esto Podcast", "Historias, misterios y curiosidades en las conversaciones de Juan y Jhon.", { label: "Página del Podcast", href: "/podcast" }),
+  format("charlas", "Charlas", "Vacílate Esto Charlas", "Conversaciones con invitados.", { label: "Página de Charlas", href: "/charlas" }),
+  format("marketing-edition", "Marketing Edition", "Vacílate Esto Marketing Edition", "Publicidad, marcas y tendencias.", { label: "Página de Marketing Edition", href: "/marketing-edition" }),
+  format("cuentos", "Cuentos", "Vacílate Esto Cuentos", "Cortos de cultura pop e historias de todo el mundo.", { label: "Página de Cuentos", href: "/cuentos" }),
+  format("comiendo", "Comiendo", "Vacílate Esto Comiendo", "Rutas gastronómicas: lugares, platos y experiencias alrededor de la comida.", { label: "Página de Comiendo", href: "/comiendo" }),
+  format("metraje", "Metraje", "Vacílate Esto Metraje", "Juan lleva a Jhon o Jhon lleva a Juan a un lugar fuera del estudio para contar sus historias.", { label: "Página de Metraje", href: "/metraje" }),
   format("podcast-en-la-cumbre", "Podcast en la Cumbre", "Vacílate Esto Podcast en la Cumbre", "Conversaciones y recorridos de montaña.", { label: "Conocer Podcast en la Cumbre", href: "/podcast-en-la-cumbre" }),
-  format("pelotica-de-goma", "Pelotica de Goma", "Pelotica de Goma", "El torneo y sus jornadas en el canal."),
+  format("pelotica-de-goma", "Pelotica de Goma", "Pelotica de Goma", "El torneo y sus jornadas en el canal.", { label: "Página de Deportes", href: "/deportes" }),
   format("vacilate-el-mundial", "Vacílate El Mundial", "Vacílate El Mundial", "El archivo de conversaciones y experiencias alrededor del Mundial.", { label: "Explorar el archivo del Mundial", href: "/vacilate-el-futbol" }),
   format("podcast-eterno", "El Podcast Eterno", "El Podcast Eterno", "El proyecto y las conversaciones de El Podcast Eterno.", { label: "Conocer El Podcast Eterno", href: "/podcast-eterno" }),
 ];

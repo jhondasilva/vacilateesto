@@ -20,6 +20,8 @@ import {
 } from "../../src/data/biblioteca";
 import { AREAS, FICHA_NOTE, FICHAS, fichaLabel, areaBySlug, fichaDescription, fichaFragmentUrl, fichaJsonLd, fichaPath, fichasByArea, fichaTitle, videoTitle } from "../../src/data/fichas";
 import { EXPLORE_LINKS, YOUTUBE_FORMATS, YOUTUBE_SUPPORT_LISTS } from "../../src/data/bibliotecaExtras";
+import { checkedLabel, cleanTitle, fichasByTheme, fichasFromFormat, FORMAT_PAGES, formatJsonLd, formatTitle, formatUrl, videoDate, videoHref } from "../../src/data/formats";
+import { HOST_PROFILES, HOST_SITE_SOURCES, hostJsonLd, hostPath, hostPress, hostTitle } from "../../src/data/hosts";
 import { escapeHtml, renderStaticPage, type StaticPage } from "./staticHtml";
 
 const SITE = "https://www.vacilateesto.com";
@@ -35,7 +37,7 @@ const ts = (seconds: number) => {
   return h ? `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${m}:${String(r).padStart(2, "0")}`;
 };
 const shell = (inner: string) =>
-  `<main class="container mx-auto max-w-4xl px-4 pb-16 pt-28"><nav aria-label="Secciones"><a href="/">Inicio</a> · <a href="/biblioteca">Biblioteca</a> · <a href="/episodios">Episodios</a> · <a href="/invitados">Invitados</a> · <a href="/temas">Temas</a> · <a href="/hosts">Hosts</a></nav>${inner}</main>`;
+  `<main class="container mx-auto max-w-4xl px-4 pb-16 pt-28"><nav aria-label="Secciones"><a href="/">Inicio</a> · <a href="/biblioteca">Biblioteca</a> · <a href="/episodios">Episodios</a> · <a href="/invitados">Invitados</a> · <a href="/temas">Temas</a> · <a href="/hosts">Hosts</a> · <a href="/podcast">Podcast</a> · <a href="/cuentos">Cuentos</a> · <a href="/charlas">Charlas</a> · <a href="/marketing-edition">Marketing Edition</a> · <a href="/comiendo">Comiendo</a> · <a href="/metraje">Metraje</a> · <a href="/deportes">Deportes</a> · <a href="/investigaciones">Investigaciones</a></nav>${inner}</main>`;
 const a = (href: string, text: string) => `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
 const NOTICE =
   "Transcripción automática: la generó un programa a partir del audio, puede contener errores, no identifica quién habla y sus tiempos son aproximados.";
@@ -284,6 +286,40 @@ export const buildStaticPages = (root: string): StaticPage[] => {
       ).join("")}</ul></section><section><h2>Más de gastronomía, viajes y deportes</h2><ul>${EXPLORE_LINKS.map((g) => `<li>${escapeHtml(g.name)}: ${g.links.map((l) => a(l.href, l.label)).join(" · ")}</li>`).join("")}</ul></section><section id="explorar-formatos"><h2>Explorar por formato</h2><p>Las listas del canal recorren distintos temas y lugares.</p><ul>${YOUTUBE_FORMATS.map((f) => `<li><h3>${escapeHtml(f.name)}</h3><p>${escapeHtml(f.text)}</p>${a(f.href, f.cta)}${f.siteLink ? ` · ${a(f.siteLink.href, f.siteLink.label)}` : ""}</li>`).join("")}</ul><h3>Listas de apoyo</h3><p>Streaming y Promos se consultan aparte de los temas y formatos editoriales.</p><ul>${YOUTUBE_SUPPORT_LISTS.map((f) => `<li>${a(f.href, f.cta)}</li>`).join("")}</ul></section><p>${a("/temas", "Todos los temas del archivo")} · ${a("/buscador", "Buscador")} · ${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</p>`,
     ),
   });
+  // Páginas de formato: texto propio, videos reales de la lista oficial, fichas y enlaces de colección.
+  const fichaItems = (list: typeof FICHAS) => `<ul>${list.map((x) => `<li><h3>${a(fichaPath(x.slug), x.title)}</h3><p>${escapeHtml(x.question)}</p></li>`).join("")}</ul>`;
+  for (const f of FORMAT_PAGES) {
+    const own = fichasFromFormat(f);
+    const themed = fichasByTheme(f);
+    editorial.push({
+      path: f.path, title: formatTitle(f), description: f.description, canonical: formatUrl(f), jsonLd: formatJsonLd(f),
+      bodyHtml: shell(
+        `<article><h1>${escapeHtml(f.h1)}</h1>${f.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}${
+          f.research ? `<h2>Trabajos publicados</h2><ul>${f.research.map((r) => `<li><h3>${a(r.href, r.title)}</h3><p>${escapeHtml(r.text)}</p></li>`).join("")}</ul>` : ""
+        }${own.length ? `<h2>Fichas que salen de ${escapeHtml(f.name)}</h2>${fichaItems(own)}` : ""}${f.lists.map((l) =>
+          `<section><h2>${escapeHtml(f.lists.length > 1 ? l.name : `Videos recientes de ${l.name}`)}</h2><p>${l.videos.length < l.total ? `Los ${l.videos.length} más recientes de ${l.total} videos públicos` : `${l.total} videos públicos`} de la lista oficial «${escapeHtml(l.title)}», comprobada el ${escapeHtml(checkedLabel())}.</p><ul>${
+            l.videos.map((v) => `<li>${a(videoHref(v), cleanTitle(v.title))} · ${escapeHtml(videoDate(v.date))}</li>`).join("")
+          }</ul><p>${a(l.href, `Ver la lista completa de ${l.name} en YouTube`)}</p></section>`).join("")}${
+          themed.length ? `<h2>Del mismo tema en la biblioteca</h2>${fichaItems(themed)}` : ""
+        }<h2>Sigue por aquí</h2><ul>${f.links.map((r) => `<li>${a(r.href, r.label)}</li>`).join("")}</ul><h2>Otros formatos</h2><ul>${
+          FORMAT_PAGES.filter((o) => o.slug !== f.slug).map((o) => `<li>${a(o.path, o.name)}</li>`).join("")}</ul></article>`,
+      ),
+    });
+  }
+  // Perfiles de los conductores: biografía publicada, sitios personales y fuentes del archivo de prensa.
+  for (const h of HOST_PROFILES) {
+    const press = hostPress(h);
+    editorial.push({
+      path: hostPath(h.slug), title: hostTitle(h), description: h.description, canonical: `${SITE}${hostPath(h.slug)}`, ogType: "profile", jsonLd: hostJsonLd(h),
+      bodyHtml: shell(
+        `<article><p>${a("/hosts", "Hosts")}</p><h1>${escapeHtml(h.name)}</h1><p>${escapeHtml(h.alias)} · ${escapeHtml(h.jobTitle)}</p><h2>Quién es</h2>${h.biography.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}<ul><li>${a(h.website, `Web personal: ${h.website.replace("https://", "").replace(/\/$/, "")}`)}</li><li>${a(h.instagram, "Instagram personal")}</li></ul><h2>Dónde ver a ${escapeHtml(h.firstName)}</h2><ul>${
+          h.formats.map((x) => `<li>${a(x.href, x.label)}</li>`).join("")}</ul><h2>Fuentes</h2>${
+          press.length ? `<h3>En medios</h3><ul>${press.map((l) => `<li>${a(l.url, l.title)} (${escapeHtml(l.outlet)})</li>`).join("")}</ul>` : ""
+        }<h3>En este sitio</h3><ul>${HOST_SITE_SOURCES.map((x) => `<li>${a(x.href, x.label)}</li>`).join("")}</ul><p>${
+          HOST_PROFILES.filter((o) => o.slug !== h.slug).map((o) => a(hostPath(o.slug), `${o.name} (${o.alias})`)).join("")}</p></article>`,
+      ),
+    });
+  }
   // Fichas individuales: pregunta, respuesta, relato y fragmentos literales con enlace al minuto.
   for (const f of FICHAS) {
     const area = areaBySlug(f.area);

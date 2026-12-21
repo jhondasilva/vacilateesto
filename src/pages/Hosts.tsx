@@ -62,6 +62,11 @@ const Hosts = () => {
             Hoy desarrolla una marca de entretenimiento y cultura hecha en Venezuela.
           </p>
           <p className="text-base text-muted-foreground max-w-2xl mt-4 leading-relaxed">
+            Cada uno tiene su perfil con biografía, sitios personales y fuentes:{" "}
+            <Link to="/hosts/jhon-da-silva" className="underline underline-offset-4 hover:text-primary">Jhon Da Silva (JhonSnacks)</Link> y{" "}
+            <Link to="/hosts/juan-carlos-martinez" className="underline underline-offset-4 hover:text-primary">Juan Carlos Martínez (JuanSofa)</Link>.
+          </p>
+          <p className="text-base text-muted-foreground max-w-2xl mt-4 leading-relaxed">
             Lee <Link to="/blog/que-es-vacilate-esto-guia-canal-youtube" className="underline underline-offset-4 hover:text-primary">qué es Vacílate Esto y cómo explorar su canal de YouTube</Link>,
             conoce <Link to="/podcast-en-la-cumbre" className="underline underline-offset-4 hover:text-primary">Podcast en la Cumbre</Link> o mira{" "}
             <a href="https://www.youtube.com/watch?v=O1MNft72Ono" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">Marketing Edition en YouTube<span className="sr-only"> (abre en otra pestaña)</span></a>.

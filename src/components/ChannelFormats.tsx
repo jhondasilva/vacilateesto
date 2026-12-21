@@ -20,6 +20,10 @@ export default function ChannelFormats({ id = "explorar-formatos" }: { id?: stri
           </li>
         ))}
       </ul>
+      <p className="font-body text-base mt-5">
+        Además de los formatos en video, reunimos nuestros trabajos con datos y método en <Link to="/investigaciones" className={link}>Investigaciones</Link>,
+        y cada conductor tiene su perfil: <Link to="/hosts/juan-carlos-martinez" className={link}>Juan Carlos Martínez</Link> y <Link to="/hosts/jhon-da-silva" className={link}>Jhon Da Silva</Link>.
+      </p>
       <div className="mt-6 rounded-2xl border-2 border-foreground p-5" data-testid="listas-apoyo">
         <h3 className="font-display font-black text-xl">Listas de apoyo</h3>
         <p className="font-body text-sm text-muted-foreground mt-2">Streaming reúne transmisiones y Promos reúne piezas promocionales. Se consultan aparte de los temas y formatos editoriales.</p>

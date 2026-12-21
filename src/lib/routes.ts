@@ -20,6 +20,8 @@ export const PUBLIC_ROUTES = [
   "/podcasts-venezolanos-spotify", "/hecho-en-venezuela", "/fali", "/en/fali", "/walking-ads",
   "/streaming-from-the-lost-world", "/cannes", "/blog", "/blog/:slug", "/episodios", "/episodios/:videoId",
   "/invitados", "/invitados/:slug", "/temas", "/temas/:slug", "/venezolanidad", "/biblioteca", "/biblioteca/:slug",
+  "/podcast", "/charlas", "/marketing-edition", "/cuentos", "/comiendo", "/metraje", "/deportes", "/investigaciones",
+  "/hosts/jhon-da-silva", "/hosts/juan-carlos-martinez",
 ];
 
 export const normalizePath = (pathname: string) => {

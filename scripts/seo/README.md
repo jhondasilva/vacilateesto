@@ -86,3 +86,18 @@ y revisa `coverage.json`. Los temas con pasajes revisados a mano siguen en
 - Salidas (no se editan a mano): `public/biblioteca/<slug>.json` y `src/data/bibliotecaIndex.json`.
 - `node scripts/seo/build-biblioteca.mjs --muestra` imprime los primeros fragmentos por tema para revisarlos.
 - Los textos de introducción y los artículos relacionados están en `src/data/biblioteca.ts`.
+
+## Formatos del canal y cola editorial
+
+```bash
+node scripts/seo/build-format-videos.mjs   # videos reales de cada lista oficial (YOUTUBE_API_KEY + lectura de la base)
+node scripts/seo/build-ficha-queue.mjs     # cola interna de candidatos a ficha (solo archivos del proyecto)
+```
+
+- `build-format-videos.mjs` escribe `src/data/formatVideos.json` (los 24 más recientes por lista, para las páginas
+  de formato) y `scripts/seo/data/formatMembership.json` (pertenencia completa, uso interno). La pertenencia sale
+  solo de la lista oficial, nunca del título o el tema.
+- `build-ficha-queue.mjs` escribe `scripts/seo/data/fichaQueue.json`: Cuentos reales que aún no alimentan una
+  ficha, con extracto literal, área y ámbito sugeridos y estado `pendiente`. No redacta ni publica. Conserva el
+  estado y las notas que una persona haya puesto. Una ficha solo existe cuando se escribe en `src/data/fichas.ts`.
+

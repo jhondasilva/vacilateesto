@@ -41,7 +41,7 @@ const tema = (slug: string, label: string): FormatLink => ({ label: `Tema: ${lab
 export const FORMAT_PAGES: FormatPage[] = [
   {
     slug: "podcast", path: "/podcast", name: "Podcast", h1: "Vacílate Esto Podcast", kicker: "Formato · conversaciones largas",
-    description: "El podcast de Vacílate Esto: Juan y Jhon conversan largo sobre historias, misterios y curiosidades de Venezuela y del mundo. Episodios, transcripciones y lista oficial.",
+    description: "El podcast de Vacílate Esto: Juan y Jhon conversan sobre historias, misterios y curiosidades de Venezuela y del mundo. Episodios y transcripciones.",
     intro: [
       "Con el podcast empezó todo en Caracas en 2020: Juan y Jhon sentados a conversar sin apuro sobre una historia, un misterio o una curiosidad que alguno trajo a la mesa. Unas veces el cuento es venezolano y otras viene de muy lejos.",
       "Hoy el podcast es uno de varios formatos de Vacílate Esto. Aquí están sus episodios más recientes según la lista oficial del canal; los que tienen transcripción se pueden leer completos en el sitio y buscar por frase.",
@@ -95,7 +95,7 @@ export const FORMAT_PAGES: FormatPage[] = [
   },
   {
     slug: "cuentos", path: "/cuentos", name: "Cuentos", h1: "Cuentos: historias cortas de todo el mundo", kicker: "Formato · videos cortos",
-    description: "Cuentos de Vacílate Esto: videos cortos de cultura pop e historias de todo el mundo, de Pac-Man al pan de jamón. Lista oficial y fichas con el fragmento literal.",
+    description: "Cuentos de Vacílate Esto: videos cortos de cultura pop e historias de todo el mundo, de Pac-Man al pan de jamón. Lista oficial y fichas con fragmento literal.",
     intro: [
       "Un Cuento dura lo que dura una buena anécdota: de dónde salió un plato, por qué un teclado tiene las letras en ese orden, qué pasó con una película que casi se pierde. Es el formato corto de Vacílate Esto, y recorre cultura pop e historias de todo el mundo, Venezuela incluida.",
       "De varios Cuentos salen fichas de la biblioteca: cada una responde una pregunta, explica cómo lo contamos y deja el fragmento literal con su enlace al video. Abajo están esas fichas y los Cuentos más recientes de la lista oficial.",
