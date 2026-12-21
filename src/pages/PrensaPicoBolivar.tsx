@@ -58,7 +58,7 @@ const PrensaPicoBolivar = () => {
               <span className="font-display font-black text-xs uppercase tracking-widest">Nota de prensa · Caracas, 5 de agosto de 2026</span>
             </div>
             <p className="font-body text-sm sm:text-base leading-relaxed bg-background text-foreground border-2 border-background rounded-2xl p-4 sm:p-5 mb-8">
-              <strong>Actualización del 20 de diciembre de 2026.</strong> Esta nota se publicó antes de la expedición y describe el plan original. La cumbre del Pico Bolívar se alcanzó el 21 de noviembre de 2026: en la cima se grabó una bienvenida de menos de dos minutos y la conversación del episodio se hizo en el Campamento Albornoz. Lo que pasó está en{" "}
+              <strong>Actualización del 21 de diciembre de 2026.</strong> Podcast en la Cumbre está completo y el episodio final ya se estrenó. Esta nota se publicó antes de la expedición y describe el plan original. La cumbre del Pico Bolívar se alcanzó el 21 de noviembre de 2026: en la cima se grabó una bienvenida de menos de dos minutos y la conversación del episodio se hizo en el Campamento Albornoz. Lo que pasó está en{" "}
               <Link to="/blog/podcast-en-la-cumbre-pico-bolivar-cronica" className="underline underline-offset-4 font-bold">la crónica de la ruta</Link>.
             </p>
             <h1 className="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-[-0.04em] leading-[0.92]">
@@ -76,10 +76,10 @@ const PrensaPicoBolivar = () => {
                 <Download className="w-4 h-4" /> Descargar nota (PDF)
               </a>
               <Link
-                to="/podcast-en-la-cumbre#marcas-bolivar"
+                to="/podcast-en-la-cumbre#lo-logramos"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-background text-foreground border-2 border-background rounded-full font-display font-black text-sm uppercase tracking-widest hover:-translate-y-0.5 transition-transform"
               >
-                <Trophy className="w-4 h-4" /> Propuesta para marcas
+                <Trophy className="w-4 h-4" /> Ver el episodio final
               </Link>
             </div>
           </div>
@@ -140,7 +140,7 @@ const PrensaPicoBolivar = () => {
               badgeVariant="primary"
               title="Quienes suben"
               highlight="con nosotros"
-              description="Aliados confirmados de Podcast en la Cumbre · Pico Bolívar."
+              description="Aliados anunciados en la nota de agosto de 2026. La lista final está en el agradecimiento de Podcast en la Cumbre."
               align="center"
             />
             <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">

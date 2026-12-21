@@ -3,10 +3,14 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickerHeader from "@/components/StickerHeader";
 import StickerMarquee from "@/components/StickerMarquee";
-import { Mountain, Users, MapPin, Newspaper, TrendingUp, Eye, Heart, Instagram, Youtube, Facebook, Quote, Sparkles, Trophy, ArrowRight, CalendarDays, CheckCircle2, Handshake, Download } from "lucide-react";
+import { Mountain, Users, MapPin, Newspaper, TrendingUp, Eye, Heart, Instagram, Youtube, Facebook, Quote, Sparkles, Trophy, ArrowRight, CalendarDays, CheckCircle2, Play } from "lucide-react";
 import logoCumbre from "@/assets/logo-podcast-cumbre.avif";
 import { Link } from "react-router-dom";
 import { HOST_PEOPLE, HOST_REFERENCES, HOST_ORGANIZATIONS } from "@/lib/hostIdentity";
+import { CumbreFinale, CumbreThanks } from "@/components/cumbre/CumbreClosing";
+import {
+  CUMBRE_DESCRIPTION, CUMBRE_EPISODES, CUMBRE_FINAL_CTA, CUMBRE_PLAYLIST, CUMBRE_SEO_TITLE, CUMBRE_UPDATED, cumbreDurationLabel, cumbreSeason, cumbreVideoObjects,
+} from "@/data/cumbre";
 
 // Custom TikTok icon
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -55,7 +59,8 @@ const PodcastEnLaCumbre = () => {
         "@id": "https://www.vacilateesto.com/podcast-en-la-cumbre#podcast",
         "name": "Podcast en la Cumbre",
         "alternateName": ["Podcast En La Cumbre Venezuela", "Vacílate Esto En La Cumbre"],
-        "description": "Podcast en la Cumbre es una travesía audiovisual grabando podcasts en las cumbres más emblemáticas de Venezuela: Pico Naiguatá (2.765m), Monte Roraima (2.810m) y Pico Bolívar (aproximadamente 4.978 m; cumbre alcanzada el 21 de noviembre de 2026). Un proyecto de Vacílate Esto que combina aventura, humor y reflexión para mostrar a Venezuela desde sus alturas.",
+        "description": "Podcast en la Cumbre es una trilogía de Vacílate Esto, ya completa, en tres montañas de Venezuela: Pico Naiguatá (2.765 m), Monte Roraima (2.810 m) y Pico Bolívar (aproximadamente 4.978 m). En la tercera, el 21 de noviembre de 2026, la bienvenida se grabó en la cima y la conversación en el Campamento Albornoz. El episodio final se estrenó el 20 de diciembre de 2026.",
+        "dateModified": CUMBRE_UPDATED,
         "url": "https://www.vacilateesto.com/podcast-en-la-cumbre",
         "image": "https://www.vacilateesto.com/og-image.png",
         "inLanguage": "es-VE",
@@ -91,49 +96,7 @@ const PodcastEnLaCumbre = () => {
             "containedInPlace": { "@type": "Country", "name": "Venezuela" }
           }
         ],
-        "season": {
-          "@type": "PodcastSeason",
-          "seasonNumber": 1,
-          "numberOfEpisodes": 3,
-          "startDate": "2025-08",
-          "endDate": "2026-11",
-          "episode": [
-            {
-              "@type": "PodcastEpisode",
-              "name": "Podcast en Naiguatá - El Techo de Caracas",
-              "episodeNumber": 1,
-              "description": "Episodio 1 de la serie: expedición al Pico Naiguatá (2.765 m) con grabación en cumbre. La duración corresponde al video editado, no al tiempo de grabación en la cima.",
-              "inLanguage": "es-VE",
-              "duration": "PT1H30M",
-              "datePublished": "2025-09",
-              "url": "https://www.youtube.com/watch?v=NdrcKpsD0UU",
-              "associatedMedia": {
-                "@type": "VideoObject",
-                "name": "Podcast en Naiguatá - El Techo de Caracas",
-                "embedUrl": "https://www.youtube.com/embed/NdrcKpsD0UU",
-                "uploadDate": "2025-09-01"
-              },
-              "partOfSeries": { "@id": "https://www.vacilateesto.com/podcast-en-la-cumbre#podcast" }
-            },
-            {
-              "@type": "PodcastEpisode",
-              "name": "Podcast en Roraima - 2.000 Millones de Años de Ancestralidad",
-              "episodeNumber": 2,
-              "description": "Episodio 2: expedición al Monte Roraima (2.810 m). La duración PT1H1M29S corresponde al episodio editado, que incluye una introducción desde Santa Elena, no al tiempo grabado en cumbre.",
-              "inLanguage": "es-VE",
-              "duration": "PT1H1M29S",
-              "datePublished": "2025-11",
-              "url": "https://www.youtube.com/watch?v=NZWSKJvOdXg",
-              "associatedMedia": {
-                "@type": "VideoObject",
-                "name": "Podcast en Roraima - 2.000 Millones de Años de Ancestralidad",
-                "embedUrl": "https://www.youtube.com/embed/NZWSKJvOdXg",
-                "uploadDate": "2025-11-01"
-              },
-              "partOfSeries": { "@id": "https://www.vacilateesto.com/podcast-en-la-cumbre#podcast" }
-            }
-          ]
-        },
+        "season": cumbreSeason(),
         "interactionStatistic": [
           { "@type": "InteractionCounter", "interactionType": "https://schema.org/WatchAction", "userInteractionCount": "2600000" },
           { "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction", "userInteractionCount": "137000" }
@@ -167,7 +130,7 @@ const PodcastEnLaCumbre = () => {
             "name": "¿Qué es Podcast en la Cumbre?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Podcast en la Cumbre es una travesía audiovisual para grabar podcasts en las cumbres más emblemáticas de Venezuela: Pico Naiguatá (2.765m), Monte Roraima (2.810m) y Pico Bolívar (aproximadamente 4.978 m; cumbre alcanzada el 21 de noviembre de 2026). Es un proyecto de Vacílate Esto producido por El Patio Content Studio que combina aventura, humor y reflexión para mostrar a Venezuela desde sus alturas."
+              "text": "Podcast en la Cumbre es una trilogía de Vacílate Esto, producida por El Patio Content Studio, en tres montañas de Venezuela: Pico Naiguatá (2.765 m), Monte Roraima (2.810 m) y Pico Bolívar (aproximadamente 4.978 m). El proyecto está completo: el episodio final, «La hazaña imposible de subir a Bolívar al Pico Bolívar», se estrenó el 20 de diciembre de 2026."
             }
           },
           {
@@ -175,7 +138,7 @@ const PodcastEnLaCumbre = () => {
             "name": "¿Quiénes son los hosts de Podcast en la Cumbre?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "JuanSofa (Juan Carlos Martínez) y JhonSnacks (Jhon Da Silva) son los co-hosts del proyecto. Son creadores de contenido venezolanos que lideran Vacílate Esto, combinando aventura, humor y reflexión en cada episodio desde las montañas más altas de Venezuela."
+              "text": "JuanSofa (Juan Carlos Martínez) y JhonSnacks (Jhon Da Silva) son los co-hosts del proyecto. Son creadores de contenido venezolanos que lideran Vacílate Esto, y condujeron los tres episodios de la trilogía."
             }
           },
           {
@@ -183,7 +146,7 @@ const PodcastEnLaCumbre = () => {
             "name": "¿Cuáles son las montañas del proyecto Podcast en la Cumbre?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El proyecto incluye tres cumbres icónicas de Venezuela: Pico Naiguatá (2.765m) conocido como el techo de Caracas, Monte Roraima (2.810m) el tepuy más emblemático con 2.000 millones de años de antigüedad, y Pico Bolívar (aproximadamente 4.978 m; cumbre alcanzada el 21 de noviembre de 2026) la montaña más alta de Venezuela."
+              "text": "La trilogía recorrió tres montañas de Venezuela: Pico Naiguatá (2.765m) conocido como el techo de Caracas, Monte Roraima (2.810m) el tepuy más emblemático con 2.000 millones de años de antigüedad, y Pico Bolívar (aproximadamente 4.978 m; cumbre alcanzada el 21 de noviembre de 2026) la montaña más alta de Venezuela."
             }
           },
           {
@@ -191,7 +154,15 @@ const PodcastEnLaCumbre = () => {
             "name": "¿Dónde puedo ver los episodios de Podcast en la Cumbre?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Los episodios completos de Podcast en la Cumbre están disponibles en YouTube en el canal de Vacílate Esto. También puedes encontrar contenido adicional en Instagram, TikTok y Facebook bajo @vacilateestopodcast."
+              "text": "Los tres episodios están en YouTube, en el canal de Vacílate Esto y en la lista oficial de Podcast en la Cumbre: https://www.youtube.com/playlist?list=PL3uNMsYzAo1jMSwesgCCuGVUbFBgcb8wA. El episodio final está en https://www.youtube.com/watch?v=tQYFVCCwl0w."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde se grabó el episodio del Pico Bolívar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La cumbre fue el 21 de noviembre de 2026. En la cima se grabó una bienvenida de menos de dos minutos y la conversación del episodio se hizo en el Campamento Albornoz, la base de la cumbre."
             }
           },
           {
@@ -212,28 +183,7 @@ const PodcastEnLaCumbre = () => {
           }
         ]
       },
-      {
-        "@type": "VideoObject",
-        "name": "Podcast en la Cumbre - Episodio Naiguatá",
-        "description": "Episodio 1 de Podcast en la Cumbre: expedición al Pico Naiguatá (2.765 m), Venezuela. La duración corresponde al video editado, no al tiempo grabado en cumbre.",
-        "thumbnailUrl": "https://img.youtube.com/vi/NZWSKJvOdXg/maxresdefault.jpg",
-        "uploadDate": "2025-09-01",
-        "duration": "PT1H30M",
-        "contentUrl": "https://www.youtube.com/watch?v=NZWSKJvOdXg",
-        "embedUrl": "https://www.youtube.com/embed/NZWSKJvOdXg",
-        "interactionStatistic": { "@type": "InteractionCounter", "interactionType": "https://schema.org/WatchAction", "userInteractionCount": "50000" }
-      },
-      {
-        "@type": "VideoObject",
-        "name": "Podcast en la Cumbre - Episodio Roraima",
-        "description": "Expedición al Monte Roraima (2.810 m). Duración del episodio editado: 1 h 01 min 29 s, incluida una introducción desde Santa Elena; no mide el tiempo grabado en cumbre.",
-        "thumbnailUrl": "https://img.youtube.com/vi/NdrcKpsD0UU/maxresdefault.jpg",
-        "uploadDate": "2025-11-01",
-        "duration": "PT1H1M29S",
-        "contentUrl": "https://www.youtube.com/watch?v=NdrcKpsD0UU",
-        "embedUrl": "https://www.youtube.com/embed/NdrcKpsD0UU",
-        "interactionStatistic": { "@type": "InteractionCounter", "interactionType": "https://schema.org/WatchAction", "userInteractionCount": "30000" }
-      }
+      ...cumbreVideoObjects()
     ]
   };
 
@@ -247,9 +197,9 @@ const PodcastEnLaCumbre = () => {
   return (
     <>
       <Helmet>
-        <title>Podcast en la Cumbre | Aventura Venezuela </title>
-        <meta name="title" content="Podcast en la Cumbre | Aventura Venezuela" />
-        <meta name="description" content="Naiguatá, Roraima y Pico Bolívar. El 21 de noviembre de 2026: bienvenida de menos de dos minutos en la cima y conversación en el Campamento Albornoz." />
+        <title>{CUMBRE_SEO_TITLE}</title>
+        <meta name="title" content={CUMBRE_SEO_TITLE} />
+        <meta name="description" content={CUMBRE_DESCRIPTION} />
         <meta name="keywords" content="podcast en la cumbre, podcast venezuela, podcast montaña venezuela, pico naiguata podcast, monte roraima podcast, pico bolivar, aventura venezuela, JuanSofa, JhonSnacks, vacilate esto, montañismo venezuela, podcast latinoamerica, podcasts venezolanos, tepuy roraima" />
         <meta name="author" content="Vacílate Esto - JuanSofa y JhonSnacks" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -263,8 +213,8 @@ const PodcastEnLaCumbre = () => {
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Vacílate Esto" />
-        <meta property="og:title" content="Podcast en la Cumbre | Aventura en las Montañas de Venezuela " />
-        <meta property="og:description" content="Expediciones a Naiguatá, Roraima y Pico Bolívar. Cumbre del 21 de noviembre de 2026: bienvenida en la cima y conversación en el Campamento Albornoz." />
+        <meta property="og:title" content={CUMBRE_SEO_TITLE} />
+        <meta property="og:description" content={CUMBRE_DESCRIPTION} />
         <meta property="og:url" content="https://www.vacilateesto.com/podcast-en-la-cumbre" />
         <meta property="og:image" content="https://www.vacilateesto.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
@@ -276,8 +226,8 @@ const PodcastEnLaCumbre = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@vacilateesto" />
         <meta name="twitter:creator" content="@vacilateesto" />
-        <meta name="twitter:title" content="Podcast en la Cumbre | Aventura en Venezuela " />
-        <meta name="twitter:description" content="Naiguatá, Roraima y Pico Bolívar. Cumbre del 21 de noviembre de 2026: bienvenida en la cima y conversación en el Campamento Albornoz." />
+        <meta name="twitter:title" content={CUMBRE_SEO_TITLE} />
+        <meta name="twitter:description" content={CUMBRE_DESCRIPTION} />
         <meta property="twitter:image" content="https://www.vacilateesto.com/og-image.png" />
         
         {/* Structured Data */}
@@ -301,7 +251,7 @@ const PodcastEnLaCumbre = () => {
             <div className="container mx-auto px-4 relative z-10 text-center">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground border-2 border-foreground rounded-full mb-6 shadow-[4px_4px_0_hsl(var(--foreground))] rotate-[-2deg]">
                 <Mountain className="w-4 h-4" />
-                <span className="font-display font-black text-xs uppercase tracking-widest">Travesía 2025-2026</span>
+                <span className="font-display font-black text-xs uppercase tracking-widest">Trilogía completa · 2025-2026</span>
               </div>
               <div className="flex justify-center mb-6">
                 <img 
@@ -313,49 +263,32 @@ const PodcastEnLaCumbre = () => {
               </div>
               
               <p className="font-body text-foreground/70 text-base md:text-lg max-w-2xl mx-auto leading-relaxed" itemProp="description">
-                Una travesía audiovisual para mostrar a Venezuela desde sus alturas 
-                —Naiguatá, Roraima y Pico Bolívar— en un viaje que mezcla{" "}
-                <span className="italic font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">aventura, humor y reflexión.</span>
+                Tres montañas de Venezuela, tres episodios y una trilogía que ya está completa:{" "}
+                <span className="italic font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Naiguatá, Roraima y Pico Bolívar.</span>
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
-                  href="#pico-bolivar"
+                  href={CUMBRE_FINAL_CTA}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-4 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl font-display font-black text-sm uppercase tracking-widest shadow-[6px_6px_0_hsl(var(--foreground))] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_hsl(var(--foreground))] transition-all"
                 >
-                  <Trophy className="w-4 h-4" />
-                  Pico Bolívar · 21 nov 2026
-                  <ArrowRight className="w-4 h-4" />
+                  <Play className="w-4 h-4" />
+                  Ver el episodio final
                 </a>
                 <a
-                  href="#marcas-bolivar"
+                  href="#gracias"
                   className="inline-flex items-center gap-2 px-6 py-4 bg-background text-foreground border-2 border-foreground rounded-2xl font-display font-black text-sm uppercase tracking-widest shadow-[6px_6px_0_hsl(var(--primary))] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_hsl(var(--primary))] transition-all"
                 >
-                  <Handshake className="w-4 h-4" />
-                  Para marcas
-                </a>
-              </div>
-
-              <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a
-                  href="/press/Nota_de_Prensa_Pico_Bolivar_2026.pdf"
-                  download
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-foreground text-background border-2 border-foreground rounded-full font-display font-black text-xs uppercase tracking-widest shadow-[4px_4px_0_hsl(var(--accent))] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_hsl(var(--accent))] transition-all"
-                >
-                  <Newspaper className="w-4 h-4" />
-                  Nota previa a la expedición (PDF)
-                </a>
-                <a
-                  href="/downloads/PodcastEnLaCumbre-PicoBolivar-MediaKit-2026.pdf"
-                  download
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-accent text-accent-foreground border-2 border-foreground rounded-full font-display font-black text-xs uppercase tracking-widest shadow-[4px_4px_0_hsl(var(--foreground))] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_hsl(var(--foreground))] transition-all"
-                >
-                  <Download className="w-4 h-4" />
-                  Media Kit previo a la expedición (PDF)
+                  <Heart className="w-4 h-4" />
+                  Gracias
                 </a>
               </div>
             </div>
           </section>
+
+          <CumbreFinale />
 
           {/* Manifiesto Section */}
           <StickerMarquee items={["★ Naiguatá 2.765m", "▲ Roraima 2.810m", "● Pico Bolívar 4.978m", "✦ Aquí hay altura"]} variant="primary" />
@@ -510,58 +443,48 @@ const PodcastEnLaCumbre = () => {
           </section>
 
           {/* Episodios Section */}
-          <section className="py-16 sm:py-24 bg-muted/30 border-b-4 border-foreground" aria-labelledby="episodios-heading">
+          <section id="episodios" className="scroll-mt-24 py-16 sm:py-24 bg-muted/30 border-b-4 border-foreground" aria-labelledby="episodios-heading">
             <div className="container mx-auto px-4">
               <StickerHeader
-                badge="Episodios"
+                badge="Los tres episodios"
                 badgeIcon={Mountain}
                 badgeVariant="primary"
                 title="Capítulos en"
                 highlight="altura"
                 align="center"
+                titleId="episodios-heading"
               />
-              <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                <article className="space-y-4 sticker-card-rotate sticker-tilt-l-sm" itemProp="name">
-                  <div className="aspect-video rounded-2xl overflow-hidden border-2 border-foreground sticker-shadow-primary">
-                    <iframe
-                      width="100%"
-                      height="100%"
-                      src="https://www.youtube.com/embed/NdrcKpsD0UU"
-                      title="Podcast en la Cumbre Episodio 1 - Pico Naiguatá Venezuela"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 className="font-display font-black text-xl sm:text-2xl tracking-[-0.02em] text-foreground">Episodio 1: Pico Naiguatá</h3>
-                  <p className="text-foreground/70 text-sm font-body leading-relaxed">
-                    El techo de Caracas a 2.765 metros. Una expedición de 20 personas subiendo con 
-                    micrófonos, cámaras y el humor que no se enfría ni con neblina.
-                  </p>
-                </article>
-                <article className="space-y-4 sticker-card-rotate sticker-tilt-r-sm">
-                  <div className="aspect-video rounded-2xl overflow-hidden border-2 border-foreground sticker-shadow-accent">
-                    <iframe
-                      width="100%"
-                      height="100%"
-                      src="https://www.youtube.com/embed/NZWSKJvOdXg"
-                      title="Podcast en la Cumbre Episodio 2 - Monte Roraima Venezuela"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 className="font-display font-black text-xl sm:text-2xl tracking-[-0.02em] text-foreground">Episodio 2: Monte Roraima</h3>
-                  <p className="text-foreground/70 text-sm font-body leading-relaxed">
-                    2.000 millones de años de ancestralidad. El tepuy más emblemático de Venezuela 
-                    a 2.810 metros donde el tiempo parece detenerse.
-                  </p>
-                </article>
+              <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                {CUMBRE_EPISODES.map((e, i) => (
+                  <article key={e.videoId} className="space-y-4">
+                    <div className={`aspect-video rounded-2xl overflow-hidden border-2 border-foreground ${i % 2 ? "sticker-shadow-accent" : "sticker-shadow-primary"}`}>
+                      <iframe
+                        width="100%"
+                        height="100%"
+                        src={`https://www.youtube.com/embed/${e.videoId}`}
+                        title={`Podcast en la Cumbre, episodio ${e.number}: ${e.mountain}`}
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full"
+                        loading="lazy"
+                      />
+                    </div>
+                    <p className="font-display font-black text-[10px] uppercase tracking-widest text-primary">
+                      Episodio {e.number} · {e.altitude} · {cumbreDurationLabel(e.durationSeconds)}
+                    </p>
+                    <h3 className="font-display font-black text-xl sm:text-2xl tracking-[-0.02em] text-foreground">{e.mountain}</h3>
+                    <p className="text-foreground/70 text-sm font-body leading-relaxed">
+                      {e.summary} Estrenado el {e.premiere}.
+                    </p>
+                  </article>
+                ))}
               </div>
+              <p className="text-center mt-10">
+                <a href={CUMBRE_PLAYLIST} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-display font-black text-xs uppercase tracking-widest underline underline-offset-4">
+                  Lista oficial de Podcast en la Cumbre en YouTube <ArrowRight className="w-4 h-4" />
+                </a>
+              </p>
             </div>
           </section>
 
@@ -881,7 +804,7 @@ const PodcastEnLaCumbre = () => {
                 <div className="text-center mb-10">
                   <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground border-2 border-background rounded-full mb-6 rotate-[-2deg]">
                     <Trophy className="w-4 h-4" />
-                    <span className="font-display font-black text-xs uppercase tracking-widest">21 de noviembre de 2026 · Cumbre realizada</span>
+                    <span className="font-display font-black text-xs uppercase tracking-widest">21 de noviembre de 2026 · Tercera y última cumbre</span>
                   </div>
                   <h2 id="bolivar-heading" className="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-[-0.04em] leading-[0.9]">
                     Pico <span className="italic text-primary">Bolívar</span>
@@ -890,7 +813,7 @@ const PodcastEnLaCumbre = () => {
                     Aproximadamente 4.978 m · La cumbre más alta de Venezuela
                   </p>
                   <p className="font-body text-background/80 max-w-3xl mx-auto mt-5 leading-relaxed">
-                    El sábado 21 de noviembre de 2026 llegamos a la cima del Pico Bolívar, la tercera cumbre de Podcast en la Cumbre. Arriba grabamos <strong className="text-primary">una bienvenida de menos de dos minutos</strong>; la conversación del episodio se hizo en el <strong className="text-primary">Campamento Albornoz</strong>, la base de la cumbre. No presentamos la expedición como un récord.
+                    El sábado 21 de noviembre de 2026 llegamos a la cima del Pico Bolívar, la tercera y última cumbre de Podcast en la Cumbre. Arriba grabamos <strong className="text-primary">una bienvenida de menos de dos minutos</strong>; la conversación del episodio se hizo en el <strong className="text-primary">Campamento Albornoz</strong>, la base de la cumbre. No presentamos la expedición como un récord.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3 mt-6">
                     <Link
@@ -944,64 +867,13 @@ const PodcastEnLaCumbre = () => {
                 </div>
 
                 <p className="font-body text-xs text-background/60 text-center mt-8 max-w-3xl mx-auto leading-relaxed">
-                  La <Link to="/prensa/pico-bolivar" className="underline underline-offset-4">nota de prensa</Link> y el media kit descargables de esta página se publicaron antes de la expedición y describen el plan original; lo que se hizo es lo que se cuenta aquí.
+                  La <Link to="/prensa/pico-bolivar" className="underline underline-offset-4">nota de prensa</Link> de agosto de 2026 se publicó antes de la expedición y describe el plan original; lo que se hizo es lo que se cuenta aquí.
                 </p>
               </div>
             </div>
           </section>
 
-          {/* Para marcas */}
-          <section id="marcas-bolivar" className="scroll-mt-24 py-16 sm:py-24 bg-background border-b-4 border-foreground" aria-labelledby="marcas-heading">
-            <div className="container mx-auto px-4">
-              <StickerHeader
-                badge="Para marcas"
-                badgeIcon={Handshake}
-                badgeVariant="primary"
-                title="Marcas en la"
-                highlight="cumbre"
-                description="Podcast en la Cumbre se hace con marcas aliadas. Harina P.A.N. fue el patrocinante principal de la expedición al Pico Bolívar."
-                align="center"
-              />
-              <div id="marcas-heading" className="sr-only">Para marcas</div>
-
-              <div className="max-w-5xl mx-auto grid lg:grid-cols-[1.4fr_1fr] gap-6 sm:gap-8">
-                <div className="bg-background border-2 border-foreground rounded-2xl p-6 sm:p-8 sticker-shadow-primary">
-                  <h3 className="font-display font-black text-xl sm:text-2xl tracking-[-0.02em] text-foreground mb-6">Qué puede incluir una alianza</h3>
-                  <ul className="space-y-3">
-                    {[
-                      "Presencia de marca en los episodios de la expedición.",
-                      "Publicaciones en Instagram, Facebook y TikTok sobre la ruta, la comida y las historias del lugar.",
-                      "Historias de Instagram dedicadas durante la expedición.",
-                      "Reels dedicados a la marca.",
-                      "Mención de marca en las publicaciones relacionadas con Podcast en la Cumbre.",
-                    ].map((item) => (
-                      <li key={item} className="flex items-start gap-3 p-3 bg-muted/40 border-2 border-foreground rounded-xl">
-                        <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                        <span className="font-body text-sm text-foreground/85 leading-relaxed">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <aside className="bg-foreground text-background border-2 border-foreground rounded-2xl p-6 sm:p-8 sticker-shadow-accent sticker-tilt-r-sm sticker-card-rotate h-fit">
-                  <p className="font-display font-black text-[10px] uppercase tracking-widest text-primary mb-3">Hablemos</p>
-                  <h3 className="font-display font-black text-2xl sm:text-3xl tracking-[-0.02em] leading-tight mb-4">
-                    Lleva tu marca a proyectos como este
-                  </h3>
-                  <p className="font-body text-sm text-background/80 leading-relaxed mb-6">
-                    Si tu marca quiere acompañar las expediciones y documentales de Vacílate Esto, escríbenos y armamos la propuesta.
-                  </p>
-                  <a
-                    href="mailto:andreina.ascension@hacemosloquenosgusta.com?subject=Marcas%20-%20Podcast%20en%20la%20Cumbre"
-                    className="inline-flex w-full items-center justify-center gap-2 px-5 py-4 bg-primary text-primary-foreground border-2 border-background rounded-xl font-display font-black text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
-                  >
-                    Quiero sumarme
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                </aside>
-              </div>
-            </div>
-          </section>
+          <CumbreThanks />
 
           {/* About Section */}
           <section className="py-16 sm:py-24 bg-background border-b-4 border-foreground" aria-labelledby="about-heading">
@@ -1016,12 +888,12 @@ const PodcastEnLaCumbre = () => {
                     ¿Qué es Podcast en la <span className="italic text-gradient">Cumbre</span>?
                   </h2>
                   <p className="text-foreground/70 font-body leading-relaxed mb-4">
-                    Podcast en la Cumbre es una travesía audiovisual para mostrar a Venezuela 
-                    desde sus alturas —Naiguatá, Roraima y Pico Bolívar— en un viaje que mezcla aventura, 
-                    humor y reflexión.
+                    Podcast en la Cumbre fue una travesía audiovisual para mostrar a Venezuela 
+                    desde sus alturas —Naiguatá, Roraima y Pico Bolívar— en un viaje que mezcló aventura, 
+                    humor y reflexión. Los tres episodios ya están publicados.
                   </p>
                   <p className="text-foreground/70 font-body leading-relaxed mb-4">
-                    Liderado por <a href="https://juansofa.com/" className="underline underline-offset-4">Juan Carlos Martínez (JuanSofa)</a> y <a href="https://jhonsnacks.com/" className="underline underline-offset-4">Jhon Da Silva (JhonSnacks)</a>, el proyecto documenta
+                    Liderado por <a href="https://juansofa.com/" className="underline underline-offset-4">Juan Carlos Martínez (JuanSofa)</a> y <a href="https://jhonsnacks.com/" className="underline underline-offset-4">Jhon Da Silva (JhonSnacks)</a>, el proyecto documentó
                     cada paso con streaming en vivo, podcast, reels, microdocumentales y fotografía editorial.
                   </p>
                   <p className="text-foreground/70 font-body leading-relaxed mb-4">
@@ -1186,8 +1058,8 @@ const PodcastEnLaCumbre = () => {
                   <div className="bg-foreground text-background border-2 border-foreground rounded-2xl p-8 my-8 sticker-shadow-accent">
                     <h3 className="font-display font-black text-2xl tracking-[-0.02em] mb-4">Una experiencia de altura</h3>
                     <p className="text-background/80 mb-6">
-                      Además de los episodios que documentan las expediciones y la grabación en cumbre, Podcast en la Cumbre genera una 
-                      experiencia audiovisual con marcas de altura:
+                      Además de los episodios que documentan las expediciones y la grabación en cumbre, Podcast en la Cumbre dejó 
+                      un archivo audiovisual de cada ruta:
                     </p>
                     <ul className="grid md:grid-cols-2 gap-3 text-background/90">
                       <li className="flex items-start gap-2">
@@ -1223,25 +1095,13 @@ const PodcastEnLaCumbre = () => {
                   </blockquote>
                 </div>
 
-                {/* Contact Info */}
+                {/* Archivo de prensa */}
                 <div className="mt-12 text-center bg-foreground text-background border-2 border-foreground rounded-2xl p-8 sticker-shadow-primary">
-                  <p className="font-display font-black text-[10px] uppercase tracking-widest text-primary mb-2">Contacto</p>
-                  <h3 className="font-display font-black text-2xl sm:text-3xl tracking-[-0.02em] mb-6">Para solicitudes de prensa</h3>
-                  <div className="flex flex-col items-center justify-center gap-4">
-                    <a 
-                      href="mailto:andreina.ascension@hacemosloquenosgusta.com" 
-                      className="flex items-center gap-2 text-background hover:text-primary transition-colors font-body"
-                    >
-                      <span className="text-xl"></span>
-                      andreina.ascension@hacemosloquenosgusta.com
-                    </a>
-                    <a 
-                      href="mailto:estrella.rodriguez@hacemosloquenosgusta.com" 
-                      className="flex items-center gap-2 text-background hover:text-primary transition-colors font-body"
-                    >
-                      <span className="text-xl"></span>
-                      estrella.rodriguez@hacemosloquenosgusta.com
-                    </a>
+                  <p className="font-display font-black text-[10px] uppercase tracking-widest text-primary mb-2">Archivo</p>
+                  <h3 className="font-display font-black text-2xl sm:text-3xl tracking-[-0.02em] mb-6">Lo que se publicó sobre las tres cumbres</h3>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 font-display font-black text-xs uppercase tracking-widest">
+                    <Link to="/prensa?tema=podcast-en-la-cumbre" className="underline underline-offset-4 hover:text-primary">Notas de prensa del proyecto</Link>
+                    <Link to="/blog/podcast-en-la-cumbre-pico-bolivar-cronica" className="underline underline-offset-4 hover:text-primary">La crónica del Pico Bolívar</Link>
                   </div>
                   <div className="mt-8">
                     <button

@@ -86,37 +86,44 @@
     <priority>0.5</priority>
   </url>
   
-  <!-- Podcast en la Cumbre - Proyecto Principal -->
+  <!-- Podcast en la Cumbre - Trilogía completa -->
   <url>
     <loc>https://www.vacilateesto.com/podcast-en-la-cumbre</loc>
-    <lastmod>2025-12-01</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <video:video>
-      <video:thumbnail_loc>https://img.youtube.com/vi/NZWSKJvOdXg/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Podcast en la Cumbre - Episodio Naiguatá</video:title>
-      <video:description>Episodio 1 de la serie: expedición y grabación en Pico Naiguatá (2.765 m). La duración corresponde al video editado, no al tiempo grabado en cumbre.</video:description>
-      <video:content_loc>https://www.youtube.com/watch?v=NZWSKJvOdXg</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/NZWSKJvOdXg</video:player_loc>
-      <video:duration>5400</video:duration>
-      <video:publication_date>2025-09-01</video:publication_date>
+      <video:thumbnail_loc>https://img.youtube.com/vi/NdrcKpsD0UU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Podcast en la Cumbre: Naiguatá</video:title>
+      <video:description>Episodio 1 de Podcast en la Cumbre: expedición al Pico Naiguatá (2.765 m). La duración corresponde al video editado, no al tiempo grabado en cumbre.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/NdrcKpsD0UU</video:player_loc>
+      <video:duration>4150</video:duration>
+      <video:publication_date>2025-08-21T00:24:03+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
-      <video:tag>podcast venezuela</video:tag>
       <video:tag>pico naiguata</video:tag>
-      <video:tag>montañismo venezuela</video:tag>
+      <video:tag>podcast en la cumbre</video:tag>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://img.youtube.com/vi/NdrcKpsD0UU/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Podcast en la Cumbre - Episodio Roraima</video:title>
-      <video:description>Episodio 2: expedición al Monte Roraima (2.810 m). Duración del episodio editado: 1 h 01 min 29 s, incluida una introducción desde Santa Elena; no mide tiempo grabado en cumbre ni acredita una primicia mundial.</video:description>
-      <video:content_loc>https://www.youtube.com/watch?v=NdrcKpsD0UU</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/NdrcKpsD0UU</video:player_loc>
+      <video:thumbnail_loc>https://img.youtube.com/vi/NZWSKJvOdXg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Roraima: 2.000 millones de años de ancestralidad</video:title>
+      <video:description>Episodio 2 de Podcast en la Cumbre: expedición al Monte Roraima (2.810 m). El episodio editado incluye una introducción desde Santa Elena; no mide tiempo grabado en cumbre ni acredita una primicia mundial.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/NZWSKJvOdXg</video:player_loc>
       <video:duration>3689</video:duration>
-      <video:publication_date>2025-11-01</video:publication_date>
+      <video:publication_date>2025-11-24T03:00:23+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:tag>monte roraima</video:tag>
-      <video:tag>tepuy venezuela</video:tag>
-      <video:tag>podcast aventura</video:tag>
+      <video:tag>podcast en la cumbre</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/tQYFVCCwl0w/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>La hazaña imposible de subir a Bolívar al Pico Bolívar</video:title>
+      <video:description>Episodio final de Podcast en la Cumbre: bienvenida en la cima del Pico Bolívar el 21 de noviembre de 2026 y conversación en el Campamento Albornoz.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/tQYFVCCwl0w</video:player_loc>
+      <video:duration>3499</video:duration>
+      <video:publication_date>2026-12-21T02:00:09+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>pico bolivar</video:tag>
+      <video:tag>podcast en la cumbre</video:tag>
     </video:video>
   </url>
   

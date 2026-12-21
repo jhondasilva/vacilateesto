@@ -40,7 +40,7 @@ El podcast es uno de los formatos de la marca. El modelo de negocio y la informa
 
 ### Experiencias
 - **Pelotica de Goma**: Podcast de béisbol venezolano (peloticadegoma.com)
-- **Podcast en la Cumbre**: Podcasts grabados en las montañas más altas de Venezuela
+- **Podcast en la Cumbre**: trilogía completa en Naiguatá, Roraima y Pico Bolívar (2025-2026)
 - **Eventos en Vivo**: Shows presenciales con nuestra comunidad
 
 ### Juegos y comunidad
@@ -76,11 +76,15 @@ Un torneo estilo bracket donde la audiencia votó por los comerciales más recor
 
 ### Podcast en la Cumbre
 
-Una travesía audiovisual grabando podcasts en las cumbres más emblemáticas de Venezuela:
+Trilogía completa (2025-2026) en tres montañas de Venezuela. Proyecto concluido: no hay propuestas ni paquetes comerciales abiertos.
 
-1. **Episodio 1 - Pico Naiguatá** (2,765m): El techo de Caracas. La duración del video editado no mide el tiempo grabado en cumbre; no se afirma grabación íntegra allí.
-2. **Episodio 2 - Monte Roraima** (2,810m): Tepuy de 2,000 millones de años. Duración del episodio editado: 1 h 01 min (archivo: 1 h 01 min 29 s), incluida una introducción desde Santa Elena; no mide el tiempo grabado en cumbre.
-3. **Episodio 3 - Pico Bolívar** (aproximadamente 4.978 m): el 21 de noviembre de 2026 la introducción se grabó en el Pico Bolívar y la conversación en el campamento Albornoz.
+1. **Episodio 1 - Pico Naiguatá** (2.765 m): estrenado el 20 de agosto de 2025. https://www.youtube.com/watch?v=NdrcKpsD0UU. La duración del video editado no mide el tiempo grabado en cumbre; no se afirma grabación íntegra allí.
+2. **Episodio 2 - Monte Roraima** (2.810 m): estrenado el 23 de noviembre de 2025. https://www.youtube.com/watch?v=NZWSKJvOdXg. Duración del episodio editado: 1 h 01 min (archivo: 1 h 01 min 29 s), incluida una introducción desde Santa Elena; no mide el tiempo grabado en cumbre.
+3. **Episodio 3 - Pico Bolívar** (aproximadamente 4.978 m): «La hazaña imposible de subir a Bolívar al Pico Bolívar», estrenado el 20 de diciembre de 2026, 58 minutos. https://www.youtube.com/watch?v=tQYFVCCwl0w&t=200s. La cumbre fue el 21 de noviembre de 2026: la bienvenida se grabó en la cima y la conversación en el Campamento Albornoz. No se presenta como récord.
+
+Lista oficial: https://www.youtube.com/playlist?list=PL3uNMsYzAo1jMSwesgCCuGVUbFBgcb8wA
+
+Agradecimiento del Pico Bolívar: Ford, Banco de Venezuela, Harina P.A.N., Ronco, Club Social, Plan B, Planeta Sport, Planeta Respiratorio, Quimicolor, Speed Stick, Diablitos Underwood, Empire Keeway, Plumrose y Protex, y a Inparques como institución.
 
 ### El Podcast Eterno (2022)
 
@@ -121,7 +125,7 @@ Los contenidos de Vacílate Esto están disponibles en:
 - Inicio: https://www.vacilateesto.com/#hero
 - Buscador de contenidos: https://www.vacilateesto.com/buscador
 - Biblioteca de Vacílate Esto: https://www.vacilateesto.com/biblioteca
-- Podcast en la Cumbre, Pico Bolívar (sección): https://www.vacilateesto.com/#cumbre
+- Podcast en la Cumbre, cierre de la trilogía (sección): https://www.vacilateesto.com/#cumbre
 - Proyectos: https://www.vacilateesto.com/#proyectos
 - Marcas y contacto: https://www.vacilateesto.com/#marcas
 - Vacílate El Fútbol 2026 (sección): https://www.vacilateesto.com/#vacilate-el-futbol
@@ -227,7 +231,7 @@ vacilate esto, entretenimiento, cultura, historias de venezuela y del mundo, mar
   - [Por qué a los del Barça les dicen culés](/biblioteca/origen-del-apodo-cule)
   - [La final de 1930 se jugó con dos balones](/biblioteca/final-del-mundial-de-1930)
 - [Vacílate El Fútbol 2026](/vacilate-el-futbol): Archivo de la cobertura del Mundial 2026.
-- [Podcast en la Cumbre](/podcast-en-la-cumbre): Podcast grabado en las montañas más altas de Venezuela.
+- [Podcast en la Cumbre](/podcast-en-la-cumbre): trilogía completa en Naiguatá, Roraima y Pico Bolívar, con el episodio final y sus capítulos.
 - [El Podcast Eterno](/podcast-eterno): 40 horas, 16 minutos y 22 segundos en julio de 2022, contados como récord por la prensa de ese año.
 - [Hosts](/hosts): JuanSofa y JhonSnacks, los creadores de Vacílate Esto.
 - [Historia](/historia): Cronología documentada de Vacílate Esto desde 2020, con fuentes enlazadas.

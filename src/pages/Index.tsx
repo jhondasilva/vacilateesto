@@ -205,7 +205,7 @@ const Index = () => {
               { "@type": "ListItem", "position": 3, "name": "Biblioteca de Vacílate Esto", "url": "https://www.vacilateesto.com/#biblioteca" },
               { "@type": "ListItem", "position": 4, "name": "Episodios recientes", "url": "https://www.vacilateesto.com/#episodes" },
               { "@type": "ListItem", "position": 5, "name": "Shorts y cuentos", "url": "https://www.vacilateesto.com/#shorts" },
-              { "@type": "ListItem", "position": 6, "name": "Podcast en la Cumbre: Pico Bolívar", "url": "https://www.vacilateesto.com/#cumbre" },
+              { "@type": "ListItem", "position": 6, "name": "Podcast en la Cumbre: lo logramos", "url": "https://www.vacilateesto.com/#cumbre" },
               { "@type": "ListItem", "position": 7, "name": "Blog", "url": "https://www.vacilateesto.com/#blog" },
               { "@type": "ListItem", "position": 8, "name": "Hosts: Juan y Jhon", "url": "https://www.vacilateesto.com/#hosts" },
               { "@type": "ListItem", "position": 9, "name": "Proyectos", "url": "https://www.vacilateesto.com/#proyectos" },

@@ -113,7 +113,7 @@ describe("HTML inicial estático", () => {
 
   test("cada página estática tiene un canonical propio, un JSON-LD y el texto en el HTML", () => {
     const pages = buildStaticPages(process.cwd());
-    expect(pages.length).toBe(2 + 23 + 321 + 1 + ARCHIVE_TOPICS.length + 4 + 10 + 40 + 8 + 2); // + guía y tres cuentos + biblioteca y sus nueve temas + 40 fichas + 8 formatos + 2 perfiles
+    expect(pages.length).toBe(2 + 23 + 321 + 1 + ARCHIVE_TOPICS.length + 4 + 10 + 40 + 8 + 2 + 1); // + guía y tres cuentos + biblioteca y sus nueve temas + 40 fichas + 8 formatos + 2 perfiles + Podcast en la Cumbre
     expect(pages.length).toBeLessThanOrEqual(MAX_STATIC_PAGES);
     expect(new Set(pages.map((p) => p.canonical)).size).toBe(pages.length);
     const ep = pages.find((p) => p.path === "/episodios/BCbXYHqvxMY")!;

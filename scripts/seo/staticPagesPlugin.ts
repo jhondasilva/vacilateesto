@@ -22,6 +22,10 @@ import { AREAS, FICHA_NOTE, FICHAS, fichaLabel, areaBySlug, fichaDescription, fi
 import { EXPLORE_LINKS, YOUTUBE_FORMATS, YOUTUBE_SUPPORT_LISTS } from "../../src/data/bibliotecaExtras";
 import { checkedLabel, cleanTitle, fichasByTheme, fichasFromFormat, FORMAT_PAGES, formatJsonLd, formatTitle, formatUrl, videoDate, videoHref } from "../../src/data/formats";
 import { HOST_PROFILES, HOST_SITE_SOURCES, hostJsonLd, hostPath, hostPress, hostTitle } from "../../src/data/hosts";
+import {
+  CUMBRE_ALLIES, CUMBRE_CLOSING, CUMBRE_DESCRIPTION, CUMBRE_EPISODES, CUMBRE_FINAL, CUMBRE_FINAL_CHAPTERS, CUMBRE_FINAL_CTA, CUMBRE_FINAL_FROM_START, CUMBRE_INSTITUTION,
+  CUMBRE_PATH, CUMBRE_PLAYLIST, CUMBRE_SEO_TITLE, CUMBRE_THANKS, CUMBRE_URL, cumbreClock, cumbreJsonLd, cumbreWatchUrl,
+} from "../../src/data/cumbre";
 import { escapeHtml, renderStaticPage, type StaticPage } from "./staticHtml";
 
 const SITE = "https://www.vacilateesto.com";
@@ -242,6 +246,13 @@ export const buildStaticPages = (root: string): StaticPage[] => {
       ).join("")}</ul><h2>Cómo armaba el cuento Valentina Quintero</h2>${blocksHtml(GUIDE.valentina)}<h2>De dónde salen estos textos</h2>${blocksHtml(GUIDE.method)}<h2>Sigue por aquí</h2><ul>${GUIDE_LINKS.map((l) => `<li>${a(l.href, l.label)}</li>`).join("")}</ul></article>`,
     ),
   }];
+  // Podcast en la Cumbre: cierre de la trilogía, episodio final con capítulos y agradecimiento.
+  editorial.push({
+    path: CUMBRE_PATH, title: CUMBRE_SEO_TITLE, description: CUMBRE_DESCRIPTION, canonical: CUMBRE_URL, jsonLd: cumbreJsonLd(),
+    bodyHtml: shell(
+      `<article><h1>Podcast en la Cumbre: ${escapeHtml(CUMBRE_CLOSING.title.toLowerCase())}</h1>${CUMBRE_CLOSING.paragraphs.map((x) => `<p>${escapeHtml(x)}</p>`).join("")}<p>${escapeHtml(CUMBRE_CLOSING.signature)}</p><h2>Episodio final: ${escapeHtml(CUMBRE_FINAL.title)}</h2><p>Estrenado el ${escapeHtml(CUMBRE_FINAL.premiere)}. ${a(CUMBRE_FINAL_CTA, "Ver el episodio final")} · ${a(CUMBRE_FINAL_FROM_START, "Verlo desde el inicio")}</p><h3>Capítulos del episodio</h3><ol>${CUMBRE_FINAL_CHAPTERS.map((c) => `<li>${a(cumbreWatchUrl(CUMBRE_FINAL.videoId, c.start), cumbreClock(c.start))} ${escapeHtml(c.title)}</li>`).join("")}</ol><h2>Los tres episodios</h2><ul>${CUMBRE_EPISODES.map((e) => `<li>${a(cumbreWatchUrl(e.videoId), `Episodio ${e.number}: ${e.mountain} (${e.altitude})`)}. ${escapeHtml(e.summary)} Estrenado el ${escapeHtml(e.premiere)}.</li>`).join("")}</ul><p>${a(CUMBRE_PLAYLIST, "Lista oficial de Podcast en la Cumbre en YouTube")}</p><h2>${escapeHtml(CUMBRE_THANKS.title)}</h2><p>${escapeHtml(CUMBRE_THANKS.intro)}</p><p>${escapeHtml(CUMBRE_THANKS.team)}</p><p>${escapeHtml(CUMBRE_THANKS.allies)}</p><ul>${CUMBRE_ALLIES.map((x) => `<li>${x.url ? a(x.url, x.name) : escapeHtml(x.name)}</li>`).join("")}</ul><p>${escapeHtml(CUMBRE_INSTITUTION.text)} ${a(CUMBRE_INSTITUTION.url, `Sitio de ${CUMBRE_INSTITUTION.name}`)}</p><p>${escapeHtml(CUMBRE_THANKS.audience)}</p><p>${a("/blog/podcast-en-la-cumbre-pico-bolivar-cronica", "La crónica del Pico Bolívar")}</p></article>`,
+    ),
+  });
   for (const c of CUENTOS) {
     const url = `${SITE}${cuentoPath(c.slug)}`;
     editorial.push({
