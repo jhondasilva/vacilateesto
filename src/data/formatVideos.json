@@ -1,0 +1,2294 @@
+{
+ "checkedAt": "2026-12-21",
+ "source": "YouTube Data API · playlistItems.list",
+ "playlists": {
+  "Vacílate Esto Metraje": {
+   "listId": "PLNWLmHadqY1o",
+   "complete": true,
+   "listed": 6,
+   "total": 6,
+   "fichaIds": [],
+   "videos": [
+    {
+     "id": "6hG10sp1OHA",
+     "title": "Abuela Kueka",
+     "date": "2026-10-25T19:30:37Z",
+     "kind": "short",
+     "dur": 129
+    },
+    {
+     "id": "SCSbvV_6_ug",
+     "title": "Catedral de Cuarzo",
+     "date": "2026-10-16T19:41:28Z",
+     "kind": "short",
+     "dur": 113
+    },
+    {
+     "id": "9FrgHqgB830",
+     "title": "Abuela Kueka: La historia de amor que desafío Al destino",
+     "date": "2026-04-16T20:25:44Z",
+     "kind": "short",
+     "dur": 127
+    },
+    {
+     "id": "x9C7xOtiEjU",
+     "title": "La historia detrás de la Abuela Kueka | Vacílate Esto Podcast",
+     "date": "2025-11-27T19:54:04Z",
+     "kind": "short",
+     "dur": 127
+    },
+    {
+     "id": "WD8D8ykFNOI",
+     "title": "VACÍLATE ESTO: La catedral de cuarzo #Margarita #Cuarzo #Metraje #VacilateEsto #Cuento #Historia",
+     "date": "2024-03-17T14:30:17Z",
+     "kind": "short",
+     "dur": 60
+    },
+    {
+     "id": "rzFava5pAMs",
+     "title": "ME-TRAJE: Salinas de Pampatar",
+     "date": "2023-09-06T21:39:07Z",
+     "kind": "podcast",
+     "dur": 467
+    }
+   ]
+  },
+  "Vacílate Esto Cuentos": {
+   "listId": "PLcQnRXHQC0WA",
+   "complete": true,
+   "listed": 1684,
+   "total": 1553,
+   "fichaIds": [
+    "IR6ggiOlqn4",
+    "oU5dwCGGbOA",
+    "PekiPdkFz54",
+    "qtiOLW9X7LI",
+    "wml69nh_6J4",
+    "RWgSXf4bKZc",
+    "wP7naDywRSM",
+    "dmy-4htP7uk",
+    "6ovLhgCECpI",
+    "S0-KY7HhsM0",
+    "BVlKa5v0zZE",
+    "3JEcPSXZUIw",
+    "F82YREQUY_g",
+    "0TMuRP3qUZM",
+    "FoZ3ykFxoZU",
+    "MieOKeYoRmE",
+    "T94oTk9cTSg",
+    "sPB2Qxr_oxs",
+    "Dh7KOcd7i1g",
+    "WBUdchzLvq8",
+    "4vftzR3m18I",
+    "BYHMJuLSD8A",
+    "gkExbUtO71U",
+    "c1AvUddE9Bk",
+    "jdxc--WF4kw",
+    "WPtwehgjjPk",
+    "TLFdG7JJj74",
+    "tHUa5ipAbag",
+    "XQRHhnbz1Ek",
+    "AzUY4OAvsJ8",
+    "Xopcfjonu3A",
+    "pOOX3CBzmkg",
+    "gbqqXZVDqCo",
+    "3kEzp8aQ-2o",
+    "slg4kYijxHE",
+    "T0QnqqNp_ac",
+    "IFP9qSP-a8o",
+    "VTO6xPXI-C4",
+    "pESEjMDVXx0"
+   ],
+   "videos": [
+    {
+     "id": "bi5Hzk0m9qs",
+     "title": "¿Utilizaron una fuente para hacer municiones 👀?",
+     "date": "2026-12-13T16:30:28Z",
+     "kind": "short",
+     "dur": 31
+    },
+    {
+     "id": "x1dZaEjzEXs",
+     "title": "¿Qué prefieres? Edición Navidad",
+     "date": "2026-12-13T15:01:00Z",
+     "kind": "short",
+     "dur": 69
+    },
+    {
+     "id": "1O6Iozoy_tE",
+     "title": "¡Los nevados tiene mucho que contar 🏔️!",
+     "date": "2026-12-13T01:27:21Z",
+     "kind": "short",
+     "dur": 27
+    },
+    {
+     "id": "N3KKE0yWhe4",
+     "title": "¿Te sabías este dato 👀?",
+     "date": "2026-12-12T18:30:04Z",
+     "kind": "short",
+     "dur": 32
+    },
+    {
+     "id": "5KBPjaVvZkQ",
+     "title": "¿Te has preguntado por qué se llama así 👀🏔️?",
+     "date": "2026-12-11T23:00:32Z",
+     "kind": "short",
+     "dur": 22
+    },
+    {
+     "id": "USXHuNs8c0U",
+     "title": "¿Conocías esta historia 👀?",
+     "date": "2026-12-11T19:57:56Z",
+     "kind": "short",
+     "dur": 33
+    },
+    {
+     "id": "erH3Gg6Ykfo",
+     "title": "¿Has probado la hallaca de pescado 🫔?",
+     "date": "2026-12-11T15:40:08Z",
+     "kind": "short",
+     "dur": 29
+    },
+    {
+     "id": "U_F21S7zgcA",
+     "title": "¡Aún tienes oportunidad 🤩!",
+     "date": "2026-12-10T17:02:38Z",
+     "kind": "short",
+     "dur": 51
+    },
+    {
+     "id": "7y-9vp46Nog",
+     "title": "¡Tremendo viaje 🏍️🏔️!",
+     "date": "2026-12-10T00:30:25Z",
+     "kind": "short",
+     "dur": 44
+    },
+    {
+     "id": "xAlgFfpXcn8",
+     "title": "¡Esto fue una locura 🔥!",
+     "date": "2026-12-09T23:00:28Z",
+     "kind": "short",
+     "dur": 70
+    },
+    {
+     "id": "kpgNvjLhUgk",
+     "title": "¡El mejor premio luego de bajar la montaña 🍔!",
+     "date": "2026-12-09T21:36:31Z",
+     "kind": "short",
+     "dur": 30
+    },
+    {
+     "id": "NfTbu3FKfRM",
+     "title": "¡Lo contamos todo 🤩!",
+     "date": "2026-12-08T21:10:56Z",
+     "kind": "short",
+     "dur": 62
+    },
+    {
+     "id": "jNjtAhgfoRA",
+     "title": "¿Sabías que hay una virgen de 5 toneladas a más de 4500 metros sobre el nivel de mar 👀?",
+     "date": "2026-12-08T20:15:21Z",
+     "kind": "short",
+     "dur": 37
+    },
+    {
+     "id": "stjU-NMYNHk",
+     "title": "¿La zanahoria ayuda a la visión 🥕?",
+     "date": "2026-12-08T19:04:03Z",
+     "kind": "short",
+     "dur": 34
+    },
+    {
+     "id": "GB6GUrwt4x0",
+     "title": "3ERA FECHA DE SHAKIRA EN VENEZUELA",
+     "date": "2026-12-07T21:59:15Z",
+     "kind": "short",
+     "dur": 51
+    },
+    {
+     "id": "N8PGAtvaLz8",
+     "title": "¿Cómo soportar tres días sin bañarse 👀?",
+     "date": "2026-12-06T19:52:40Z",
+     "kind": "short",
+     "dur": 33
+    },
+    {
+     "id": "wruRJq_ZgW0",
+     "title": "Un río en Merida divide la ciudad",
+     "date": "2026-12-04T21:00:24Z",
+     "kind": "short",
+     "dur": 21
+    },
+    {
+     "id": "M-dmoqTz9r0",
+     "title": "Teleférico de Mérida y su historia",
+     "date": "2026-12-04T18:21:00Z",
+     "kind": "short",
+     "dur": 43
+    },
+    {
+     "id": "PPIx_1hJHx8",
+     "title": "¡La mejor manera de celebrar! 🙌🏽",
+     "date": "2026-12-03T23:30:01Z",
+     "kind": "short",
+     "dur": 33
+    },
+    {
+     "id": "19aCvwdL174",
+     "title": "¿Un taco de helado 🌮🍨?",
+     "date": "2026-12-03T21:15:04Z",
+     "kind": "short",
+     "dur": 50
+    },
+    {
+     "id": "SIsU8a6aRQU",
+     "title": "¿Qué es lo primero que haces al llegar de la montaña ⛰️?",
+     "date": "2026-12-03T20:51:03Z",
+     "kind": "short",
+     "dur": 30
+    },
+    {
+     "id": "a9AlhjvngZk",
+     "title": "Hasta lo que parece quieto, está en movimiento",
+     "date": "2026-12-02T20:35:56Z",
+     "kind": "short",
+     "dur": 46
+    },
+    {
+     "id": "5mluQtPw9fY",
+     "title": "Una historia que nunca será olvidada",
+     "date": "2026-12-02T17:13:48Z",
+     "kind": "short",
+     "dur": 19
+    },
+    {
+     "id": "lag2giGUd9Y",
+     "title": "La naturaleza pintando montañas",
+     "date": "2026-12-01T23:00:32Z",
+     "kind": "short",
+     "dur": 32
+    }
+   ]
+  },
+  "Vacílate Esto Charlas": {
+   "listId": "PLNAT3aGdI804",
+   "complete": true,
+   "listed": 37,
+   "total": 37,
+   "fichaIds": [],
+   "videos": [
+    {
+     "id": "wW88BotjC2U",
+     "title": "“Vivir en un país que no amas no vale la pena” Pt 2 | Domingo Mondongo en Vacílate Esto",
+     "date": "2026-11-04T23:20:08Z",
+     "kind": "podcast",
+     "dur": 2879
+    },
+    {
+     "id": "OzPlLfkfSmU",
+     "title": "Domingo Mondongo: El robo que lo dejó en Venezuela para siempre | Vacílate Esto",
+     "date": "2026-10-28T23:00:17Z",
+     "kind": "podcast",
+     "dur": 4154
+    },
+    {
+     "id": "4ByKGreu8M0",
+     "title": "¿La IA te da tiempo libre o te genera MÁS ansiedad? con Marjori Haddad",
+     "date": "2026-10-15T23:00:36Z",
+     "kind": "podcast",
+     "dur": 4835
+    },
+    {
+     "id": "CYjtupuV9fc",
+     "title": "El riesgo de apostarlo todo con Armando Poyo | Vacílate Esto Podcast",
+     "date": "2026-10-07T23:00:01Z",
+     "kind": "podcast",
+     "dur": 5476
+    },
+    {
+     "id": "gfxheGj2iNw",
+     "title": "“No estoy volviendo a empezar, estoy recomenzando” Ana María Simón Pt 2 | Vacílate Esto Charlas",
+     "date": "2026-09-09T23:00:06Z",
+     "kind": "podcast",
+     "dur": 3437
+    },
+    {
+     "id": "ChMjm3cTo64",
+     "title": "“Quiero ser siempre turista” ¿Empezar de cero? Con Ana María Simón | Vacílate Esto Charlas",
+     "date": "2026-08-31T19:08:22Z",
+     "kind": "podcast",
+     "dur": 4475
+    },
+    {
+     "id": "z-LyNhHb-ak",
+     "title": "La verdad detrás de las entrevistas del mundial con Manu Gutiérrez l Vacílate Esto Podcast",
+     "date": "2026-08-13T14:14:58Z",
+     "kind": "podcast",
+     "dur": 4345
+    },
+    {
+     "id": "vN1KUpb71FQ",
+     "title": "\"Ya no podemos cantar eso...\" ¿El fin del doble sentido en la música? con Los Amigos Invisibles",
+     "date": "2026-06-11T23:10:09Z",
+     "kind": "podcast",
+     "dur": 6002
+    },
+    {
+     "id": "NIawAQYiWBI",
+     "title": "Contesta por Tío Simón PT 2 | Especial 200 Vacílate Esto",
+     "date": "2026-05-20T23:00:20Z",
+     "kind": "podcast",
+     "dur": 2989
+    },
+    {
+     "id": "2l6oMZKvKLk",
+     "title": "Contesta por Tío Simón: Tributo | Especial 200 Vacílate Esto",
+     "date": "2026-05-13T23:38:33Z",
+     "kind": "podcast",
+     "dur": 4087
+    },
+    {
+     "id": "m34Y3ABYxqc",
+     "title": "La reinvención de Luis Gerónimo Abreu",
+     "date": "2026-04-29T21:55:02Z",
+     "kind": "podcast",
+     "dur": 6009
+    },
+    {
+     "id": "ZlP8pC6wCYA",
+     "title": "Llaneridad Parte 2: El código de honor que define a un país",
+     "date": "2026-04-09T21:30:05Z",
+     "kind": "podcast",
+     "dur": 5838
+    },
+    {
+     "id": "mlVzj7OIZtA",
+     "title": "Llaneridad Pura: El ADN indomable de nuestra tierra",
+     "date": "2026-04-02T21:30:21Z",
+     "kind": "podcast",
+     "dur": 5704
+    },
+    {
+     "id": "le_fG7yh03Y",
+     "title": "Dejaron todo para viajar por Sudamérica sin fecha de vuelta ft. Déjate Llevar",
+     "date": "2026-02-25T23:02:54Z",
+     "kind": "podcast",
+     "dur": 3833
+    },
+    {
+     "id": "BCbXYHqvxMY",
+     "title": "El cine que conocías ya no existe Ft. Jorge Roig",
+     "date": "2026-02-20T15:59:48Z",
+     "kind": "podcast",
+     "dur": 4223
+    },
+    {
+     "id": "8qHl9eDszC4",
+     "title": "Un tributo al café con Amanda Dudamel y Daniel Roa | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2025-12-29T20:58:04Z",
+     "kind": "podcast",
+     "dur": 5173
+    },
+    {
+     "id": "cKOW9kR6Sxg",
+     "title": "Descubriendo selvas y tepuyes con los Brewer-Carías |JhonSnacks y Juan Sofa| Vacílate Esto Podcast",
+     "date": "2025-10-30T18:38:17Z",
+     "kind": "podcast",
+     "dur": 6413
+    },
+    {
+     "id": "x6r16FWySQc",
+     "title": "El arte de trascender la música: \"Se buscan vivos e inmortales\" 🎤🎵🎷 | Vacílate esto podcast",
+     "date": "2025-10-02T14:20:30Z",
+     "kind": "podcast",
+     "dur": 3846
+    },
+    {
+     "id": "GRD0sYncOro",
+     "title": "Pasión, Ramen y Skateboarding en Caracas | JuanSofa ft. José Monsalve | Vacílate Esto Podcast",
+     "date": "2025-08-04T20:25:59Z",
+     "kind": "podcast",
+     "dur": 3791
+    },
+    {
+     "id": "VchNjhzilMo",
+     "title": "Venezolario: conectando raíces a través del juego con JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2025-07-30T22:00:29Z",
+     "kind": "podcast",
+     "dur": 3243
+    },
+    {
+     "id": "96rrW4Xs3xA",
+     "title": "La Radio como nunca la habías imaginado | JuanSofa & JhonSnacks con John Fabio | ALUCINANTE",
+     "date": "2025-04-10T20:15:06Z",
+     "kind": "podcast",
+     "dur": 4797
+    },
+    {
+     "id": "-MVNhJEYj38",
+     "title": "El legado de Simón Díaz: Bettsimar Díaz | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2025-01-29T14:00:06Z",
+     "kind": "podcast",
+     "dur": 6494
+    },
+    {
+     "id": "VUf0YKLeVak",
+     "title": "STARTUPS en LATAM con el FUNDADOR de Google Play 🚀🌎 | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2025-01-02T15:00:37Z",
+     "kind": "podcast",
+     "dur": 3529
+    },
+    {
+     "id": "vNpkC81FIbo",
+     "title": "Construir desde el caos ft. Don Brandon | Vacílate Esto | EP 130",
+     "date": "2024-07-05T04:25:25Z",
+     "kind": "podcast",
+     "dur": 6935
+    }
+   ]
+  },
+  "Vacílate Esto Marketing Edition": {
+   "listId": "PLZvF6JP2b5ok",
+   "complete": true,
+   "listed": 43,
+   "total": 43,
+   "fichaIds": [
+    "naP5KWPPTwk",
+    "-srpCJKbbyE"
+   ],
+   "videos": [
+    {
+     "id": "4t6r4ys5O58",
+     "title": "FALI: el nuevo tiempo muerto de la era digital | Vacílate Esto Marketing Edition",
+     "date": "2026-09-18T15:30:31Z",
+     "kind": "podcast",
+     "dur": 3078
+    },
+    {
+     "id": "aruBRR_YM3E",
+     "title": "¿Por qué le eres fiel a una marca? | Vacílate Esto Marketing Edition",
+     "date": "2026-04-18T14:59:33Z",
+     "kind": "podcast",
+     "dur": 4754
+    },
+    {
+     "id": "O1MNft72Ono",
+     "title": "Marcas que viven en tus recuerdos | Vacílate Esto Marketing Edition",
+     "date": "2026-03-27T14:12:22Z",
+     "kind": "podcast",
+     "dur": 3352
+    },
+    {
+     "id": "SWHBq1XSxjA",
+     "title": "Hackeamos nuestra propia agencia | Vacílate Esto Marketing Edition",
+     "date": "2026-03-05T23:46:51Z",
+     "kind": "podcast",
+     "dur": 2889
+    },
+    {
+     "id": "11DlJbjfveo",
+     "title": "Los jingles que todavía repetimos 20 años después | Vacílate Esto Marketing Edition",
+     "date": "2026-02-11T23:35:42Z",
+     "kind": "podcast",
+     "dur": 2739
+    },
+    {
+     "id": "5Rk5iOPMXTE",
+     "title": "Deja de ser un anuncio fastidioso y sé una marca necesaria | Vacílate Esto Marketing Edition",
+     "date": "2026-02-04T22:33:51Z",
+     "kind": "podcast",
+     "dur": 5209
+    },
+    {
+     "id": "VttArWApKsk",
+     "title": "La tecnología nos leyó la mente | Vacílate Esto Marketing Edition",
+     "date": "2026-01-21T22:23:52Z",
+     "kind": "podcast",
+     "dur": 3550
+    },
+    {
+     "id": "z74R7xicbTU",
+     "title": "Si no haces esto en 2026, tu negocio morirá | Vacílate Esto Marketing Edition",
+     "date": "2025-12-17T23:29:45Z",
+     "kind": "podcast",
+     "dur": 3938
+    },
+    {
+     "id": "lyxAHHQYQVk",
+     "title": "La flecha positiva de las redes: El motivador adicional | Vacílate Esto Marketing Edition",
+     "date": "2025-12-11T16:58:38Z",
+     "kind": "podcast",
+     "dur": 3983
+    },
+    {
+     "id": "wS6pAP8jNqY",
+     "title": "FITELVEN 2025: Futuro en tu celular 🚀 con JhonSnacks y Juan Sofa | Vacílate Esto Podcast",
+     "date": "2025-09-25T18:05:24Z",
+     "kind": "podcast",
+     "dur": 2700
+    },
+    {
+     "id": "IlZ_G2xG2oo",
+     "title": "Vinotinto: la ilusión detrás del marketing | Vacílate Esto Marketing Edition",
+     "date": "2025-09-19T00:36:12Z",
+     "kind": "podcast",
+     "dur": 3082
+    },
+    {
+     "id": "wyvHQFLP8D4",
+     "title": "¿Instagram cambió el mundo? 🌎 con JuanSofa y JhonSnacks | Vacílate Esto Marketing Edition",
+     "date": "2025-09-03T21:09:13Z",
+     "kind": "podcast",
+     "dur": 3286
+    },
+    {
+     "id": "PxKG2pfwr1c",
+     "title": "Fin del funnel lineal: Cómo la generación Z compra hoy | Vacílate Esto Marketing Edition",
+     "date": "2025-08-08T16:15:02Z",
+     "kind": "podcast",
+     "dur": 3267
+    },
+    {
+     "id": "KY_L23LFtKY",
+     "title": "Super Bowl LIX: Récords, Negocios y el Show Más Grande del Año | Vacílate Esto Marketing Edition",
+     "date": "2025-02-13T22:26:56Z",
+     "kind": "podcast",
+     "dur": 3568
+    },
+    {
+     "id": "xTH7mfM8kI8",
+     "title": "Liderazgo publicitario: Bobby Coimbra y el Arte de la persuación | Vacílate Esto Marketing Edition",
+     "date": "2025-01-23T21:00:06Z",
+     "kind": "podcast",
+     "dur": 3174
+    },
+    {
+     "id": "nUSVOXl37jQ",
+     "title": "TENDENCIAS de MARKETING 2025: ¿Qué viene? 📈🤖 | Vacílate Esto Marketing Edition",
+     "date": "2024-12-16T23:37:00Z",
+     "kind": "podcast",
+     "dur": 3250
+    },
+    {
+     "id": "qdQ-MKzCUOY",
+     "title": "¿A la gente le gusta la publicidad? 🤔📢 | Vacílate Esto Marketing Edition | EP 141",
+     "date": "2024-10-11T14:53:15Z",
+     "kind": "podcast",
+     "dur": 3728
+    },
+    {
+     "id": "wXl3VrUFt6s",
+     "title": "¿Por qué los contenidos virales están cambiando? 🧐 | Vacílate Esto Marketing Edition",
+     "date": "2024-09-23T18:42:36Z",
+     "kind": "podcast",
+     "dur": 2963
+    },
+    {
+     "id": "8UFsXH5cPPk",
+     "title": "¿Tiktok destronó a Youtube? Y formas de vida de la generación Z | Vacílate Esto Marketing Edition",
+     "date": "2024-08-30T23:17:34Z",
+     "kind": "podcast",
+     "dur": 3504
+    },
+    {
+     "id": "st8fIEezsBo",
+     "title": "Contenido con propósito ¿honestidad u oportunismo? ft. Junior Show | Vacílate Esto Marketing Edition",
+     "date": "2024-06-28T21:20:13Z",
+     "kind": "podcast",
+     "dur": 3876
+    },
+    {
+     "id": "JFLjujQca_Q",
+     "title": "Competencia por atención: qué se consume en un mundo de estímulos | Vacílate Esto Marketing Edition",
+     "date": "2024-06-21T23:10:37Z",
+     "kind": "podcast",
+     "dur": 3874
+    },
+    {
+     "id": "XIQgu-NfN2w",
+     "title": "RECOMPENSA POR ATENCIÓN | Vacílate Esto Marketing Edition | EP121",
+     "date": "2024-04-26T20:49:34Z",
+     "kind": "podcast",
+     "dur": 3013
+    },
+    {
+     "id": "t34-55VYU5c",
+     "title": "Los in and outs del mundo digital con Marjori Haddad | Vacílate Esto Marketing Edition",
+     "date": "2024-03-14T22:10:06Z",
+     "kind": "podcast",
+     "dur": 2980
+    },
+    {
+     "id": "naP5KWPPTwk",
+     "title": "Super bowl 2024: aciertos y desaciertos | Vacílate Esto Marketing Edition | EP115",
+     "date": "2024-02-16T14:58:38Z",
+     "kind": "podcast",
+     "dur": 3040
+    }
+   ]
+  },
+  "Pelotica de Goma": {
+   "listId": "PLX-JqRpCPFbY",
+   "complete": true,
+   "listed": 72,
+   "total": 70,
+   "fichaIds": [],
+   "videos": [
+    {
+     "id": "i5dAKQtDBgs",
+     "title": "GRAN FINAL | Pelotica de Goma Vacílate Esto ⚾, ¡Conocemos al Campeón del 4to Split!",
+     "date": "2026-09-27T20:55:33Z",
+     "kind": "podcast",
+     "dur": 22025
+    },
+    {
+     "id": "Wpo2onz9Trg",
+     "title": "Séptima Jornada | Pelotica de Goma Vacílate Esto ⚾, Se busca al campeón...",
+     "date": "2026-09-27T08:24:36Z",
+     "kind": "podcast",
+     "dur": 14179
+    },
+    {
+     "id": "dUawp5IHSkE",
+     "title": "Sexta Jornada | Pelotica de Goma Vacílate Esto ⚾, A un paso de la gloria...",
+     "date": "2026-09-20T20:07:54Z",
+     "kind": "podcast",
+     "dur": 14684
+    },
+    {
+     "id": "cIJWiz3-Uik",
+     "title": "Quinta Jornada Parte IV | Pelotica de Goma Vacílate Esto ⚾, ¡Se aprieta la clasificación!",
+     "date": "2026-09-19T19:39:36Z",
+     "kind": "podcast",
+     "dur": 8063
+    },
+    {
+     "id": "XdxCjMQPT-g",
+     "title": "Quinta Jornada Parte III | Pelotica de Goma Vacílate Esto ⚾, ¡Se aprieta la clasificación!",
+     "date": "2026-09-19T17:09:23Z",
+     "kind": "podcast",
+     "dur": 247
+    },
+    {
+     "id": "wed9lB9y5cA",
+     "title": "Quinta Jornada Parte II | Pelotica de Goma Vacílate Esto ⚾, ¡Se aprieta la clasificación!",
+     "date": "2026-09-19T16:53:43Z",
+     "kind": "podcast",
+     "dur": 304
+    },
+    {
+     "id": "FaEN9YPHYbM",
+     "title": "Quinta Jornada Parte I | Pelotica de Goma Vacílate Esto ⚾, ¡Se aprieta la clasificación!",
+     "date": "2026-09-19T16:40:47Z",
+     "kind": "podcast",
+     "dur": 2759
+    },
+    {
+     "id": "ftjVZQhzDWU",
+     "title": "Cuarta Jornada | Pelotica de Goma Vacílate Esto ⚾, Llegamos a la mitad del torneo...",
+     "date": "2026-09-13T20:00:13Z",
+     "kind": "podcast",
+     "dur": 13700
+    },
+    {
+     "id": "mux_H2hkRFk",
+     "title": "Tercera Jornada II | Pelotica de Goma Vacílate Esto ⚾, ¡Lluvia de golpeos y sorpresas en la Arena!",
+     "date": "2026-09-13T07:49:51Z",
+     "kind": "podcast",
+     "dur": 6396
+    },
+    {
+     "id": "KNQ-7-Xwj1s",
+     "title": "Tercera Jornada I | Pelotica de Goma Vacílate Esto ⚾, ¡Lluvia de golpeos y sorpresas en la Arena!",
+     "date": "2026-09-13T05:56:43Z",
+     "kind": "podcast",
+     "dur": 6480
+    },
+    {
+     "id": "HfObpWMzgZY",
+     "title": "Segunda Jornada | Pelotica de Goma Vacílate Esto ⚾, Las rivalidades empiezan a calentarse...",
+     "date": "2026-09-07T08:12:30Z",
+     "kind": "podcast",
+     "dur": 13306
+    },
+    {
+     "id": "zoJ7VMM9MCk",
+     "title": "Primera Jornada | Pelotica de Goma Vacílate Esto ⚾, Comenzó el torneo con más hype de Venezuela...",
+     "date": "2026-09-06T09:26:14Z",
+     "kind": "podcast",
+     "dur": 14099
+    },
+    {
+     "id": "fu0U76eZD9M",
+     "title": "PARE O NONE PELOTICA DE GOMA RUMBO AL 4TO SPLIT",
+     "date": "2026-08-28T08:51:06Z",
+     "kind": "podcast",
+     "dur": 4443
+    },
+    {
+     "id": "VVgwSgCx0QE",
+     "title": "PARE O NONE PELOTICA DE GOMA RUMBO AL 4TO SPLIT",
+     "date": "2026-08-28T07:28:32Z",
+     "kind": "podcast",
+     "dur": 1359
+    },
+    {
+     "id": "Rnc2q9svixs",
+     "title": "LIVE DIA MUNDIA DE LA PELOTICA DE GOMA",
+     "date": "2026-01-28T08:44:02Z",
+     "kind": "podcast",
+     "dur": 4762
+    },
+    {
+     "id": "RvRdnYzPUzY",
+     "title": "LIVE DIA MUNDIA DE LA PELOTICA DE GOMA",
+     "date": "2026-01-27T19:23:29Z",
+     "kind": "podcast",
+     "dur": 351
+    },
+    {
+     "id": "EAXqIYTIiE8",
+     "title": "Día Mundial de la Pelotica de Goma",
+     "date": "2026-01-27T14:32:26Z",
+     "kind": "short",
+     "dur": 57
+    },
+    {
+     "id": "PUteAyanBTI",
+     "title": "OCTAVA JORNADA PELOTICA DE GOMA",
+     "date": "2025-10-05T20:57:55Z",
+     "kind": "podcast",
+     "dur": 23500
+    },
+    {
+     "id": "G1FSo9DxfY8",
+     "title": "OCTAVA JORNADA PELOTICA DE GOMA",
+     "date": "2025-10-05T14:07:45Z",
+     "kind": "podcast",
+     "dur": 613
+    },
+    {
+     "id": "nPWxzCCWpqg",
+     "title": "OCTAVA JORNADA PELOTICA DE GOMA",
+     "date": "2025-10-05T14:00:45Z",
+     "kind": "short",
+     "dur": 5
+    },
+    {
+     "id": "KuOA69PIDOs",
+     "title": "SEPTIMA JORNADA PELOTICA DE GOMA",
+     "date": "2025-10-04T18:17:39Z",
+     "kind": "podcast",
+     "dur": 14533
+    },
+    {
+     "id": "DVWXPUD-ccU",
+     "title": "Cuarta Chivera Pelotica de Goma",
+     "date": "2025-10-03T14:07:40Z",
+     "kind": "podcast",
+     "dur": 6717
+    },
+    {
+     "id": "HUi8xSsp_-g",
+     "title": "SEXTA JORNADA PELOTICA DE GOMA",
+     "date": "2025-09-28T19:04:52Z",
+     "kind": "podcast",
+     "dur": 17206
+    },
+    {
+     "id": "RTDU2VwOPwA",
+     "title": "SEXTA JORNADA PELOTICA DE GOMA",
+     "date": "2025-09-28T13:15:17Z",
+     "kind": "short",
+     "dur": 4
+    }
+   ]
+  },
+  "Vacílate El Mundial": {
+   "listId": "PL3uNMsYzAo1iDxBUWu4Bhj2n8cr-MUbVA",
+   "complete": true,
+   "listed": 77,
+   "total": 46,
+   "fichaIds": [
+    "YVlRL5Oi9bc"
+   ],
+   "videos": [
+    {
+     "id": "aiR61yuFCCs",
+     "title": "¿Champions League o Mundial de Clubes? 🤔⚽️",
+     "date": "2026-08-17T22:30:02Z",
+     "kind": "short",
+     "dur": 36
+    },
+    {
+     "id": "z-LyNhHb-ak",
+     "title": "La verdad detrás de las entrevistas del mundial con Manu Gutiérrez l Vacílate Esto Podcast",
+     "date": "2026-08-13T14:14:58Z",
+     "kind": "podcast",
+     "dur": 4345
+    },
+    {
+     "id": "hxibTm67bCw",
+     "title": "¿Portugal fue la gran decepción del Mundial? 🇵🇹⚽️",
+     "date": "2026-08-12T23:00:35Z",
+     "kind": "short",
+     "dur": 38
+    },
+    {
+     "id": "7rRIDcBZD98",
+     "title": "El sueño de Manu Gutiérrez",
+     "date": "2026-08-10T20:10:14Z",
+     "kind": "short",
+     "dur": 95
+    },
+    {
+     "id": "dXVAfkv1-24",
+     "title": "Coincidencias del Mundial",
+     "date": "2026-08-06T19:30:02Z",
+     "kind": "short",
+     "dur": 56
+    },
+    {
+     "id": "9z9HVVQo2TE",
+     "title": "Lo que NADIE te cuenta de vivir el Mundial desde adentro desde Houston | Vacílate el Fútbol EP. 3",
+     "date": "2026-08-06T18:00:01Z",
+     "kind": "podcast",
+     "dur": 3108
+    },
+    {
+     "id": "lHRmgPNEHec",
+     "title": "De despedido a Campeón Mundial",
+     "date": "2026-08-05T20:10:02Z",
+     "kind": "short",
+     "dur": 67
+    },
+    {
+     "id": "UQ7MTYIgSVs",
+     "title": "La tecnología en las transmisiones del mundial",
+     "date": "2026-08-02T09:30:13Z",
+     "kind": "short",
+     "dur": 58
+    },
+    {
+     "id": "SZyjrmvPyh0",
+     "title": "Furor del Mundial",
+     "date": "2026-08-01T21:30:23Z",
+     "kind": "short",
+     "dur": 34
+    },
+    {
+     "id": "ZHMZJT9PJ2g",
+     "title": "¿Vale la pena ir a un Mundial?",
+     "date": "2026-07-31T19:52:15Z",
+     "kind": "short",
+     "dur": 57
+    },
+    {
+     "id": "Q_5j0wNu7Yg",
+     "title": "Rompiendo Récords",
+     "date": "2026-07-30T18:00:01Z",
+     "kind": "short",
+     "dur": 40
+    },
+    {
+     "id": "q0yNmB_KZRk",
+     "title": "Top mejores Atajadas del Mundial",
+     "date": "2026-07-28T19:18:48Z",
+     "kind": "short",
+     "dur": 52
+    },
+    {
+     "id": "PRkAF5NJuLM",
+     "title": "Drakar Noruego",
+     "date": "2026-07-25T18:00:10Z",
+     "kind": "short",
+     "dur": 65
+    },
+    {
+     "id": "PE1o85OPRUI",
+     "title": "Top Mejores Goles del Mundial",
+     "date": "2026-07-20T22:00:02Z",
+     "kind": "short",
+     "dur": 73
+    },
+    {
+     "id": "525IgpmYPwk",
+     "title": "Fútbol y Servicio Publicó",
+     "date": "2026-07-12T19:30:14Z",
+     "kind": "short",
+     "dur": 56
+    },
+    {
+     "id": "ctjIO6495p4",
+     "title": "¡La locura del Mundial no se compara con nada! 🔥🌎",
+     "date": "2026-06-22T22:30:35Z",
+     "kind": "short",
+     "dur": 29
+    },
+    {
+     "id": "_wEAvCogbms",
+     "title": "Así hemos vivido La Copa Mundial de Fifa 2026.",
+     "date": "2026-06-22T16:05:55Z",
+     "kind": "short",
+     "dur": 37
+    },
+    {
+     "id": "dpq0WU2lpcQ",
+     "title": "La huella verde de El Mundial",
+     "date": "2026-06-20T16:04:07Z",
+     "kind": "short",
+     "dur": 72
+    },
+    {
+     "id": "vv5s7Geb2Ik",
+     "title": "Un empate 1-1 que no se celebra, pero que se vacila completo. 😅🇵🇹 vs 🇨🇩",
+     "date": "2026-06-17T23:19:40Z",
+     "kind": "podcast",
+     "dur": 181
+    },
+    {
+     "id": "NpNzksqWn5c",
+     "title": "🚨 ¡LA TENSIÓN SE SIENTE EN EL AIRE! 🚨",
+     "date": "2026-06-17T17:18:44Z",
+     "kind": "short",
+     "dur": 123
+    },
+    {
+     "id": "r6r_C1fYKEM",
+     "title": "🇵🇹 ¡La locura portuguesa se apoderó de Houston! 💥",
+     "date": "2026-06-17T14:49:26Z",
+     "kind": "short",
+     "dur": 50
+    },
+    {
+     "id": "OvAXVu8CoFQ",
+     "title": "Día en Houston",
+     "date": "2026-06-16T00:00:33Z",
+     "kind": "short",
+     "dur": 46
+    },
+    {
+     "id": "Xep97Dny45Y",
+     "title": "Comenzó la fiebre mundialista",
+     "date": "2026-06-15T21:37:26Z",
+     "kind": "short",
+     "dur": 39
+    },
+    {
+     "id": "T3Vw9hPu7O8",
+     "title": "Vivimos el primer partido del Mundial desde las gradas y el ambiente fue una completa locura.",
+     "date": "2026-06-13T22:04:26Z",
+     "kind": "short",
+     "dur": 96
+    }
+   ]
+  },
+  "Vacílate Esto - Promos": {
+   "listId": "PL3uNMsYzAo1gIEs1IPSIEVyQGjuzRVHUb",
+   "complete": true,
+   "listed": 48,
+   "total": 47,
+   "fichaIds": [],
+   "videos": [
+    {
+     "id": "x4CFdwMLvCs",
+     "title": "En Los Nevados todo el mundo te dice bienvenidos",
+     "date": "2026-12-19T22:00:16Z",
+     "kind": "short",
+     "dur": 36
+    },
+    {
+     "id": "XYdTEQojI3g",
+     "title": "Cocina de cercanía porque todo queda lejos",
+     "date": "2026-12-19T16:00:29Z",
+     "kind": "short",
+     "dur": 43
+    },
+    {
+     "id": "P2lwvGnAais",
+     "title": "La carretera que el pueblo tardó 16 años en hacer",
+     "date": "2026-12-18T22:00:01Z",
+     "kind": "short",
+     "dur": 52
+    },
+    {
+     "id": "RPh5ZtRg_Z0",
+     "title": "¿Tendencia o lo que el automercado quiere venderte?",
+     "date": "2026-12-18T16:00:13Z",
+     "kind": "short",
+     "dur": 40
+    },
+    {
+     "id": "41he7UGAPGc",
+     "title": "Lo que antes se botaba, ahora es un plato",
+     "date": "2026-12-17T22:00:05Z",
+     "kind": "short",
+     "dur": 30
+    },
+    {
+     "id": "g0g_YDoM5g0",
+     "title": "¿Estas montañas eran una corona de hielo?",
+     "date": "2026-12-17T16:00:08Z",
+     "kind": "short",
+     "dur": 30
+    },
+    {
+     "id": "1uoV9QEQkl4",
+     "title": "El cuento de la ostra: ¿origen o show?",
+     "date": "2026-12-16T22:00:09Z",
+     "kind": "short",
+     "dur": 30
+    },
+    {
+     "id": "ibI1UwludN0",
+     "title": "Ante la laguna no se grita ni se silba",
+     "date": "2026-12-16T16:00:16Z",
+     "kind": "short",
+     "dur": 33
+    },
+    {
+     "id": "LI3OIFIYJg0",
+     "title": "Siembran papa en laderas casi verticales",
+     "date": "2026-12-15T22:00:33Z",
+     "kind": "short",
+     "dur": 36
+    },
+    {
+     "id": "qcQPXhQosPA",
+     "title": "Si tardas más de un minuto leyendo la etiqueta, descártalo",
+     "date": "2026-12-15T16:00:17Z",
+     "kind": "short",
+     "dur": 52
+    },
+    {
+     "id": "_mweNayCYlg",
+     "title": "¿Frozen en Mérida? Los hombres de hielo de Los Nevados",
+     "date": "2026-12-14T22:00:28Z",
+     "kind": "short",
+     "dur": 55
+    },
+    {
+     "id": "Vz0NFz6OO0M",
+     "title": "¿Pan de jamón en forma de roll: sí o no?",
+     "date": "2026-12-14T16:00:25Z",
+     "kind": "short",
+     "dur": 57
+    },
+    {
+     "id": "_80Qt_AqBBA",
+     "title": "¡Activa las notificaciones 📢!",
+     "date": "2026-12-10T17:38:30Z",
+     "kind": "short",
+     "dur": 31
+    },
+    {
+     "id": "AF1vTITJPF0",
+     "title": "Juega ya Vacílalo",
+     "date": "2026-11-30T15:52:22Z",
+     "kind": "short",
+     "dur": 59
+    },
+    {
+     "id": "y4H6O71zj5I",
+     "title": "LLEGÓ VACÍLALO EL JUEGO",
+     "date": "2026-11-09T22:30:00Z",
+     "kind": "short",
+     "dur": 57
+    },
+    {
+     "id": "C7KgGmmggh4",
+     "title": "Se viene episodio con Domingo Mondongo",
+     "date": "2026-10-28T22:17:40Z",
+     "kind": "short",
+     "dur": 47
+    },
+    {
+     "id": "SCAS6-_fewI",
+     "title": "Se viene Pico Bolívar",
+     "date": "2026-10-28T18:58:18Z",
+     "kind": "short",
+     "dur": 55
+    },
+    {
+     "id": "qmJz_oOOpWk",
+     "title": "Se viene la próxima cumbre 🔥",
+     "date": "2026-10-23T22:52:09Z",
+     "kind": "short",
+     "dur": 19
+    },
+    {
+     "id": "uyZ7RsrzV-c",
+     "title": "Un episodio imperdible con Marjori Haddad",
+     "date": "2026-10-16T16:48:21Z",
+     "kind": "short",
+     "dur": 41
+    },
+    {
+     "id": "WbJVP3_I_P4",
+     "title": "Un episodio muy emotivo con Armando Poyo",
+     "date": "2026-10-05T21:19:32Z",
+     "kind": "short",
+     "dur": 26
+    },
+    {
+     "id": "RQkQABdovNA",
+     "title": "Vacílalo y recuérdate",
+     "date": "2026-09-09T20:03:47Z",
+     "kind": "short",
+     "dur": 57
+    },
+    {
+     "id": "kkXDlgII-PM",
+     "title": "Recuérdalo y Vacílalo",
+     "date": "2026-09-02T17:06:26Z",
+     "kind": "short",
+     "dur": 55
+    },
+    {
+     "id": "sKfr0mTyg9U",
+     "title": "Ana María Simón Vaciló con nosotros",
+     "date": "2026-08-28T22:41:07Z",
+     "kind": "short",
+     "dur": 37
+    },
+    {
+     "id": "UregE-Ow-Mg",
+     "title": "Tributo a Tío Simón parte II ya disponible",
+     "date": "2026-05-22T00:19:18Z",
+     "kind": "short",
+     "dur": 26
+    }
+   ]
+  },
+  "Vacílate Esto Podcast en la Cumbre": {
+   "listId": "PL3uNMsYzAo1jMSwesgCCuGVUbFBgcb8wA",
+   "complete": true,
+   "listed": 14,
+   "total": 13,
+   "fichaIds": [],
+   "videos": [
+    {
+     "id": "tQYFVCCwl0w",
+     "title": "¿Quién subió el busto de Bolívar al Pico Bolívar? | Podcast en la Cumbre",
+     "date": "2026-12-21T02:00:09Z",
+     "kind": "podcast",
+     "dur": 3499
+    },
+    {
+     "id": "x4CFdwMLvCs",
+     "title": "En Los Nevados todo el mundo te dice bienvenidos",
+     "date": "2026-12-19T22:00:16Z",
+     "kind": "short",
+     "dur": 36
+    },
+    {
+     "id": "XYdTEQojI3g",
+     "title": "Cocina de cercanía porque todo queda lejos",
+     "date": "2026-12-19T16:00:29Z",
+     "kind": "short",
+     "dur": 43
+    },
+    {
+     "id": "P2lwvGnAais",
+     "title": "La carretera que el pueblo tardó 16 años en hacer",
+     "date": "2026-12-18T22:00:01Z",
+     "kind": "short",
+     "dur": 52
+    },
+    {
+     "id": "g0g_YDoM5g0",
+     "title": "¿Estas montañas eran una corona de hielo?",
+     "date": "2026-12-17T16:00:08Z",
+     "kind": "short",
+     "dur": 30
+    },
+    {
+     "id": "ibI1UwludN0",
+     "title": "Ante la laguna no se grita ni se silba",
+     "date": "2026-12-16T16:00:16Z",
+     "kind": "short",
+     "dur": 33
+    },
+    {
+     "id": "LI3OIFIYJg0",
+     "title": "Siembran papa en laderas casi verticales",
+     "date": "2026-12-15T22:00:33Z",
+     "kind": "short",
+     "dur": 36
+    },
+    {
+     "id": "_mweNayCYlg",
+     "title": "¿Frozen en Mérida? Los hombres de hielo de Los Nevados",
+     "date": "2026-12-14T22:00:28Z",
+     "kind": "short",
+     "dur": 55
+    },
+    {
+     "id": "hOwcm-IWnvc",
+     "title": "Así se vive en Los Nevados: El pueblo más aislado y mágico de Mérida | Vacílate Esto Podcast",
+     "date": "2026-12-10T23:00:10Z",
+     "kind": "podcast",
+     "dur": 2473
+    },
+    {
+     "id": "NZWSKJvOdXg",
+     "title": "RORAIMA: 2.000 MILLONES de años de ancestralidad con JuanSofa y JhonSnacks | Podcast En La Cumbre",
+     "date": "2025-11-24T03:00:23Z",
+     "kind": "podcast",
+     "dur": 3689
+    },
+    {
+     "id": "Li-sNt_pn20",
+     "title": "Naiguatá: Voces desde la cima ⛰️ con JuanSofa y JhonSnacks | Vacílate esto podcast",
+     "date": "2025-08-27T20:00:12Z",
+     "kind": "podcast",
+     "dur": 4538
+    },
+    {
+     "id": "qARtswIXYDY",
+     "title": "PODCAST EN LA CUMBRE - NAIGUATÁ | Vacílate Esto Podcast #shorts #shortvideo #short #fyp",
+     "date": "2025-08-23T06:00:41Z",
+     "kind": "short",
+     "dur": 57
+    },
+    {
+     "id": "NdrcKpsD0UU",
+     "title": "Podcast en la cumbre: Naiguatá Ep 1 ⛰️ con JuanSofa y JhonSnacks | Vacílate esto podcast",
+     "date": "2025-08-21T00:24:03Z",
+     "kind": "podcast",
+     "dur": 4150
+    }
+   ]
+  },
+  "Vacílate Esto Comiendo": {
+   "listId": "PL3uNMsYzAo1hPMCjVeGlQY2SIh9pE3nDp",
+   "complete": true,
+   "listed": 27,
+   "total": 25,
+   "fichaIds": [],
+   "videos": [
+    {
+     "id": "7YOnt65jo6g",
+     "title": "La magia del brisket venezolano",
+     "date": "2026-09-26T01:03:47Z",
+     "kind": "short",
+     "dur": 114
+    },
+    {
+     "id": "q7iQ9isdDZ0",
+     "title": "4ta parada Interestellar BBQ - Ruta del BBQ",
+     "date": "2026-09-16T15:16:01Z",
+     "kind": "short",
+     "dur": 144
+    },
+    {
+     "id": "IyLCDVPprT0",
+     "title": "Vacilamos en Pinkerton BBQ",
+     "date": "2026-09-04T17:18:23Z",
+     "kind": "short",
+     "dur": 158
+    },
+    {
+     "id": "tI4235YnfD4",
+     "title": "2Da Parada en nuestra Ruta del BBQ",
+     "date": "2026-08-27T15:38:32Z",
+     "kind": "short",
+     "dur": 35
+    },
+    {
+     "id": "lT5oyPdurPM",
+     "title": "The Pitt Room - Ruta BBQ",
+     "date": "2026-08-21T21:21:31Z",
+     "kind": "podcast",
+     "dur": 181
+    },
+    {
+     "id": "mAoFchUKlIk",
+     "title": "Se busca el mejor BBQ de Houston...",
+     "date": "2026-08-19T19:21:41Z",
+     "kind": "short",
+     "dur": 38
+    },
+    {
+     "id": "xUN9lJ3ojC8",
+     "title": "¡Se busca el mejor BBQ de Texas! 🍖🇺🇸",
+     "date": "2026-06-22T23:45:37Z",
+     "kind": "short",
+     "dur": 42
+    },
+    {
+     "id": "Rhnn5pQmNM8",
+     "title": "La ruta del BBQ EP1",
+     "date": "2026-06-20T21:30:10Z",
+     "kind": "podcast",
+     "dur": 181
+    },
+    {
+     "id": "cGyY2GVBH-E",
+     "title": "¡Se viene algo grande y muy ahumado! 🔥",
+     "date": "2026-06-16T19:30:23Z",
+     "kind": "short",
+     "dur": 26
+    },
+    {
+     "id": "EVcRxFSKmfo",
+     "title": "De la panadería moderna a la ancestral en Fevipan2025 |JhonSnacks y Juan Sofa| Vacílate Esto Podcast",
+     "date": "2025-10-10T18:38:26Z",
+     "kind": "podcast",
+     "dur": 2550
+    },
+    {
+     "id": "1c34-I2MFMo",
+     "title": "🥇 Gran Final: Desayuno Andino 🏔️ vs Llanero 🐂 vs Occidental 🌄 | Vacílate Esto Podcast",
+     "date": "2025-09-19T00:38:34Z",
+     "kind": "podcast",
+     "dur": 590
+    },
+    {
+     "id": "rqCHvcCaLyI",
+     "title": "Desayuno Llanero vs Amazónico | Con JhonSnacks y JuanSofa | Vacílate Esto Podcast",
+     "date": "2025-09-18T15:41:39Z",
+     "kind": "podcast",
+     "dur": 1087
+    },
+    {
+     "id": "euHZSilTx7s",
+     "title": "Desayunos Venezolanos: Central vs Occidental | Con JhonSnacks y JuanSofa | Vacílate Esto Podcast",
+     "date": "2025-09-17T16:17:01Z",
+     "kind": "podcast",
+     "dur": 827
+    },
+    {
+     "id": "CtM6TZZ3QH8",
+     "title": "Desayuno venezolano ¿Arepa Reina Pepiada?😂 | JuanSofa y JhonSnacks | Vacílate Esto Podcast",
+     "date": "2025-09-15T23:33:00Z",
+     "kind": "podcast",
+     "dur": 1056
+    },
+    {
+     "id": "khLfazvrvzA",
+     "title": "Último Episodio de la Ruta del Ramen | Ajisen Ramen | JuanSofa & JhonSnacks Ft. Jose Monsalves",
+     "date": "2025-04-09T23:00:06Z",
+     "kind": "podcast",
+     "dur": 1948
+    },
+    {
+     "id": "lowmdtJGxYg",
+     "title": "Ramen Bar en Caracas 🍜 | Ruta del Ramen Ep.9 🎙️ | JuanSofa & JhonSnacks",
+     "date": "2025-03-25T22:30:06Z",
+     "kind": "podcast",
+     "dur": 1298
+    },
+    {
+     "id": "KjWgA8DJfWU",
+     "title": "El futuro de la gastronomía: inteligencia artificial, marketing y experiencias únicas",
+     "date": "2025-01-30T21:42:01Z",
+     "kind": "podcast",
+     "dur": 1128
+    },
+    {
+     "id": "3LMk_9LwRwM",
+     "title": "NORANEKO: El MEJOR RAMEN de VENEZUELA 🍜✨ | JuanSofa & JhonSnacks | Vacílate Esto Comiendo | EP 8",
+     "date": "2025-01-23T14:15:10Z",
+     "kind": "podcast",
+     "dur": 283
+    },
+    {
+     "id": "uv6XIeeCBsk",
+     "title": "El RAMEN MÁS INCREÍBLE en la SELVA de PARIA 🌿🍜 |JuanSofa & JhonSnacks| Vacílate Esto Comiendo | EP 7",
+     "date": "2025-01-21T21:18:55Z",
+     "kind": "podcast",
+     "dur": 254
+    },
+    {
+     "id": "wnZR3j_kIsY",
+     "title": "Itto y su RAMEN ÚNICO en SANTA ROSA 🍜✨ | JuanSofa & JhonSnacks | Vacílate Esto Comiendo | EP 6",
+     "date": "2025-01-21T21:18:51Z",
+     "kind": "podcast",
+     "dur": 264
+    },
+    {
+     "id": "-wSCD2DDHI8",
+     "title": "Taiko: La esencia JAPONESA en CARACAS 🍜🇯🇵 | JuanSofa & JhonSnacks | Vacílate Esto Comiendo | EP 5",
+     "date": "2025-01-21T21:18:47Z",
+     "kind": "podcast",
+     "dur": 339
+    },
+    {
+     "id": "-S3-JGQl088",
+     "title": "El mejor ramen de Caracas: Omono 🍜🔥 | JuanSofa & JhonSnacks | Vacílate Esto Podcast | EP 4",
+     "date": "2025-01-21T21:18:42Z",
+     "kind": "podcast",
+     "dur": 226
+    },
+    {
+     "id": "W12UGqUA4ts",
+     "title": "TONKOTSU en CARACAS: Descubre Ávila Tei 🍜🇯🇵 | JuanSofa & JhonSnacks | Vacílate Esto Podcast | EP 3",
+     "date": "2025-01-21T21:18:39Z",
+     "kind": "podcast",
+     "dur": 242
+    },
+    {
+     "id": "K6f1fHsqgg8",
+     "title": "Ruta del Ramen en Caracas 🍜🔥 | JuanSofa & JhonSnacks | Vacílate Esto Comiendo | EP 1",
+     "date": "2025-01-21T21:18:28Z",
+     "kind": "podcast",
+     "dur": 250
+    }
+   ]
+  },
+  "Vacílate Esto - Streaming": {
+   "listId": "PL3uNMsYzAo1jnCwMt9isFW8Vb2DIWAd-n",
+   "complete": true,
+   "listed": 14,
+   "total": 14,
+   "fichaIds": [],
+   "videos": [
+    {
+     "id": "OCoDbK1Ldp4",
+     "title": "24 OCT | Streaming: Delivery unboxing - Calendario de Adviento de Ibai - Padre e hijo en los Lakers",
+     "date": "2024-10-25T09:31:02Z",
+     "kind": "podcast",
+     "dur": 5082
+    },
+    {
+     "id": "7JD9Ki6wwwY",
+     "title": "23 OCT | Streaming: Probamos dulces venezolanos - Veneka viral - ¿Cuánto pagarías por una pelota?",
+     "date": "2024-10-24T09:47:44Z",
+     "kind": "podcast",
+     "dur": 5253
+    },
+    {
+     "id": "Bi8FjGJtgc8",
+     "title": "22 OCT | Streaming: El Juego del Madrid - ¿Vinicius o Messi?  - Mejores aerolíneas del mundo -",
+     "date": "2024-10-23T10:36:22Z",
+     "kind": "podcast",
+     "dur": 6013
+    },
+    {
+     "id": "AJIl5B0HQbo",
+     "title": "21 OCT | Streaming: ¿Juan y Jhon son salseros? - Bad Bunny y Messi - Reconociendo zonas de Caracas",
+     "date": "2024-10-22T09:28:24Z",
+     "kind": "podcast",
+     "dur": 5208
+    },
+    {
+     "id": "sBTo367JcRE",
+     "title": "16 OCT | Streaming: Jhon juega FIFA por primera vez e hicimos reto de cachetadas y fajitas",
+     "date": "2024-10-17T09:37:01Z",
+     "kind": "podcast",
+     "dur": 5146
+    },
+    {
+     "id": "gXCgHodfewE",
+     "title": "15 OCT | Streaming: Comemos wasabi - Las mejores series de comedia",
+     "date": "2024-10-16T09:28:26Z",
+     "kind": "podcast",
+     "dur": 4702
+    },
+    {
+     "id": "TqwA2vTEHDo",
+     "title": "14 OCT | Streaming: SpaceX - Probamos chimó - ¿Agradecer a Beyoncé?",
+     "date": "2024-10-15T10:09:12Z",
+     "kind": "podcast",
+     "dur": 5341
+    },
+    {
+     "id": "vrlOyTxLigQ",
+     "title": "23 SEP | Streaming: Ronaldo, Ohtani y el mundo está raro",
+     "date": "2024-09-24T09:13:41Z",
+     "kind": "podcast",
+     "dur": 3470
+    },
+    {
+     "id": "yXqqHtJHpLk",
+     "title": "18 SEP | Streaming: Reconociendo zonas de Caracas - Mejores películas de Comedia",
+     "date": "2024-09-19T10:00:47Z",
+     "kind": "podcast",
+     "dur": 4939
+    },
+    {
+     "id": "cOBXAcaUH88",
+     "title": "17 SEP | Streaming: ¿Shakespeare no existió? - Karol G - Jugamos con un huevo",
+     "date": "2024-09-18T09:30:46Z",
+     "kind": "podcast",
+     "dur": 4775
+    },
+    {
+     "id": "ILobVFI-Ayw",
+     "title": "16 SEP | Streaming: Nuestro fin de semana y ¿Qué prefieres... arepa o empanada? - Sprite Challenge",
+     "date": "2024-09-17T10:09:37Z",
+     "kind": "podcast",
+     "dur": 3200
+    },
+    {
+     "id": "OiYX6jUrmLo",
+     "title": "11SEP | Streaming: ¿Juan Gabriel está vivo? Jhon declara su amor ¿adivinas a quién? 😱",
+     "date": "2024-09-12T09:39:10Z",
+     "kind": "podcast",
+     "dur": 4739
+    },
+    {
+     "id": "ROBSqTCt_Tg",
+     "title": "10SEP | Streaming: Remolcaron la moto de Jhon y Juan nos abandonó l Vacílate esto Streaming",
+     "date": "2024-09-11T09:21:18Z",
+     "kind": "podcast",
+     "dur": 2488
+    },
+    {
+     "id": "dRbQrXqrKtg",
+     "title": "9SEP | Streaming: Una nueva ventana",
+     "date": "2024-09-10T10:10:06Z",
+     "kind": "podcast",
+     "dur": 4330
+    }
+   ]
+  },
+  "El Podcast Eterno": {
+   "listId": "PL3uNMsYzAo1glubCL3fXIKgddOFaNv7Tg",
+   "complete": true,
+   "listed": 16,
+   "total": 16,
+   "fichaIds": [],
+   "videos": [
+    {
+     "id": "S7DF9NWt6w8",
+     "title": "A 1 año de El Podcast Eterno I Vacílate Esto Podcast I EP 94",
+     "date": "2023-08-03T16:34:35Z",
+     "kind": "podcast",
+     "dur": 4896
+    },
+    {
+     "id": "IY_teGVnf7c",
+     "title": "Los “unicornios” del entretenimiento, con Luis Carlos Díaz I El Podcast Eterno I EP 36",
+     "date": "2023-01-26T18:06:11Z",
+     "kind": "podcast",
+     "dur": 2708
+    },
+    {
+     "id": "IxsiWyWEpZY",
+     "title": "El periodismo se transforma con Luis Gonzalo Pérez y María Isabel Párraga I El Podcast Eterno",
+     "date": "2022-12-01T17:43:47Z",
+     "kind": "podcast",
+     "dur": 3604
+    },
+    {
+     "id": "8Hh5qtjjGvc",
+     "title": "Diversificar las plataformas y la resistencia al cambio, con Vero Ruiz Del Vizo  I El Podcast Eterno",
+     "date": "2022-11-24T13:55:32Z",
+     "kind": "podcast",
+     "dur": 3217
+    },
+    {
+     "id": "eXk_Cz_HGiE",
+     "title": "No es cuento, es historia feat. Inés Quintero I El Podcast Eterno",
+     "date": "2022-11-03T13:22:10Z",
+     "kind": "podcast",
+     "dur": 3186
+    },
+    {
+     "id": "Ub2b7SxdZ3s",
+     "title": "Lo bueno, lo malo y lo aterrador de la inteligencia artificial con Roberto Matute #ElPodcastEterno",
+     "date": "2022-10-27T13:42:14Z",
+     "kind": "podcast",
+     "dur": 2761
+    },
+    {
+     "id": "_-KANkCELc0",
+     "title": "El caos en la creatividad, con Hensey Vega I El Podcast Eterno",
+     "date": "2022-10-13T14:59:55Z",
+     "kind": "podcast",
+     "dur": 3111
+    },
+    {
+     "id": "HxelSRHUl6M",
+     "title": "Reinventarse a través del tiempo, con Valentina Quintero  I El Podcast Eterno",
+     "date": "2022-09-15T15:40:21Z",
+     "kind": "podcast",
+     "dur": 2609
+    },
+    {
+     "id": "q2Retc1-3WU",
+     "title": "Tiktok e Instagram como plataformas para crear contenido - con Marjori Haddad I El Podcast Eterno",
+     "date": "2022-09-08T14:18:21Z",
+     "kind": "podcast",
+     "dur": 2158
+    },
+    {
+     "id": "EpF5fyF2hp4",
+     "title": "Narrativas Audiovisuales, con Nuno Gomes I El Podcast Eterno",
+     "date": "2022-09-01T16:01:15Z",
+     "kind": "podcast",
+     "dur": 2335
+    },
+    {
+     "id": "9rtBuM1EGdc",
+     "title": "Crónica Popular Audiovisual, con Alí Morales I El Podcast Eterno",
+     "date": "2022-08-25T14:13:10Z",
+     "kind": "podcast",
+     "dur": 2287
+    },
+    {
+     "id": "aZUWqKVSl5c",
+     "title": "Storytelling  con Leonardo Padrón + recomendaciones de Películas y series I El Podcast Eterno",
+     "date": "2022-08-18T18:54:52Z",
+     "kind": "podcast",
+     "dur": 3763
+    },
+    {
+     "id": "_zzvpXLJryE",
+     "title": "El Podcast Eterno  I Vacílate Esto Podcast rompe el récord mundial de trasmisión continua (PARTE IV)",
+     "date": "2022-07-30T11:07:07Z",
+     "kind": "podcast",
+     "dur": 37001
+    },
+    {
+     "id": "QQ0PHDE-rYs",
+     "title": "El Podcast Eterno  IVacílate Esto Podcast rompe el récord mundial de trasmisión continua (PARTE III)",
+     "date": "2022-07-29T18:45:20Z",
+     "kind": "podcast",
+     "dur": 35711
+    },
+    {
+     "id": "nU4O-Ex5tqs",
+     "title": "El Podcast Eterno  I Vacílate Esto Podcast rompe el récord mundial de trasmisión continua (PARTE II)",
+     "date": "2022-07-29T08:49:50Z",
+     "kind": "podcast",
+     "dur": 36766
+    },
+    {
+     "id": "w03pnnz_IM4",
+     "title": "El Podcast Eterno  I Vacílate Esto Podcast rompe el récord mundial de trasmisión continúa",
+     "date": "2022-07-28T22:37:58Z",
+     "kind": "podcast",
+     "dur": 36077
+    }
+   ]
+  },
+  "Vacílate Esto Podcast": {
+   "listId": "PL3uNMsYzAo1hq7TbbZM5zoHyFTdghGHuK",
+   "complete": true,
+   "listed": 71,
+   "total": 67,
+   "fichaIds": [
+    "sWP9ZNbAwzI",
+    "82nODfJ-gss"
+   ],
+   "videos": [
+    {
+     "id": "RPh5ZtRg_Z0",
+     "title": "¿Tendencia o lo que el automercado quiere venderte?",
+     "date": "2026-12-18T16:00:13Z",
+     "kind": "short",
+     "dur": 40
+    },
+    {
+     "id": "41he7UGAPGc",
+     "title": "Lo que antes se botaba, ahora es un plato",
+     "date": "2026-12-17T22:00:05Z",
+     "kind": "short",
+     "dur": 30
+    },
+    {
+     "id": "1uoV9QEQkl4",
+     "title": "El cuento de la ostra: ¿origen o show?",
+     "date": "2026-12-16T22:00:09Z",
+     "kind": "short",
+     "dur": 30
+    },
+    {
+     "id": "qcQPXhQosPA",
+     "title": "Si tardas más de un minuto leyendo la etiqueta, descártalo",
+     "date": "2026-12-15T16:00:17Z",
+     "kind": "short",
+     "dur": 52
+    },
+    {
+     "id": "Vz0NFz6OO0M",
+     "title": "¿Pan de jamón en forma de roll: sí o no?",
+     "date": "2026-12-14T16:00:25Z",
+     "kind": "short",
+     "dur": 57
+    },
+    {
+     "id": "WfOubAe3-Jk",
+     "title": "Los restaurantes de Caracas a los que siempre volvemos | Vacílate Esto Podcast",
+     "date": "2026-11-11T23:00:00Z",
+     "kind": "podcast",
+     "dur": 4551
+    },
+    {
+     "id": "08wYTY3UxZs",
+     "title": "La radiografía del Perro Caliente",
+     "date": "2026-04-23T00:00:52Z",
+     "kind": "podcast",
+     "dur": 4159
+    },
+    {
+     "id": "i40Z7SzfkTo",
+     "title": "Probamos el Café de Amanda Dudamel: ¿Vale la pena tanto Hype? | Vacílate Esto Podcast",
+     "date": "2026-01-15T02:36:16Z",
+     "kind": "podcast",
+     "dur": 5200
+    },
+    {
+     "id": "_w35IG_ZHMw",
+     "title": "2025: ¡El año en que lo VACILAMOS todo!",
+     "date": "2025-12-29T16:01:47Z",
+     "kind": "short",
+     "dur": 126
+    },
+    {
+     "id": "yceBDe5eF_o",
+     "title": "Comunidades ancestrales vs. Digitales: ¿Qué define realmente una comunidad? | Vacílate Esto Podcast",
+     "date": "2025-11-14T22:06:49Z",
+     "kind": "podcast",
+     "dur": 1838
+    },
+    {
+     "id": "O2JeWJQz-gE",
+     "title": "La Realidad de la Integración Humano-IA | Con JhonSnacks y Juan Sofa | Vacílate Esto Podcast",
+     "date": "2025-09-12T21:11:07Z",
+     "kind": "podcast",
+     "dur": 3327
+    },
+    {
+     "id": "AuuG21NkDPc",
+     "title": "PELÍCULAS VENEZOLANAS GALARDONADAS",
+     "date": "2025-01-22T04:30:09Z",
+     "kind": "short",
+     "dur": 86
+    },
+    {
+     "id": "YqyxLV3CuSw",
+     "title": "¿TikTok es una amenaza para EE. UU.? 📱 | Jhon Snacks en Shirley Radio | Vacílate Esto Podcast",
+     "date": "2025-01-20T19:32:11Z",
+     "kind": "podcast",
+     "dur": 1085
+    },
+    {
+     "id": "6CosK76vGuM",
+     "title": "Lo mejor de Vacílate Esto Podcast 2024 🎙️✨ | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2025-01-17T23:42:41Z",
+     "kind": "podcast",
+     "dur": 2837
+    },
+    {
+     "id": "OywLSR5FwPI",
+     "title": "Internet y Educación: ¿Aliados o enemigos? | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2024-12-26T15:00:24Z",
+     "kind": "podcast",
+     "dur": 3429
+    },
+    {
+     "id": "eM7ROD4m7QI",
+     "title": "¿Cómo se vive la Navidad en el mundo? 🎄🌍 | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2024-12-19T22:47:13Z",
+     "kind": "podcast",
+     "dur": 3339
+    },
+    {
+     "id": "AnktaQwBNHg",
+     "title": "Ritmos de vida en el mercado de Río Caribe 🐟🌴 | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2024-12-06T19:59:01Z",
+     "kind": "podcast",
+     "dur": 2600
+    },
+    {
+     "id": "HK22Kh0Nbl8",
+     "title": "SPORTAINTMENT El futuro del entretenimiento deportivo 🎮 |JuanSofa & JhonSnacks|Vacílate Esto Podcast",
+     "date": "2024-11-29T20:07:54Z",
+     "kind": "podcast",
+     "dur": 3523
+    },
+    {
+     "id": "LbBoMlbKS0g",
+     "title": "PARIA TE CAMBIA: Historias desde PLAYA MEDINA 🌴📸 | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2024-11-26T02:02:52Z",
+     "kind": "podcast",
+     "dur": 3635
+    },
+    {
+     "id": "IV0BzFCrJLs",
+     "title": "CRISTIANO RONALDO y MRBEAST: The Beast and the Best 🤯⚽ |JuanSofa & JhonSnacks| Vacílate Esto Podcast",
+     "date": "2024-11-22T18:37:12Z",
+     "kind": "podcast",
+     "dur": 1440
+    },
+    {
+     "id": "tuMqkbIP840",
+     "title": "PARIA TE CAMBIA: Historias desde PLAYA MEDINA 🌴📸 | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2024-11-22T13:50:11Z",
+     "kind": "podcast",
+     "dur": 3706
+    },
+    {
+     "id": "26xje1YYQtw",
+     "title": "¿CÓMO SALIR del BURNOUT creativo? 🏖️✨ | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2024-11-14T23:36:51Z",
+     "kind": "podcast",
+     "dur": 2461
+    },
+    {
+     "id": "0V9nRQqbfao",
+     "title": "Un año del Episodio más aterrador grabado en Paria |JuanSofa & JhonSnacks| Vacílate Esto Podcast",
+     "date": "2024-11-08T16:07:10Z",
+     "kind": "podcast",
+     "dur": 2387
+    },
+    {
+     "id": "iYWPAzMAKsQ",
+     "title": "ESCÁNDALO MASIVO: Puff Daddy y el impacto social 📰🔥 | JuanSofa & JhonSnacks | Vacílate Esto Podcast",
+     "date": "2024-10-26T15:36:41Z",
+     "kind": "podcast",
+     "dur": 3176
+    }
+   ]
+  },
+  "Vacílate Esto - Shorts": {
+   "listId": "PL3uNMsYzAo1iE1a_aY9tY06qTweTyMtvN",
+   "complete": true,
+   "listed": 370,
+   "total": 283,
+   "fichaIds": [
+    "FoZ3ykFxoZU",
+    "MieOKeYoRmE",
+    "T94oTk9cTSg",
+    "WBUdchzLvq8",
+    "tHUa5ipAbag"
+   ],
+   "videos": [
+    {
+     "id": "WU4q8t3b57w",
+     "title": "El Festival más Extraño de Venezuela: ¿Por qué se disfrazan así? #podcast #cultura #tradiciones",
+     "date": "2025-12-28T15:03:27Z",
+     "kind": "short",
+     "dur": 47
+    },
+    {
+     "id": "Mt5Ypl14pDE",
+     "title": "Hicimos el ridículo con las maletas del 31 #podcast",
+     "date": "2025-12-26T14:09:20Z",
+     "kind": "short",
+     "dur": 68
+    },
+    {
+     "id": "K9s5hqjJJQc",
+     "title": "Jingle Bells no es de Navidad (y nos lo ocultaron por años) | Vacílate Esto Podcast",
+     "date": "2025-12-24T13:00:42Z",
+     "kind": "short",
+     "dur": 67
+    },
+    {
+     "id": "1IOQvoBXDV8",
+     "title": "El ritual de los 21 deseos tiene autora venezolana (y casi nadie lo sabe) | Vacílate Esto Podcast",
+     "date": "2025-12-23T14:07:26Z",
+     "kind": "short",
+     "dur": 52
+    },
+    {
+     "id": "itWU1tFxDTI",
+     "title": "¿A quién le pides realmente el 21 de Diciembre? (Historia Oculta) #podcast",
+     "date": "2025-12-21T13:01:26Z",
+     "kind": "short",
+     "dur": 55
+    },
+    {
+     "id": "czFMRLeSzqs",
+     "title": "¡Segunda ronda del día! | Vacílate Esto Podcast",
+     "date": "2025-12-13T16:00:57Z",
+     "kind": "short",
+     "dur": 56
+    },
+    {
+     "id": "uYaiU9e08iA",
+     "title": "¡Sábado de campeonato de comerciales! | Vacílate Esto Podcast",
+     "date": "2025-12-13T13:01:48Z",
+     "kind": "short",
+     "dur": 37
+    },
+    {
+     "id": "TCgf2Gg0jUI",
+     "title": "6to enfrentamiento del día | Vacílate Esto Podcast",
+     "date": "2025-12-12T16:22:12Z",
+     "kind": "short",
+     "dur": 47
+    },
+    {
+     "id": "oEiv6Wu2i7A",
+     "title": "Segundo enfrentamiento del día | Vacílate Esto Podcast",
+     "date": "2025-12-10T20:38:06Z",
+     "kind": "short",
+     "dur": 42
+    },
+    {
+     "id": "OHCPGUaeO_A",
+     "title": "¡Iniciamos los octavos de final del campeonato de comerciales! | Vacílate Esto Podcast",
+     "date": "2025-12-10T18:23:20Z",
+     "kind": "short",
+     "dur": 44
+    },
+    {
+     "id": "FGfyo8e2dsI",
+     "title": "Resultados de la primera ronda del Campeonato de Comerciales | Vacílate Esto Podcast",
+     "date": "2025-12-10T15:24:36Z",
+     "kind": "short",
+     "dur": 135
+    },
+    {
+     "id": "i_L42zfzrrU",
+     "title": "Último enfrentamiento de la primera fase | Vacílate Esto Podcast",
+     "date": "2025-12-09T16:16:43Z",
+     "kind": "short",
+     "dur": 58
+    },
+    {
+     "id": "05oYMjCdLpc",
+     "title": "Guerra de comerciales 14 | Vacílate Esto Podcast",
+     "date": "2025-12-08T16:52:38Z",
+     "kind": "short",
+     "dur": 50
+    },
+    {
+     "id": "DgxCPcN70E4",
+     "title": "Lunes de enfrentamiento de comerciales | Vacílate Esto Podcast",
+     "date": "2025-12-08T15:20:47Z",
+     "kind": "short",
+     "dur": 49
+    },
+    {
+     "id": "0DR9iyn2OrE",
+     "title": "¡Continuamos con el enfrentamiento de comerciales!| Vacílate Esto Podcast",
+     "date": "2025-12-03T18:49:18Z",
+     "kind": "short",
+     "dur": 54
+    },
+    {
+     "id": "jOlbrkvnBBs",
+     "title": "¡Sigue la guerra de comerciales! | Vacílate Esto Podcast",
+     "date": "2025-12-03T14:12:17Z",
+     "kind": "short",
+     "dur": 67
+    },
+    {
+     "id": "9L-gsOInGDE",
+     "title": "Comienza la Guerra de Comerciales | Vacílate Esto Podcast",
+     "date": "2025-12-02T14:10:58Z",
+     "kind": "short",
+     "dur": 107
+    },
+    {
+     "id": "j5XJewEoJJ4",
+     "title": "Recorrido por las gaitas que marcan diciembre | Vacílate Esto Podcast",
+     "date": "2025-11-30T15:01:30Z",
+     "kind": "short",
+     "dur": 91
+    },
+    {
+     "id": "x9C7xOtiEjU",
+     "title": "La historia detrás de la Abuela Kueka | Vacílate Esto Podcast",
+     "date": "2025-11-27T19:54:04Z",
+     "kind": "short",
+     "dur": 127
+    },
+    {
+     "id": "UaJI04idwa8",
+     "title": "Explorando La Catedral en Roraima  | Vacílate Esto Podcast",
+     "date": "2025-11-26T19:08:36Z",
+     "kind": "short",
+     "dur": 57
+    },
+    {
+     "id": "PZnMocDKI3I",
+     "title": "El origen mítico de Roraima que casi nadie conoce | Vacílate Esto Podcast",
+     "date": "2025-11-23T17:27:42Z",
+     "kind": "short",
+     "dur": 48
+    },
+    {
+     "id": "mG07VPREBcQ",
+     "title": "Aprendiendo Truco Venezolano | Vacílate Esto Podcast",
+     "date": "2025-11-19T18:38:08Z",
+     "kind": "short",
+     "dur": 71
+    },
+    {
+     "id": "CieUCmQyoI0",
+     "title": "Roraima, tradición y sabor en cada bocado | Vacílate Esto Podcast",
+     "date": "2025-11-17T20:30:06Z",
+     "kind": "short",
+     "dur": 51
+    },
+    {
+     "id": "TqRafiGOSz4",
+     "title": "El explorador que descubrió 20 especies nuevas | Vacílate Esto Podcast",
+     "date": "2025-11-14T19:25:15Z",
+     "kind": "short",
+     "dur": 93
+    }
+   ]
+  },
+  "Chácharas Efímeras": {
+   "listId": "PL3uNMsYzAo1hRFWBf_QfHAnC5IR_iKz7T",
+   "complete": true,
+   "listed": 10,
+   "total": 10,
+   "fichaIds": [
+    "Z13NjqNVA8o"
+   ],
+   "videos": [
+    {
+     "id": "OZVIO54QIJo",
+     "title": "Chácharas Efímeras | EP53 | ¿Por qué seguimos cuentas en redes? Nuestro TOP",
+     "date": "2021-09-02T23:29:49Z",
+     "kind": "podcast",
+     "dur": 3188
+    },
+    {
+     "id": "TvVDr0r4vK0",
+     "title": "Chácharas Efímeras | EP52 | ¿Podcasts en Netflix?",
+     "date": "2021-08-27T00:00:17Z",
+     "kind": "podcast",
+     "dur": 2334
+    },
+    {
+     "id": "Z13NjqNVA8o",
+     "title": "Chácharas Efímeras | EP51 | ¿Qué podemos aprender de la llegada de Messi al PSG?",
+     "date": "2021-08-20T13:00:14Z",
+     "kind": "podcast",
+     "dur": 2387
+    },
+    {
+     "id": "BlrOaMn1VAA",
+     "title": "Chácharas Efímeras | EP50 | La nostalgia vende, las marcas lo saben Ft Juan Carlos Bertorelli",
+     "date": "2021-03-31T19:00:03Z",
+     "kind": "podcast",
+     "dur": 2096
+    },
+    {
+     "id": "Vc3YI6aQ9hs",
+     "title": "Chácharas Efímeras | EP49 | Instagram vs TikTok: ¿Quién es quién en las redes sociales?",
+     "date": "2021-03-26T00:15:09Z",
+     "kind": "podcast",
+     "dur": 2223
+    },
+    {
+     "id": "QVwA2YA2ofk",
+     "title": "Chácharas Efímeras | EP48 | NFT: La revolución de la economía de la creatividad",
+     "date": "2021-03-16T15:00:15Z",
+     "kind": "podcast",
+     "dur": 2976
+    },
+    {
+     "id": "s1q-uXfmkcU",
+     "title": "Chácharas Efímeras | EP47 | Cultura de los memes y su impacto social",
+     "date": "2021-02-01T18:59:38Z",
+     "kind": "podcast",
+     "dur": 1673
+    },
+    {
+     "id": "snnVvelQty8",
+     "title": "Chácharas Efímeras | EP46 | Ibai Llanos y Mr. Beast: Cómo dominar el entretenimiento digital",
+     "date": "2021-01-25T23:00:13Z",
+     "kind": "podcast",
+     "dur": 2449
+    },
+    {
+     "id": "3bMWG1R0e3A",
+     "title": "Chácharas Efímeras | EP45 | Las 10 campañas que impactaron la industria publicitaria en 2020",
+     "date": "2020-12-14T23:00:10Z",
+     "kind": "podcast",
+     "dur": 2119
+    },
+    {
+     "id": "wG1J1lFmKw0",
+     "title": "Chácharas Efímeras | EP44 | Cómo Tiktok se está adueñando de la atención",
+     "date": "2020-12-07T23:00:12Z",
+     "kind": "podcast",
+     "dur": 2362
+    }
+   ]
+  },
+  "Dementes Podcast": {
+   "listId": "PL3uNMsYzAo1jKEzowy8qET-_Hqqp67_92",
+   "complete": true,
+   "listed": 45,
+   "total": 43,
+   "fichaIds": [
+    "n5sTCpjti_0",
+    "-nc2pXVn5jA",
+    "0IFPsmGCeN0"
+   ],
+   "videos": [
+    {
+     "id": "O7XwECu4cAQ",
+     "title": "Dementes Ep. Especial | The Social Dilemma | Netflix muestra el lado oscuro de las redes sociales",
+     "date": "2020-09-20T14:59:55Z",
+     "kind": "podcast",
+     "dur": 2619
+    },
+    {
+     "id": "HpsNkVfzKTM",
+     "title": "Dementes Ep 43 I Reinventarse para no perder relevancia, con Alex Goncalves",
+     "date": "2020-09-18T21:02:19Z",
+     "kind": "podcast",
+     "dur": 4100
+    },
+    {
+     "id": "IYqsNrqmdI8",
+     "title": "Dementes Ep 42 I Ideas vs. Data: ¿Está perdiendo terreno la creatividad?",
+     "date": "2020-09-05T17:28:15Z",
+     "kind": "podcast",
+     "dur": 3919
+    },
+    {
+     "id": "BjK1sUA4LRc",
+     "title": "DeMentes EP 41 I La generación de la memoria de pez en la era digital",
+     "date": "2020-08-08T14:41:40Z",
+     "kind": "podcast",
+     "dur": 1755
+    },
+    {
+     "id": "L80_bK4TYTw",
+     "title": "DeMentes EP 40 I Las marcas comerciales y su rol en el activismo social: Marcas ActiveSoMerciales",
+     "date": "2020-07-24T12:29:46Z",
+     "kind": "podcast",
+     "dur": 1880
+    },
+    {
+     "id": "2kK_b3reGjo",
+     "title": "DeMentes EP 39 I Joe Rogan y sus 100 millones",
+     "date": "2020-05-24T15:36:08Z",
+     "kind": "podcast",
+     "dur": 1167
+    },
+    {
+     "id": "J4eHCpev_tQ",
+     "title": "DeMentes EP 38 I ¿Por qué contenido pagarías?",
+     "date": "2020-05-22T20:20:50Z",
+     "kind": "podcast",
+     "dur": 2080
+    },
+    {
+     "id": "RBx6her-0bo",
+     "title": "DeMentes EP 37 I Los videojuegos... Una industria que no juega",
+     "date": "2020-05-12T00:36:39Z",
+     "kind": "podcast",
+     "dur": 1846
+    },
+    {
+     "id": "zblXFtQqzXA",
+     "title": "DeMentes EP 36 I Evolución de la gastronomía ft. Ronald Aristimuño",
+     "date": "2020-05-04T15:00:42Z",
+     "kind": "podcast",
+     "dur": 2989
+    },
+    {
+     "id": "30w4ohcrDLQ",
+     "title": "DeMentes EP 35 I Mensajes adaptados al contexto",
+     "date": "2020-04-22T16:25:14Z",
+     "kind": "podcast",
+     "dur": 1437
+    },
+    {
+     "id": "ToIkv8U5lsI",
+     "title": "DeMentes EP 34 I La información se vuelve la protagonista en las medidas contra el COVID19",
+     "date": "2020-04-14T14:05:21Z",
+     "kind": "podcast",
+     "dur": 1758
+    },
+    {
+     "id": "_4LPbYfaAnw",
+     "title": "DeMentes EP 33 | Comunicaciones en tiempos de COVID -19",
+     "date": "2020-04-01T21:58:33Z",
+     "kind": "podcast",
+     "dur": 1425
+    },
+    {
+     "id": "usb7nObW460",
+     "title": "DeMentes EP 32 |  El impacto global del COVID-19",
+     "date": "2020-03-29T02:04:40Z",
+     "kind": "podcast",
+     "dur": 1512
+    },
+    {
+     "id": "n5sTCpjti_0",
+     "title": "DeMentes EP 31 | Haciendo visible lo que debe ser invisible: Product Placement",
+     "date": "2020-03-04T22:03:59Z",
+     "kind": "podcast",
+     "dur": 1563
+    },
+    {
+     "id": "s0bfoEMUjfE",
+     "title": "DeMentes EP 30 | Super Bowl  2020:  exhibición comunicacional y negocios",
+     "date": "2020-02-06T21:07:00Z",
+     "kind": "podcast",
+     "dur": 1814
+    },
+    {
+     "id": "x6WKOQGkUyM",
+     "title": "DeMentes EP 29 | El Streaming, los Oscars y el cine adaptados a nuevos tiempos",
+     "date": "2020-01-15T22:08:41Z",
+     "kind": "podcast",
+     "dur": 1891
+    },
+    {
+     "id": "-nc2pXVn5jA",
+     "title": "DeMentes EP 27 | La importancia de hackear la cultura pop",
+     "date": "2019-12-14T02:05:28Z",
+     "kind": "podcast",
+     "dur": 1500
+    },
+    {
+     "id": "vn3C5A5GKNU",
+     "title": "DeMentes EP 26 I El fútbol y su influencia en el marketing deportivo",
+     "date": "2019-12-06T21:43:49Z",
+     "kind": "podcast",
+     "dur": 2547
+    },
+    {
+     "id": "o5-17Kn67gA",
+     "title": "DeMentes EP 25 I El Patio y los contenidos audiovisuales",
+     "date": "2019-11-23T12:22:40Z",
+     "kind": "podcast",
+     "dur": 1324
+    },
+    {
+     "id": "zNlVJdDWkaU",
+     "title": "DeMentes EP 24 I Lo que nadie sabe de EntreGrados",
+     "date": "2019-10-12T01:51:13Z",
+     "kind": "podcast",
+     "dur": 3461
+    },
+    {
+     "id": "6uxKef1Krqk",
+     "title": "DeMentes EP23 I Economías derivadas a través de la influencia",
+     "date": "2019-09-26T18:55:41Z",
+     "kind": "podcast",
+     "dur": 1765
+    },
+    {
+     "id": "u6XtEz1rwKQ",
+     "title": "DEMENTES EP 22 I Erika De La Vega confiesa cómo es la transición a las nuevas plataformas",
+     "date": "2019-09-13T00:37:45Z",
+     "kind": "podcast",
+     "dur": 3498
+    },
+    {
+     "id": "FjimmNYzczY",
+     "title": "DeMentes EP 21 I La creatividad según Dementes: Original o único",
+     "date": "2019-09-06T23:50:59Z",
+     "kind": "podcast",
+     "dur": 2809
+    },
+    {
+     "id": "w14CSP4E8L0",
+     "title": "DeMentes EP 20 I Nuevas propuestas narrativas",
+     "date": "2019-08-30T22:56:33Z",
+     "kind": "podcast",
+     "dur": 944
+    }
+   ]
+  }
+ }
+}

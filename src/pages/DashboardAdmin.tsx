@@ -358,6 +358,11 @@ const DashboardAdmin = () => {
               <Radar className="w-4 h-4 mr-1.5" /> Monitor GEO
             </Link>
           </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/admin/geo-v2">
+              <Radar className="w-4 h-4 mr-1.5" /> Monitor GEO v2
+            </Link>
+          </Button>
         </div>
         {/* Solicitudes */}
         <section className="bg-card border border-border rounded-2xl p-6 sm:p-8">

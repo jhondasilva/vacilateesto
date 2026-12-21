@@ -43,6 +43,13 @@
       "when": 1797720954168,
       "tag": "0005_geo_exclude_comedy_questions",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797861419201,
+      "tag": "0006_geo_v2_monitor",
+      "breakpoints": true
     }
   ]
 }

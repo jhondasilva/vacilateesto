@@ -51,3 +51,6 @@ verify_jwt = false
 
 [functions.yt-captions]
 verify_jwt = false
+
+[functions.geo-v2-collect]
+verify_jwt = false

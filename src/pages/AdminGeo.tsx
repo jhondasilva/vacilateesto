@@ -216,6 +216,7 @@ const AdminGeo = () => {
                 </SelectContent>
               </Select>
             </div>
+            <Button asChild variant="outline" size="sm" className="h-9"><Link to="/admin/geo-v2">Versión 2 (50 preguntas)</Link></Button>
             <Button variant="outline" size="sm" className="h-9" onClick={exportCsv} disabled={!filtered.length}>
               <Download className="w-4 h-4 mr-1.5" /> Exportar CSV
             </Button>
