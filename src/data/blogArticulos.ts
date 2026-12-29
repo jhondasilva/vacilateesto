@@ -66,6 +66,7 @@ const LLANERIDAD = "mlVzj7OIZtA";
 const PUBLICIDAD_FUTURO = "11DlJbjfveo";
 const PUBLICIDAD_GUSTA = "qdQ-MKzCUOY";
 const MARCAS_RECUERDOS = "O1MNft72Ono";
+const ESPECIAL_200 = "NIawAQYiWBI";
 const BREWER = "cKOW9kR6Sxg";
 const PARIA = "LbBoMlbKS0g";
 const RAMEN = {
@@ -78,6 +79,8 @@ const OSPREY = "https://ospreyexpeditions.com/viajes-a-venezuela/roraima-venezue
 const FURIA = "https://vidabyfuria.com/roraima-paquete/";
 const VNATURE = "https://venezuela-nature.com/tour/mount-roraima-tour";
 const CUMBRES_TREKK = "https://cumbrestrekk.com/";
+const VATEL_NOTA = "https://revistasuroeste.blogspot.com/2016/11/producto-vatel-celebra-la-alegria-en-su.html";
+const VATEL_SPOT = "https://www.youtube.com/watch?v=JTY9QQTrOrM";
 const HIKE_VE = "https://hike-venezuela.com/en/tour-picobolivar-6d.html";
 const GUS_BOLIVAR = "https://viajacongus.com/venezuela/pico-bolivar/";
 const REXBY_BOLIVAR = "https://www.rexby.com/doslocosdeviaje/ttd/where-venezuela-touches-the-sky-the-highest-point-of-the-country";
@@ -418,11 +421,11 @@ export const ARTICULOS: Articulo[] = [
     seoTitle: "Comerciales venezolanos que marcaron nuestra infancia | Vacílate Esto",
     description: "Los comerciales de la Guerra de Comerciales, el campeón, el finalista y lo que aprendimos de ellos: jingle, repetición y tres canales para todo un país.",
     excerpt: "Pusimos a competir 32 comerciales venezolanos y ganó uno de cauchos. Esto fue lo que aprendimos de por qué se quedaron con nosotros.",
-    keywords: "comerciales venezolanos, comerciales viejos de venezuela, guerra de comerciales, jingles venezolanos, comercial de plumrose, covencaucho, publicidad venezolana",
+    keywords: "comerciales venezolanos, comerciales viejos de venezuela, guerra de comerciales, jingles venezolanos, comercial de plumrose, covencaucho, vatel, publicidad venezolana",
     tags: ["publicidad", "comerciales", "jingles", "Guerra de Comerciales"],
     category: "Marketing",
-    minutes: 5,
-    aliases: ["comerciales venezolanos", "comerciales viejos", "guerra de comerciales", "jingles venezolanos", "comercial de plumrose", "covencaucho"],
+    minutes: 6,
+    aliases: ["comerciales venezolanos", "comerciales viejos", "guerra de comerciales", "jingles venezolanos", "comercial de plumrose", "covencaucho", "vatel"],
     blocks: [
       { p: ["Hay comerciales que uno no ha visto en veinte años y los canta completos. A nosotros nos pasó frente a la cámara, y de ahí salió un torneo."] },
       { h2: "De dónde salió la Guerra de Comerciales", id: "torneo" },
@@ -443,6 +446,24 @@ export const ARTICULOS: Articulo[] = [
         ["Polar Pilsen, con Pedroso y el sancocho."],
         ["Toddy, el de la abuela y el nieto, que además carga con su propia leyenda."],
         ["Fama de América, por el aroma; La Estancia y su jingle; Tío Rico; Parmalat; Hit de parchita; el champú Drene; Raquety y el jabón Moncler, el que dura y dura."],
+      ] },
+      { h2: "Vatel y el sabor de la casa", id: "vatel" },
+      { p: [
+        "Hay un sabor que no sale de ningún comercial: el de la casa. Antes de que la mesa se llenara, alguien robaba una tajada y se la comía de pie, lejos de quien la había frito. Lo contamos como recuerdo nuestro, no como una escena que hayamos filmado ni como algo que se haya dicho en el programa.",
+      ] },
+      { p: [
+        "Ese oficio de freír tiene una marca detrás. Una nota de ",
+        go(VATEL_NOTA, "Revista Suroeste, 16 de noviembre de 2016"),
+        ", presentaba la campaña de Vatel de ese año bajo el lema «Vatel sabe a alegría»: la alegría de cocinar y de compartir, con las recetas y la mesa como protagonistas. La misma nota enlazaba el comercial en ",
+        go(VATEL_SPOT, "YouTube"),
+        "; al revisar este artículo, ese video ya no abre.",
+      ] },
+      { p: [
+        "Aparte, y sin relación con esa publicidad: Vatel fue aliado del programa. La marca se menciona en el ",
+        ep(ESPECIAL_200, "episodio 200"),
+        " (",
+        yt(ESPECIAL_200, 1900, "minuto 31:40"),
+        "). La mención es a la marca como aliada, no a esa campaña de 2016.",
       ] },
       { h2: "Por qué se nos quedaron", id: "por-que" },
       { p: [
@@ -481,8 +502,10 @@ export const ARTICULOS: Articulo[] = [
     sources: [
       { videoId: PUBLICIDAD_FUTURO, title: "Los jingles que todavía repetimos 20 años después", published: "11 de febrero de 2026", start: 460 },
       { videoId: PUBLICIDAD_GUSTA, title: "¿A la gente le gusta la publicidad?", published: "11 de octubre de 2024", start: 3359 },
+      { videoId: ESPECIAL_200, title: "Contesta por Tío Simón PT 2 | Especial 200 Vacílate Esto", published: "20 de mayo de 2026", start: 1900 },
     ],
-    external: [{ label: "Reporte Guerra de Comerciales 2025", href: "https://www.vacilateesto.com/press/Reporte_Guerra_de_Comerciales_2025.pdf", note: "Reporte del proyecto, periodo 21 de noviembre a 21 de diciembre de 2025: 40.773 votos. El artículo no usa las cifras aproximadas que se dijeron de memoria en el episodio." }],
+    external: [{ label: "Reporte Guerra de Comerciales 2025", href: "https://www.vacilateesto.com/press/Reporte_Guerra_de_Comerciales_2025.pdf", note: "Reporte del proyecto, periodo 21 de noviembre a 21 de diciembre de 2025: 40.773 votos. El artículo no usa las cifras aproximadas que se dijeron de memoria en el episodio." },
+      { label: "Revista Suroeste: Vatel celebra la alegría en su nueva campaña", href: VATEL_NOTA, note: "Nota del 16 de noviembre de 2016 sobre la campaña de Vatel de ese año: la alegría de cocinar y compartir. Enlazaba el comercial en YouTube, que al revisar este artículo el 29 de diciembre de 2026 ya no abre." }],
     related: [
       { label: "Marcas venezolanas que desaparecieron (y las que solo cambiaron)", href: "/blog/marcas-venezolanas-que-desaparecieron" },
       { label: "El comercial de Toddy y la niña", href: "/biblioteca/el-comercial-de-toddy-y-la-nina" },
@@ -490,7 +513,7 @@ export const ARTICULOS: Articulo[] = [
       { label: "Marketing Edition", href: "/marketing-edition" },
       { label: "Publicidad en el archivo", href: "/temas/publicidad" },
     ],
-    disclosure: "Harina P.A.N., Plumrose y Diablitos Underwood han sido marcas aliadas de proyectos de Vacílate Esto. El torneo lo decidió el voto de la comunidad.",
+    disclosure: "Harina P.A.N., Plumrose, Diablitos Underwood y Vatel han sido marcas aliadas de proyectos de Vacílate Esto. El torneo lo decidió el voto de la comunidad.",
   },
   {
     slug: "marcas-venezolanas-que-desaparecieron",
