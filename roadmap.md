@@ -104,3 +104,5 @@
 - [x] Integrar rutas, blog, buscador, sitemap, HTML inicial y copia de artículos del RSS.
 - [x] Verificar pruebas, compilación, enlaces y vista previa en escritorio/móvil.
 - [x] RSS preparado para anunciar los ocho solo cuando detecte sus páginas publicadas; hasta entonces conserva los artículos anteriores.
+- [x] Verificación de Google adicional, medición propia agregada (web-collect), panel /dashboard/admin/rendimiento-web, generador UTM y botones de compartir del blog; sin publicar
+- [ ] Mencionar la medición propia en /privacidad — espera confirmación del usuario sobre el texto

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, Clock, Tag } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ShareButtons from "@/components/blog/ShareButtons";
 
 export interface FAQItem {
   question: string;
@@ -281,6 +282,8 @@ const BlogArticleLayout = ({
                 </span>
               ))}
             </div>
+
+            {canonicalPath.startsWith("/blog/") && <ShareButtons canonicalPath={canonicalPath} title={h1} />}
 
             <div className="mt-10 p-6 md:p-8 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20 rounded-2xl">
               <p className="text-xs uppercase tracking-wider text-primary font-bold mb-2">

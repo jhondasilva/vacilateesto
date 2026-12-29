@@ -1164,6 +1164,46 @@ export type Database = {
         }
         Relationships: []
       }
+      web_daily_stats: {
+        Row: {
+          bot: boolean
+          campaign: string
+          channel: string
+          count: number
+          country: string
+          day: string
+          kind: string
+          landing: boolean
+          path: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          bot?: boolean
+          campaign?: string
+          channel: string
+          count?: number
+          country?: string
+          day: string
+          kind: string
+          landing?: boolean
+          path: string
+          source: string
+        }
+        Update: {
+          bot?: boolean
+          campaign?: string
+          channel?: string
+          count?: number
+          country?: string
+          day?: string
+          kind?: string
+          landing?: boolean
+          path?: string
+          source?: string
+        }
+        Relationships: []
+      }
       yt_ingest_log: {
         Row: {
           created_at: string
@@ -1482,6 +1522,23 @@ export type Database = {
         }[]
       }
       user_has_brand_access: { Args: { _brand_id: string }; Returns: boolean }
+      web_stats_record: {
+        Args: {
+          p_bot: boolean
+          p_campaign: string
+          p_channel: string
+          p_country: string
+          p_kind: string
+          p_landing: boolean
+          p_path: string
+          p_source: string
+        }
+        Returns: undefined
+      }
+      web_stats_report: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
       yt_catalog_set_availability: {
         Args: { p_available: boolean; p_ids: string[] }
         Returns: number

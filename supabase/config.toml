@@ -57,3 +57,6 @@ verify_jwt = false
 
 [functions.blog-rss]
 verify_jwt = false
+
+[functions.web-collect]
+verify_jwt = false

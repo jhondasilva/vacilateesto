@@ -11,6 +11,8 @@ export const METRICOOL_HASH = "ea27a283da270adea7c04cfa40488e8e";
 const PROD_HOSTS = new Set(["vacilateesto.com", "www.vacilateesto.com"]);
 import { isPrivatePath, isPublicRoute, normalizePath } from "./routes";
 import { createMetricoolQueue } from "./pageViewTracker";
+import { buildSharePayload, buildViewPayload, privacySignal, withTimezone, type CollectPayload } from "./webCollect";
+import type { ShareNetwork } from "../../supabase/functions/_shared/webSource";
 export { isPrivatePath };
 
 export const isProductionHost = (hostname: string) => PROD_HOSTS.has(hostname.toLowerCase());
@@ -191,6 +193,53 @@ export const sendPageView = (pathname: string, title: string, entryId: string) =
   currentReferrer = referrer;
   lastPublicUrl = location;
   metricoolQueue.request(entryId);
+  collect(buildViewPayload({
+    pathname, first: firstView, referrer: document.referrer || "", search: w.location.search || "",
+    navigationType: navigationType(),
+  }));
+  firstView = false;
+};
+
+/**
+ * Medición propia agregada (panel privado): un aviso por vista ya confirmada arriba, sin
+ * cookies, identificadores ni URL completas. No se envía si el navegador pide no ser medido.
+ */
+let firstView = true;
+const navigationType = (): string => {
+  try {
+    const n = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    return n?.type ?? "navigate";
+  } catch {
+    return "navigate";
+  }
+};
+const defaultTransport = (payload: CollectPayload) => {
+  // Solo en un navegador real (las pruebas usan un documento simulado y no tocan la red).
+  if (typeof document === "undefined" || typeof document.querySelector !== "function" || typeof fetch !== "function") return;
+  const base = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SUPABASE_URL;
+  if (!base) return;
+  fetch(`${base}/functions/v1/web-collect`, {
+    method: "POST", keepalive: true, credentials: "omit",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+  }).catch(() => {});
+};
+let transport: (payload: CollectPayload) => void = defaultTransport;
+/** Solo para pruebas: sustituye el envío. */
+export const setCollectTransport = (fn: (payload: CollectPayload) => void) => { transport = fn; };
+const collect = (payload: CollectPayload | null) => {
+  if (!payload || !measurementEnabled()) return;
+  if (typeof navigator !== "undefined" && privacySignal(navigator)) return;
+  let tz: string | undefined;
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { tz = undefined; }
+  transport(withTimezone(payload, tz)!);
+};
+
+/** Clic en un botón de compartir del blog: un evento por clic, por red, sin datos personales. */
+export const trackShare = (network: ShareNetwork) => {
+  const w = win();
+  if (!w || !measurementEnabled() || !isPublicRoute(w.location.pathname)) return;
+  sendEvent("share", { method: network, content_type: "blog" });
+  collect(buildSharePayload(normalizePath(w.location.pathname), network));
 };
 
 const sendEvent = (name: string, params: Record<string, string>) => {
@@ -223,7 +272,8 @@ export const installIntentListener = () => {
   (w as W).__veIntent = true;
   document.addEventListener("click", (e) => {
     const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-    if (!a) return;
+    // Los botones de compartir se miden aparte (trackShare): no son intención de contacto.
+    if (!a || a.hasAttribute("data-share")) return;
     const m = classifyIntent(a.getAttribute("href") || "");
     if (m) trackIntent(m);
   }, { capture: true });

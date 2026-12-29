@@ -50,6 +50,20 @@
       "when": 1797861419201,
       "tag": "0006_geo_v2_monitor",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798562268608,
+      "tag": "0007_web_daily_stats",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798562516294,
+      "tag": "0008_web_daily_stats_no_anon",
+      "breakpoints": true
     }
   ]
 }

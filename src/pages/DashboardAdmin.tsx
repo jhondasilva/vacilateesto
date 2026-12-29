@@ -349,6 +349,11 @@ const DashboardAdmin = () => {
             </Link>
           </Button>
           <Button asChild variant="outline" size="sm">
+            <Link to="/dashboard/admin/rendimiento-web">
+              <Activity className="w-4 h-4 mr-1.5" /> Rendimiento web
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
             <Link to="/dashboard/admin/mediakit-vem">
               <FileText className="w-4 h-4 mr-1.5" /> Media Kit VEM
             </Link>
