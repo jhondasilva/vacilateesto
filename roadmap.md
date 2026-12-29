@@ -98,3 +98,9 @@
 - [ ] HTML inicial propio para /hosts, /historia, /prensa, /premios y artículos del blog — espera decisión de Jhon
 - [ ] Revisar y aprobar candidatos de la cola editorial — espera al editor
 
+
+## Ocho artículos editoriales · 29/12/2026
+- [x] Redactar ocho artículos originales con pasajes reales, fuentes diferenciadas y precios documentados.
+- [x] Integrar rutas, blog, buscador, sitemap, HTML inicial y copia de artículos del RSS.
+- [x] Verificar pruebas, compilación, enlaces y vista previa en escritorio/móvil.
+- [x] RSS preparado para anunciar los ocho solo cuando detecte sus páginas publicadas; hasta entonces conserva los artículos anteriores.

@@ -171,17 +171,17 @@ export const ARTICULOS: Articulo[] = [
     slug: "cuanto-cuesta-subir-el-roraima",
     h1: "¿Cuánto cuesta subir el Roraima? Precios de operadores, con fuente y fecha",
     seoTitle: "Cuánto cuesta subir el Roraima: precios con fuente | Vacílate Esto",
-    description: "Precios publicados por tres operadores para el trekking al Roraima, en dólares por persona, con lo que incluyen, lo que se paga aparte y la fecha de consulta.",
-    excerpt: "Tres operadores publican su precio en dólares por persona. Aquí están, con lo que incluye cada uno, lo que se paga aparte y la fecha en que lo revisamos.",
+    description: "Precios de operadores para el Roraima, con moneda, alcance, extras y fecha de consulta. Dos tarifas en USD y una que requiere confirmar la moneda.",
+    excerpt: "Dos operadores publican tarifas en USD por persona y un tercero usa «$» sin aclarar moneda. Comparamos alcance, extras y qué preguntar antes de pagar.",
     keywords: "cuánto cuesta subir el roraima, precio roraima, trekking roraima precio, tour roraima dólares, paraitepuy, santa elena de uairén",
     tags: ["Roraima", "precios", "trekking", "Gran Sabana"],
     category: "Aventura",
     minutes: 5,
     aliases: ["cuanto cuesta subir el roraima", "precio roraima", "costo roraima", "cuanto cuesta el roraima", "tour roraima precio"],
     blocks: [
-      { p: ["La respuesta corta: entre 650 y 1.100 dólares por persona por el trekking de seis días, según lo que publican tres operadores en sus propias páginas. A eso se le suman cosas que casi nunca vienen en el paquete."] },
+      { p: ["La respuesta corta: 650 y 850 dólares estadounidenses por persona son dos precios publicados para el trekking de seis días. Una tercera página muestra «$1.100» sin identificar expresamente la moneda. A eso se le suman cosas que casi nunca vienen en el paquete."] },
       { p: [
-        "Todos los precios de este artículo están en dólares estadounidenses, son por persona y los leímos directamente en la página de cada operador el ",
+        "Los precios de Osprey y Venezuela Nature están identificados como dólares estadounidenses por persona. La moneda de Vida by Furia necesita confirmación. Leímos las páginas de cada operador el ",
         ARTICULOS_CHECKED,
         ". Pueden cambiar sin aviso: antes de pagar, confirma con el operador.",
       ] },
@@ -189,16 +189,16 @@ export const ARTICULOS: Articulo[] = [
       { ul: [
         [go(OSPREY, "Osprey Expeditions"), ": 650 dólares por 6 días, 750 por 7 días y 850 por 8 días. Sale y termina en Santa Elena de Uairén, con grupos de 4 a 16 personas. Incluye traslados en 4x4, comidas del itinerario y guías."],
         [go(VNATURE, "Venezuela Nature"), ": 850 dólares por 6 días y 5 noches, con grupos de 2 a 10 personas."],
-        [go(FURIA, "Vida by Furia"), ": 1.100 dólares por 6 días y 5 noches, con salida desde Santa Elena de Uairén o San Francisco de Yuruaní."],
+        [go(FURIA, "Vida by Furia"), ": publica «$1.100» por 6 días y 5 noches, con salida desde Santa Elena de Uairén o San Francisco de Yuruaní. La página no identifica expresamente la moneda ni si ese monto es por persona; hay que confirmarlo antes de compararlo."],
       ] },
       { h2: "Lo que se paga aparte", id: "aparte" },
       { ul: [
         ["Entrada al Parque Nacional Canaima, sector Roraima: 10 dólares por persona, en efectivo, según Osprey Expeditions y Venezuela Nature."],
         ["Porteador personal: alrededor de 30 dólares por día, pagados directamente a quien carga, según Osprey Expeditions."],
         ["Saco de dormir y aislante: 15 dólares cada uno si no llevas los tuyos, y 40 dólares adicionales por carpa individual, según Osprey Expeditions."],
-        ["Propinas, seguro de viaje y el traslado hasta Santa Elena de Uairén, que ningún paquete de los tres incluye."],
+        ["Propinas, seguro de viaje y el traslado hasta Santa Elena de Uairén, que debes confirmar por separado. Osprey y Venezuela Nature excluyen el seguro; la página de Vida by Furia no permite leer una lista completa de servicios incluidos."],
       ] },
-      { p: ["La diferencia entre 650 y 1.100 dólares no la explicamos nosotros porque las páginas no la detallan igual: tamaño del grupo, equipo incluido y servicios cambian de un operador a otro. Compara las listas de incluye y no incluye antes de fijarte en el número."] },
+      { p: ["Los precios no son directamente comparables: tamaño del grupo, equipo incluido y servicios cambian de un operador a otro. Compara las listas de incluye y no incluye antes de fijarte en el número."] },
       { h2: "Nuestra expedición no sirve de referencia", id: "expedicion" },
       { p: [
         "Nosotros subimos el Roraima para grabar un episodio en la cima. Eso significa equipo de producción, un grupo de trabajo y marcas aliadas, así que lo que costó esa expedición no se parece a lo que paga un viajero y no lo publicamos. Lo que sí podemos contar es la ruta: en ",
@@ -227,7 +227,7 @@ export const ARTICULOS: Articulo[] = [
     external: [
       { label: "Osprey Expeditions: Roraima Venezuela 6 días", href: OSPREY, note: `Precio publicado por el operador: US$ 650, 750 y 850 por persona (6, 7 y 8 días), desde Santa Elena de Uairén. Entrada al parque US$ 10 y porteadores US$ 30 por día, aparte. Consultado el ${ARTICULOS_CHECKED}.` },
       { label: "Venezuela Nature: Mount Roraima Trek", href: VNATURE, note: `Precio publicado por el operador: US$ 850 por persona, 6 días y 5 noches, grupos de 2 a 10. No incluye la entrada al parque (US$ 10), saco de dormir, propinas ni seguro. Consultado el ${ARTICULOS_CHECKED}.` },
-      { label: "Vida by Furia: Roraima Experience", href: FURIA, note: `Precio publicado por el operador: US$ 1.100 por persona, 6 días y 5 noches. Consultado el ${ARTICULOS_CHECKED}.` },
+      { label: "Vida by Furia: Roraima Experience", href: FURIA, note: `Precio publicado por el operador: «$1.100», 6 días y 5 noches. La moneda y si es por persona no están explícitos en la página; no se usa para calcular un rango en USD. Consultado el ${ARTICULOS_CHECKED}.` },
     ],
     related: [
       { label: "Cómo subir el Monte Roraima: guía completa", href: "/blog/como-subir-roraima-guia-completa" },
@@ -236,7 +236,7 @@ export const ARTICULOS: Articulo[] = [
       { label: "Leyendas y mitos en la biblioteca", href: "/biblioteca/leyendas-y-mitos" },
       { label: "Turismo en Venezuela en el archivo", href: "/temas/turismo-en-venezuela" },
     ],
-    disclosure: "La expedición de Podcast en la Cumbre al Roraima contó con marcas aliadas. Ningún operador mencionado aquí pagó por aparecer ni tiene relación comercial con Vacílate Esto.",
+    disclosure: "La expedición de Podcast en la Cumbre al Roraima contó con marcas aliadas. Las tarifas citadas son publicaciones de terceros y no son ofertas de Vacílate Esto.",
   },
   {
     slug: "cuanto-cuesta-subir-el-pico-bolivar",
@@ -268,7 +268,7 @@ export const ARTICULOS: Articulo[] = [
       ] },
       { h2: "La cumbre: los operadores no publican precio", id: "cumbre" },
       { ul: [
-        [go(CUMBRES_TREKK, "Cumbres Trekk"), " ofrece la ruta de Los Nevados en 7 días y 6 noches, con un máximo de 6 personas. En el precio su página dice «Consúltanos»."],
+        [go(CUMBRES_TREKK, "Cumbres Trekk"), " ofrece la ruta de Los Nevados en 7 días y 6 noches, con un máximo de 6 personas. En el precio su página pide consultar por WhatsApp."],
         [go(HIKE_VE, "Hike Venezuela"), " ofrece un trekking de 6 días y 5 noches por La Travesía. Su página dice «Price on request»."],
       ] },
       { p: ["Es decir: para la cumbre no encontramos un operador que publique su tarifa. Lo que sí hay son rangos en guías de viaje, que sirven para ubicarse y nada más:"] },
@@ -323,7 +323,7 @@ export const ARTICULOS: Articulo[] = [
       { label: "Podcast en la Cumbre: la trilogía", href: "/podcast-en-la-cumbre" },
       { label: "Montaña y aventura en el archivo", href: "/temas/montana-y-aventura" },
     ],
-    disclosure: "La expedición de Podcast en la Cumbre al Pico Bolívar contó con marcas aliadas. Ningún operador ni medio mencionado aquí pagó por aparecer ni tiene relación comercial con Vacílate Esto.",
+    disclosure: "La expedición de Podcast en la Cumbre al Pico Bolívar contó con marcas aliadas. Las tarifas y referencias citadas son de terceros y no son ofertas de Vacílate Esto.",
   },
   {
     slug: "leyendas-venezolanas-mas-aterradoras",
@@ -447,7 +447,7 @@ export const ARTICULOS: Articulo[] = [
       { h2: "Por qué se nos quedaron", id: "por-que" },
       { p: [
         "Lo conversamos con calma en ",
-        ep(PUBLICIDAD_FUTURO, "el episodio sobre publicidad inmersiva o intrusiva"),
+        ep(PUBLICIDAD_FUTURO, "el episodio sobre los jingles que todavía repetimos"),
         ". La primera razón es la música: los que avanzaban de ronda tenían casi todos un jingle. Con el de Covencaucho nos pasó algo raro: ninguno recordaba que existiera y, al oírlo, el cerebro cantó la canción entera (",
         yt(PUBLICIDAD_FUTURO, 460, "minuto 7:40"),
         ").",
@@ -466,7 +466,7 @@ export const ARTICULOS: Articulo[] = [
       ] },
       { h2: "Lo que le deja a quien hace publicidad hoy", id: "leccion" },
       { p: [
-        "El jingle se dejó de usar justo cuando la plataforma más viral del mundo funciona con audio. Esa fue la conclusión que más discutimos y la que más nos sirve en el trabajo. El resto de la conversación está en ",
+        "En el programa discutimos una paradoja: sentimos que se usan menos jingles mientras TikTok hace circular canciones. Es una observación nuestra, no una medición de toda la publicidad. Nos sirve para preguntarnos si el sonido de una pieza lleva algo propio de la marca o solo la canción que está de moda. El resto de la conversación está en ",
         go("/marketing-edition", "Marketing Edition"),
         " y en ",
         go("/biblioteca/publicidad-y-marcas", "Publicidad y marcas"),
@@ -474,15 +474,15 @@ export const ARTICULOS: Articulo[] = [
       ] },
     ],
     fragments: [
-      { kind: "episodio", videoId: PUBLICIDAD_FUTURO, title: "El futuro: ¿publicidad inmersiva o intrusiva?", start: 0, text: "Pero todavía nos acordamos de un comercial de hace 30 años." },
-      { kind: "episodio", videoId: PUBLICIDAD_FUTURO, title: "El futuro: ¿publicidad inmersiva o intrusiva?", start: 460, text: "se activó algo en mi cerebro que cantaba la canción completica." },
+      { kind: "episodio", videoId: PUBLICIDAD_FUTURO, title: "Los jingles que todavía repetimos 20 años después", start: 0, text: "Pero todavía nos acordamos de un comercial de hace 30 años." },
+      { kind: "episodio", videoId: PUBLICIDAD_FUTURO, title: "Los jingles que todavía repetimos 20 años después", start: 460, text: "se activó algo en mi cerebro que cantaba la canción completica." },
       { kind: "episodio", videoId: PUBLICIDAD_GUSTA, title: "¿A la gente le gusta la publicidad?", start: 3359, text: "Es el comercial de de la niñita de jamones de Plum Rose" },
     ],
     sources: [
-      { videoId: PUBLICIDAD_FUTURO, title: "El futuro: ¿publicidad inmersiva o intrusiva?", published: "11 de febrero de 2026", start: 460 },
+      { videoId: PUBLICIDAD_FUTURO, title: "Los jingles que todavía repetimos 20 años después", published: "11 de febrero de 2026", start: 460 },
       { videoId: PUBLICIDAD_GUSTA, title: "¿A la gente le gusta la publicidad?", published: "11 de octubre de 2024", start: 3359 },
     ],
-    external: [],
+    external: [{ label: "Reporte Guerra de Comerciales 2025", href: "https://www.vacilateesto.com/press/Reporte_Guerra_de_Comerciales_2025.pdf", note: "Reporte del proyecto, periodo 21 de noviembre a 21 de diciembre de 2025: 40.773 votos. El artículo no usa las cifras aproximadas que se dijeron de memoria en el episodio." }],
     related: [
       { label: "Marcas venezolanas que desaparecieron (y las que solo cambiaron)", href: "/blog/marcas-venezolanas-que-desaparecieron" },
       { label: "El comercial de Toddy y la niña", href: "/biblioteca/el-comercial-de-toddy-y-la-nina" },
@@ -510,6 +510,12 @@ export const ARTICULOS: Articulo[] = [
         go("/blog/marcas-venezolanas-nostalgicas", "Marcas venezolanas que viven en tus recuerdos"),
         ".",
       ] },
+      { h2: "Una que sí dejó de operar: Viasa", id: "viasa" },
+      { p: ["Este caso es investigación adicional; no lo atribuimos a una conversación del programa. ",
+        go("https://ipsnoticias.net/1997/01/venezuela-iberia-cancela-operaciones-en-viasa/", "IPS informó el 23 de enero de 1997"),
+        " de la suspensión de los vuelos de Viasa. Una ",
+        go("https://www.ecoi.net/en/document/1161691.html", "consulta de la Junta de Inmigración y Refugiados de Canadá de marzo de 1997"),
+        " recogió que la liquidación había comenzado el 23 de enero y que ya no se podían comprar boletos. Aquí hablamos de una aerolínea que dejó de operar, no de una marca que simplemente dejó de salir en televisión."] },
       { h2: "Se fue la marca, siguió el servicio: Telcel", id: "telcel" },
       { p: [
         "El comercial de la cobertura de Telcel, el que termina en la Colonia Tovar, compitió en nuestra Guerra de Comerciales. La marca ya no existe con ese nombre: Telefónica compró la operación y lanzó Movistar en Venezuela en 2005, según la ",
@@ -557,15 +563,17 @@ export const ARTICULOS: Articulo[] = [
     ],
     fragments: [
       { kind: "episodio", videoId: MARCAS_RECUERDOS, title: "Marcas que viven en tus recuerdos", start: 1260, text: "validar nuestra permanencia en un mundo tan volátil donde todo desaparece." },
-      { kind: "episodio", videoId: PUBLICIDAD_FUTURO, title: "El futuro: ¿publicidad inmersiva o intrusiva?", start: 210, text: "Esos comerciales eran salían en la televisión Nacional Abierta, eh básicamente RCTV y Televen." },
-      { kind: "episodio", videoId: PUBLICIDAD_FUTURO, title: "El futuro: ¿publicidad inmersiva o intrusiva?", start: 110, text: "aunque ya dejaron de salir algunas de ellas, pero crearon momentos y recuerdos muy notorios" },
+      { kind: "episodio", videoId: PUBLICIDAD_FUTURO, title: "Los jingles que todavía repetimos 20 años después", start: 210, text: "Esos comerciales eran salían en la televisión Nacional Abierta, eh básicamente RCTV y Televen." },
+      { kind: "episodio", videoId: PUBLICIDAD_FUTURO, title: "Los jingles que todavía repetimos 20 años después", start: 110, text: "aunque ya dejaron de salir algunas de ellas, pero crearon momentos y recuerdos muy notorios" },
     ],
     sources: [
       { videoId: MARCAS_RECUERDOS, title: "Marcas que viven en tus recuerdos", published: "27 de marzo de 2026", start: 1260 },
-      { videoId: PUBLICIDAD_FUTURO, title: "El futuro: ¿publicidad inmersiva o intrusiva?", published: "11 de febrero de 2026", start: 210 },
+      { videoId: PUBLICIDAD_FUTURO, title: "Los jingles que todavía repetimos 20 años después", published: "11 de febrero de 2026", start: 210 },
       { videoId: PUBLICIDAD_GUSTA, title: "¿A la gente le gusta la publicidad?", published: "11 de octubre de 2024", start: 3359 },
     ],
     external: [
+      { label: "IPS: Iberia cancela operaciones en Viasa", href: "https://ipsnoticias.net/1997/01/venezuela-iberia-cancela-operaciones-en-viasa/", note: "Noticia del 23 de enero de 1997 sobre el cese de operaciones. Investigación adicional, no relato atribuido al programa." },
+      { label: "Junta de Inmigración y Refugiados de Canadá: información sobre Viasa", href: "https://www.ecoi.net/en/document/1161691.html", note: "Documento del 27 de marzo de 1997: entrevista con un representante de Viasa sobre el comienzo de la liquidación y la imposibilidad de comprar boletos." },
       { label: "Movistar (Venezuela) (Wikipedia)", href: `${WIKI}Movistar_(Venezuela)`, note: "En 2005 Telefónica adquiere Telcel y lanza la marca Movistar en el país." },
       { label: "RCTV (Wikipedia)", href: `${WIKI}RCTV`, note: "Fin de sus emisiones como canal de televisión en abierto el 27 de mayo de 2007." },
     ],
@@ -606,7 +614,7 @@ export const ARTICULOS: Articulo[] = [
       ] },
       { h2: "Escoge por antojo", id: "antojo" },
       { ul: [
-        ["Si quieres un tonkotsu completo, con fideo hecho en casa: ", ep(RAMEN.noraneko, "Noraneko"), ". Fue el único al que le pusimos cinco en caldo y de sus fideos dijimos que eran los mejores que habíamos comido. Cuando grabamos todavía no había abierto formalmente."],
+        ["Si quieres un tonkotsu completo, con fideo hecho en casa: ", ep(RAMEN.noraneko, "Noraneko"), ". Le pusimos cinco en caldo y de sus fideos dijimos que eran los mejores que habíamos comido. Cuando grabamos todavía no había abierto formalmente."],
         ["Si quieres tonkotsu en un sitio de toda la vida: ", ep(RAMEN.avilaTei, "Ávila Tei"), ". Recomendamos ir por el tonkotsu y no por el shoyu; los fideos nos parecieron el punto flojo."],
         ["Si prefieres un shoyu suave con vegetales a la japonesa: ", ep(RAMEN.omono, "Omono"), ". Salimos diciendo que en Caracas hay buen ramen."],
         ["Si te gusta el ramen con acento criollo: ", ep(RAMEN.cachicamero, "El Cachicamero"), ". El caldo es ligero y con capas, y sus gyozas se llevaron un cinco."],
@@ -623,7 +631,7 @@ export const ARTICULOS: Articulo[] = [
       { h2: "Cómo reconocer un buen plato", id: "senales" },
       { ul: [
         ["El caldo se prueba primero y solo. Si tiene capas de sabor, vas bien."],
-        ["El fideo debe retener caldo. Si chorrea y no agarra, es fideo industrial."],
+        ["El fideo debe retener caldo. Si chorrea y no agarra, a nosotros nos gusta menos; esa textura por sí sola no prueba cómo se fabricó."],
         ["El huevo de ramen va marinado y con la yema cremosa. Un huevo duro cualquiera es mala señal."],
         ["El cerdo dice mucho de la rotación del local: grosor, grasa y frescura."],
       ] },

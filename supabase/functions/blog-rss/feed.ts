@@ -97,3 +97,15 @@ ${items}
 </rss>
 `;
 }
+
+/** La edición de ocho artículos se libera junta, cuando su HTML está publicado.
+ * Evita que Metricool reciba direcciones de páginas que solo existen en preview.
+ */
+export const EDITORIAL_RELEASE_PATH = "/blog/rutas-de-senderismo-en-caracas-comparadas";
+export function hasPublishedEditorialBatch(html: string): boolean {
+  const expected = `${SITE}${EDITORIAL_RELEASE_PATH}`;
+  return [...html.matchAll(/<link\b[^>]*>/gi)].some(([tag]) =>
+    /\brel=["']canonical["']/i.test(tag) &&
+    (tag.match(/\bhref=["']([^"']+)["']/i)?.[1] === expected)
+  ) && /<h1\b[^>]*>Rutas de senderismo en Caracas, comparadas:/.test(html);
+}

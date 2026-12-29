@@ -2,7 +2,7 @@
 // (src/pages/blog/BlogIndex.tsx y los cuentos de src/data/venezolanidad.ts).
 // Las funciones no pueden importar src/, así que tests/blogRss.test.ts falla
 // si esta copia deja de coincidir con el listado.
-export type StaticPost = { slug: string; title: string; description: string; date: string };
+export type StaticPost = { slug: string; title: string; description: string; date: string; requiresSitePublish?: boolean };
 
 export const STATIC_POSTS: StaticPost[] = [
   {
@@ -148,5 +148,61 @@ export const STATIC_POSTS: StaticPost[] = [
     "title": "Ruta del ramen en Caracas: los 10 mejores spots",
     "description": "El mapa definitivo del ramen caraqueño, reseñado por JuanSofa y JhonSnacks. De Las Mercedes a La Castellana.",
     "date": "2026-04-26"
+  },
+  {
+    "slug": "rutas-de-senderismo-en-caracas-comparadas",
+    "title": "Rutas de senderismo en Caracas, comparadas: de Sabas Nieves al Naiguatá",
+    "description": "Cinco maneras de subir al Waraira Repano puestas una al lado de la otra, con lo que nos tocó a nosotros en la travesía al Naiguatá.",
+    "date": "2026-12-29",
+    "requiresSitePublish": true
+  },
+  {
+    "slug": "cuanto-cuesta-subir-el-roraima",
+    "title": "¿Cuánto cuesta subir el Roraima? Precios de operadores, con fuente y fecha",
+    "description": "Dos operadores publican tarifas en USD por persona y un tercero usa «$» sin aclarar moneda. Comparamos alcance, extras y qué preguntar antes de pagar.",
+    "date": "2026-12-29",
+    "requiresSitePublish": true
+  },
+  {
+    "slug": "cuanto-cuesta-subir-el-pico-bolivar",
+    "title": "¿Cuánto cuesta subir el Pico Bolívar? Lo que tiene precio publicado y lo que hay que preguntar",
+    "description": "El teleférico tiene tarifa pública. La expedición a la cumbre se cotiza: los operadores que revisamos no publican precio. Aquí está qué dice cada fuente.",
+    "date": "2026-12-29",
+    "requiresSitePublish": true
+  },
+  {
+    "slug": "leyendas-venezolanas-mas-aterradoras",
+    "title": "Las 15 leyendas venezolanas más aterradoras que hemos contado",
+    "description": "Del Silbón a la neblina del páramo: quince leyendas que hemos echado en Cuentos, con su lugar y su video, y lo que sí está documentado.",
+    "date": "2026-12-29",
+    "requiresSitePublish": true
+  },
+  {
+    "slug": "comerciales-venezolanos-que-marcaron-nuestra-infancia",
+    "title": "Comerciales venezolanos que marcaron nuestra infancia (y por qué no se nos olvidan)",
+    "description": "Pusimos a competir 32 comerciales venezolanos y ganó uno de cauchos. Esto fue lo que aprendimos de por qué se quedaron con nosotros.",
+    "date": "2026-12-29",
+    "requiresSitePublish": true
+  },
+  {
+    "slug": "marcas-venezolanas-que-desaparecieron",
+    "title": "Marcas venezolanas que desaparecieron: cuáles se fueron de verdad y cuáles solo cambiaron",
+    "description": "Muchas marcas que damos por desaparecidas cambiaron de nombre o dejaron de anunciarse. Revisamos casos con fuente y separamos la nostalgia del hecho.",
+    "date": "2026-12-29",
+    "requiresSitePublish": true
+  },
+  {
+    "slug": "donde-comer-ramen-en-caracas-segun-tu-gusto",
+    "title": "Dónde comer ramen en Caracas según lo que te gusta",
+    "description": "Tonkotsu, shoyu, miso, sabor criollo o cadena con picante: a dónde ir según tu antojo, con lo que dijimos en cada episodio de la Ruta del Ramen.",
+    "date": "2026-12-29",
+    "requiresSitePublish": true
+  },
+  {
+    "slug": "lugares-mas-impresionantes-de-venezuela",
+    "title": "Los lugares más impresionantes de Venezuela, con historias de expediciones",
+    "description": "Ocho lugares de Venezuela y las historias de quienes llegaron hasta ellos: las nuestras en las cumbres y las de invitados que pasaron años en la selva.",
+    "date": "2026-12-29",
+    "requiresSitePublish": true
   }
 ];

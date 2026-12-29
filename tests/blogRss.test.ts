@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "fs";
-import { buildRss, cleanText, escapeXml, rfc822, selectPosts, staticInstant, type FeedPost } from "../supabase/functions/blog-rss/feed";
+import { buildRss, cleanText, escapeXml, rfc822, hasPublishedEditorialBatch, EDITORIAL_RELEASE_PATH, selectPosts, staticInstant, type FeedPost } from "../supabase/functions/blog-rss/feed";
 import { STATIC_POSTS } from "../supabase/functions/blog-rss/staticPosts";
+import { ARTICULOS, ARTICULOS_DATE } from "../src/data/blogArticulos";
 import { CUENTOS, VENEZOLANIDAD_DATE } from "../src/data/venezolanidad";
 
 const now = new Date("2026-12-29T15:00:00Z");
@@ -17,8 +18,16 @@ describe("RSS del blog", () => {
     let m: RegExpExecArray | null;
     while ((m = re.exec(block))) expected.push({ slug: m[1], title: m[2], description: m[3], date: m[4] });
     // Cada entrada escrita a mano debe haberse leído (la del .map de cuentos se descuenta).
-    expect((block.match(/slug:/g) ?? []).length - 1 + CUENTOS.length).toBe(expected.length);
+    expect((block.match(/slug:/g) ?? []).length - 2 + CUENTOS.length).toBe(expected.length);
+    expected.push(...ARTICULOS.map((a) => ({ slug: a.slug, title: a.h1, description: a.excerpt, date: ARTICULOS_DATE, requiresSitePublish: true })));
     expect(STATIC_POSTS).toEqual(expected);
+  });
+
+  test("anuncia la edición nueva solo cuando el sitio publicado tiene su canonical y su texto", () => {
+    expect(hasPublishedEditorialBatch('<link rel="canonical" href="https://www.vacilateesto.com/"><h1>Portada</h1>')).toBe(false);
+    expect(hasPublishedEditorialBatch(`<link rel="canonical" href="https://www.vacilateesto.com${EDITORIAL_RELEASE_PATH}"><h1>Rutas de senderismo en Caracas, comparadas: de Sabas Nieves al Naiguatá</h1>`)).toBe(true);
+    expect(hasPublishedEditorialBatch(`<link rel="canonical" href="https://www.vacilateesto.com${EDITORIAL_RELEASE_PATH}"><h1>Portada</h1>`)).toBe(false);
+    expect(STATIC_POSTS.filter((p) => p.requiresSitePublish)).toHaveLength(8);
   });
 
   test("excluye futuros y fechas inválidas, y limita a 50", () => {

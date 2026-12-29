@@ -27,6 +27,7 @@ import {
   CUMBRE_PATH, CUMBRE_PLAYLIST, CUMBRE_SEO_TITLE, CUMBRE_THANKS, CUMBRE_URL, cumbreClock, cumbreJsonLd, cumbreWatchUrl,
 } from "../../src/data/cumbre";
 import { escapeHtml, renderStaticPage, type StaticPage } from "./staticHtml";
+import { ARTICULOS, ARTICULOS_DATE, ARTICULOS_TRANSCRIPT_NOTE, articuloPath, articuloJsonLd } from "../../src/data/blogArticulos";
 
 const SITE = "https://www.vacilateesto.com";
 /** Tope de páginas estáticas (el hosting rechaza builds de más de 50.000 archivos). */
@@ -278,6 +279,32 @@ export const buildStaticPages = (root: string): StaticPage[] => {
           (s) => `<li>${a(episodePath(s.videoId), s.title)}, publicado el ${escapeHtml(s.published)}. ${a(youtubeAt(s.videoId, s.start), `Ver en YouTube desde el minuto ${minuteLabel(s.start)}`)}</li>`,
         ).join("")}</ul><p>El texto resume esos tramos con palabras nuestras y no lleva citas textuales. La transcripción de cada episodio es automática y puede tener errores.</p><h2>Más cuentos para la sobremesa</h2><ul>${CUENTOS.filter((o) => o.slug !== c.slug).map((o) => `<li>${a(cuentoPath(o.slug), o.h1)}</li>`).join("")}<li>${a(VENEZOLANIDAD_PATH, GUIDE.h1)}</li></ul></article>`,
       ),
+    });
+  }
+  // Artículos editoriales: el mismo contenido, fuentes y pasajes que la página React.
+  for (const article of ARTICULOS) {
+    const url = `${SITE}${articuloPath(article.slug)}`;
+    const content = article.blocks.map((b) => "h2" in b
+      ? `<h2 id="${escapeHtml(b.id)}">${escapeHtml(b.h2)}</h2>`
+      : "ul" in b ? `<ul>${b.ul.map((li) => `<li>${li.map(inlineHtml).join("")}</li>`).join("")}</ul>`
+      : `<p>${b.p.map(inlineHtml).join("")}</p>`).join("");
+    editorial.push({
+      path: articuloPath(article.slug), title: article.seoTitle, description: article.description, canonical: url, ogType: "article",
+      jsonLd: { "@context": "https://schema.org", "@graph": [
+        { "@type": "Article", "@id": `${url}#articulo`, headline: article.h1, description: article.description, url,
+          inLanguage: "es-VE", datePublished: ARTICULOS_DATE, dateModified: ARTICULOS_DATE,
+          articleSection: article.category, keywords: article.keywords, image: [`${SITE}/og-image.png`],
+          author: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Vacílate Esto", url: SITE },
+          publisher: { "@type": "Organization", name: "Vacílate Esto", url: SITE }, mainEntityOfPage: { "@type": "WebPage", "@id": url } },
+        (({ "@context": _context, ...rest }) => rest)(articuloJsonLd(article)),
+      ] },
+      bodyHtml: shell(`<article><p>${a("/blog", "Blog")}</p><h1>${escapeHtml(article.h1)}</h1>${content}
+        <h2 id="fragmentos">Lo que se dijo, tal cual</h2><p>${escapeHtml(ARTICULOS_TRANSCRIPT_NOTE)}</p>
+        ${article.fragments.map((f) => `<blockquote><p>«${escapeHtml(f.text)}»</p><footer>${f.kind === "episodio" ? a(episodePath(f.videoId), f.title) : escapeHtml(f.title)} · ${a(youtubeAt(f.videoId, f.start), `Oír en YouTube desde el minuto ${minuteLabel(f.start)}`)}</footer></blockquote>`).join("")}
+        <h2 id="fuentes">Fuentes</h2><ul>${article.sources.map((source) => `<li>${a(episodePath(source.videoId), source.title)}, publicado en ${escapeHtml(source.published)}. ${a(youtubeAt(source.videoId, source.start), `Ver desde el minuto ${minuteLabel(source.start)}`)}.</li>`).join("")}
+        ${article.external.map((e) => `<li>${a(e.href, e.label)}. ${escapeHtml(e.note)}</li>`).join("")}</ul>
+        ${article.disclosure ? `<p><strong>Transparencia:</strong> ${escapeHtml(article.disclosure)}</p>` : ""}
+        <h2 id="sigue">Sigue por aquí</h2><ul>${article.related.map((r) => `<li>${a(r.href, r.label)}</li>`).join("")}</ul></article>`),
     });
   }
   // Biblioteca digital de la venezolanidad: portada y un HTML por tema con sus primeros fragmentos.
