@@ -3,6 +3,7 @@ import { GUESTS, guestPath } from "@/data/guests";
 import { topicPath } from "@/data/topics";
 import { ARCHIVE_TOPICS } from "@/data/archive";
 import { EDITORIAL_SHORTCUTS } from "@/data/venezolanidad";
+import { ARTICULO_SHORTCUTS } from "@/data/blogArticulos";
 import { FICHAS, fichaPath } from "@/data/fichas";
 
 export type SearchShortcut = { kind: "tema" | "invitado" | "guía" | "artículo" | "ficha"; label: string; path: string };
@@ -53,7 +54,7 @@ export function findSearchShortcuts(rawQuery: string): SearchShortcut[] {
     if (near(query, fold(guest.name))) out.push({ kind: "invitado", label: guest.name, path: guestPath(guest.slug) });
   }
   // Guía de venezolanidad y sus cuentos: por título o por sus variantes de búsqueda.
-  for (const item of EDITORIAL_SHORTCUTS) {
+  for (const item of [...EDITORIAL_SHORTCUTS, ...ARTICULO_SHORTCUTS]) {
     if ([item.label, ...item.aliases].some((alias) => near(query, fold(alias)))) out.push({ kind: item.kind, label: item.label, path: item.path });
   }
   // Fichas de la biblioteca: por título completo o por sus palabras propias (nombres y términos).

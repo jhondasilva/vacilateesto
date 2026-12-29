@@ -12,6 +12,7 @@ import DashboardSessionBoundary from "./components/DashboardSessionBoundary";
 import { lazyPage, PageBoundary } from "./components/PageBoundary";
 
 import { CUENTOS, cuentoPath } from "./data/venezolanidad";
+import { ARTICULOS, articuloPath } from "./data/blogArticulos";
 import { FORMAT_SLUGS, HOST_SLUGS } from "./data/publicRoutes";
 const PodcastEnLaCumbre = lazyPage(() => import("./pages/PodcastEnLaCumbre"));
 const PrensaPicoBolivar = lazyPage(() => import("./pages/PrensaPicoBolivar"));
@@ -81,6 +82,7 @@ const PicoBolivarLives = lazyPage(() => import("./pages/blog/PicoBolivarLives"))
 const LosNevadosHistorias = lazyPage(() => import("./pages/blog/LosNevadosHistorias"));
 const Venezolanidad = lazyPage(() => import("./pages/Venezolanidad"));
 const CuentoVenezolanidad = lazyPage(() => import("./pages/blog/CuentoVenezolanidad"));
+const ArticuloEditorial = lazyPage(() => import("./pages/blog/ArticuloEditorial"));
 const ContenidosNoviembre2026 = lazyPage(() => import("./pages/blog/ContenidosNoviembre2026"));
 const BlogPostDynamic = lazyPage(() => import("./pages/blog/BlogPostDynamic"));
 const EpisodePage = lazyPage(() => import("./pages/EpisodePage"));
@@ -191,6 +193,9 @@ const App = () => (
             <Route path="/blog/pico-bolivar-en-vivo-numeros-lives" element={<PicoBolivarLives />} />
             <Route path="/blog/los-nevados-merida-historias" element={<LosNevadosHistorias />} />
             <Route path="/blog/lo-que-contamos-noviembre-2026" element={<ContenidosNoviembre2026 />} />
+            {ARTICULOS.map((a) => (
+              <Route key={a.slug} path={articuloPath(a.slug)} element={<ArticuloEditorial slug={a.slug} />} />
+            ))}
             {CUENTOS.map((c) => (
               <Route key={c.slug} path={cuentoPath(c.slug)} element={<CuentoVenezolanidad slug={c.slug} />} />
             ))}
